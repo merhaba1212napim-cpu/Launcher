@@ -19,7 +19,14 @@ jobs:
         with:
           submodules: recursive
 
-      # Derleyici için gereken tek Java 17 ortamı
+      # jre_lwjgl3glfw modülü icin Java 8 gerekli
+      - name: Java 8 Kur
+        uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+
+      # Ana uygulama derlemesi icin Java 17 gerekli
       - name: Java 17 Kur
         uses: actions/setup-java@v4
         with:
@@ -51,5 +58,5 @@ jobs:
         with:
           tag_name: v0.2-${{ github.run_number }}
           name: enhanced launcher v0.2-${{ github.run_number }}
-          body: Yerel hesap indirmesi acik, gomulu Java ve ANGLE derlemesi.
+          body: Yerel hesap indirmesi acik, gomulu Java ve ANGLE derlemesi (v0.2).
           files: app_pojavlauncher/build/outputs/apk/debug/*.apk
