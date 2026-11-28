@@ -1,4 +1,4 @@
-name: enhanced launcher v0.1
+name: enhanced launcher v0.2
 
 on:
   push:
@@ -19,43 +19,12 @@ jobs:
         with:
           submodules: recursive
 
-      # Java 8
-      - name: Java 8 Kur
-        uses: actions/setup-java@v4
-        with:
-          java-version: '8'
-          distribution: 'temurin'
-
-      # Java 17
+      # Derleyici için gereken tek Java 17 ortamı
       - name: Java 17 Kur
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      # Java 21
-      - name: Java 21 Kur
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-
-      # LTW ve ANGLE kütüphanelerini resmi PojavLauncher paketinden cek
-      - name: LTW ve ANGLE Kutuphanelerini Enjekte Et
-        run: |
-          rm -rf app_pojavlauncher/libs/*.aar
-          mkdir -p app_pojavlauncher/src/main/jniLibs/arm64-v8a /tmp/libs
-
-          curl -fL --retry 3 \
-            https://github.com \
-            -o /tmp/libs/pojav.apk || true
-
-          if [ -s /tmp/libs/pojav.apk ]; then
-            unzip -q -j /tmp/libs/pojav.apk "lib/arm64-v8a/*ltw*.so" "lib/arm64-v8a/*angle*.so" -d app_pojavlauncher/src/main/jniLibs/arm64-v8a/ 2>/dev/null || true
-          fi
-
-          echo "Enjekte edilen kutuphaneler:"
-          ls -lh app_pojavlauncher/src/main/jniLibs/arm64-v8a/
 
       # Microsoft Hesap Engelini Kalici Kapat
       - name: Microsoft Online Modu Zorunlulugunu Kapat
@@ -80,7 +49,7 @@ jobs:
       - name: Release Olustur ve APK Yukle
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1-${{ github.run_number }}
-          name: enhanced launcher v0.1-${{ github.run_number }}
-          body: Java 8, 17 ve 21 destekli, yerel hesap indirmesi acik LTW ve ANGLE derlemesi.
+          tag_name: v0.2-${{ github.run_number }}
+          name: enhanced launcher v0.2-${{ github.run_number }}
+          body: Yerel hesap indirmesi acik, gomulu Java ve ANGLE derlemesi.
           files: app_pojavlauncher/build/outputs/apk/debug/*.apk
