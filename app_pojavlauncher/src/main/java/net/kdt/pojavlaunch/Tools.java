@@ -1135,10 +1135,14 @@ public final class Tools {
     public static void swapFragment(FragmentActivity fragmentActivity , Class<? extends Fragment> fragmentClass,
                                     @Nullable String fragmentTag, @Nullable Bundle bundle) {
         // When people tab out, it might happen
-        //TODO handle custom animations
-        fragmentActivity.getSupportFragmentManager().beginTransaction()
-                .setReorderingAllowed(true)
-                .addToBackStack(fragmentClass.getName())
+        androidx.fragment.app.FragmentTransaction transaction = fragmentActivity.getSupportFragmentManager()
+                .beginTransaction()
+                .setReorderingAllowed(true);
+        if (net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_ANIMATIONS) {
+            transaction.setCustomAnimations(R.anim.slide_in_right, R.anim.fade_out,
+                    R.anim.fade_in, R.anim.slide_out_right);
+        }
+        transaction.addToBackStack(fragmentClass.getName())
                 .replace(R.id.container_fragment, fragmentClass, bundle, fragmentTag).commit();
     }
 
