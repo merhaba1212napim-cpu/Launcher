@@ -1,6 +1,7 @@
 package net.kdt.pojavlaunch.value;
 
 
+import android.content.Context;
 import android.graphics.BitmapFactory;
 import android.util.Log;
 
@@ -67,6 +68,28 @@ public class MinecraftAccount {
     
     public static MinecraftAccount parse(String content) throws JsonSyntaxException {
         return Tools.GLOBAL_GSON.fromJson(content, MinecraftAccount.class);
+    }
+
+    /**
+     * Deletes accounts saved by the old demo login ("Demo." prefix). They cannot start the full game,
+     * so the player has to add the Microsoft account again.
+     */
+    public static void removeDemoAccounts(Context ctx) {
+        File[] files = new File(Tools.DIR_ACCOUNT_NEW).listFiles((dir, name) -> name.endsWith(".json"));
+        if (files == null) return;
+        for (File file : files) {
+            try {
+                MinecraftAccount acc = parse(Tools.read(file.getAbsolutePath()));
+                if (acc == null || acc.username == null || !acc.username.startsWith("Demo.")) continue;
+                String fileName = file.getName().substring(0, file.getName().length() - 5);
+                if (fileName.equals(PojavProfile.getCurrentProfileName(ctx))) {
+                    PojavProfile.setCurrentProfile(ctx, null);
+                }
+                if (!file.delete()) Log.w("MinecraftAccount", "Could not delete demo account " + fileName);
+            } catch (IOException | JsonSyntaxException e) {
+                Log.w("MinecraftAccount", "Could not read account " + file.getName(), e);
+            }
+        }
     }
 
     public static MinecraftAccount load(String name) {

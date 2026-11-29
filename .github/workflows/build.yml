@@ -1,4 +1,4 @@
-name: enhanced launcher v1.2.1
+name: enhanced launcher v1.2.2
 
 on:
   push:
@@ -72,7 +72,13 @@ jobs:
       - name: Release Olustur ve APK Yukle
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0-${{ github.run_number }}
-          name: Enhanced Launcher v1.0-${{ github.run_number }}
-          body: Java 8, 17 ve 21 destekli, LTW ve ANGLE içeren derleme.
+          tag_name: v1.2.2
+          name: Enhanced Launcher v1.2.2
+          body: |
+            Enhanced Launcher v1.2.2
+
+            - Demo modu kaldirildi: tam oyun icin gercek Microsoft profili gerekir.
+            - Eski demo hesaplari acilista temizlenir, hesabi yeniden ekleyin.
+            - Ekranlar arasi animasyonlar ve Animasyonlar anahtari.
+            - Tema, renderer tanilama, otomatik gl4es, bellek sayaci, yedekleme.
           files: app_pojavlauncher/build/outputs/apk/debug/*.apk
