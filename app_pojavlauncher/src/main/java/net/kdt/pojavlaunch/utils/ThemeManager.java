@@ -20,8 +20,8 @@ public final class ThemeManager {
 
     /** @return the style resource to apply over AppTheme, or 0 when the base theme is used as is */
     public static int overlayFor(String theme) {
-        if (THEME_LIGHT.equals(theme)) return R.style.ThemeOverlay_Pojav_Light;
-        if (THEME_GREEN.equals(theme)) return R.style.ThemeOverlay_Pojav_Green;
+        if (THEME_LIGHT.equals(theme)) return R.style.PojavThemeLight;
+        if (THEME_GREEN.equals(theme)) return R.style.PojavThemeGreen;
         return 0;
     }
 

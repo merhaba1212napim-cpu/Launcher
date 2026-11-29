@@ -9,7 +9,7 @@
     <attr name="pojavSecondaryText" format="color" />
 
     <!-- Light theme -->
-    <style name="ThemeOverlay.Pojav.Light">
+    <style name="PojavThemeLight">
         <item name="pojavBackground">#F4F4F4</item>
         <item name="pojavBackgroundStatusBar">#E2E2E2</item>
         <item name="pojavBackgroundBottomBar">#EBEBEB</item>
@@ -24,7 +24,7 @@
     </style>
 
     <!-- Pojav green: dark surfaces tinted green, with the Minecraft green accent -->
-    <style name="ThemeOverlay.Pojav.Green">
+    <style name="PojavThemeGreen">
         <item name="pojavBackground">#131D10</item>
         <item name="pojavBackgroundStatusBar">#0D150A</item>
         <item name="pojavBackgroundBottomBar">#101A0C</item>
