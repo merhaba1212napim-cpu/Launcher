@@ -1,4 +1,4 @@
-name: enhanced launcher v1.2.2
+name: enhanced launcher v1.2.3
 
 on:
   push:
@@ -72,10 +72,10 @@ jobs:
       - name: Release Olustur ve APK Yukle
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.2
-          name: Enhanced Launcher v1.2.2
+          tag_name: v1.2.3
+          name: Enhanced Launcher v1.2.3
           body: |
-            Enhanced Launcher v1.2.2
+            Enhanced Launcher v1.2.3
 
             - Demo modu kaldirildi: tam oyun icin gercek Microsoft profili gerekir.
             - Eski demo hesaplari acilista temizlenir, hesabi yeniden ekleyin.
