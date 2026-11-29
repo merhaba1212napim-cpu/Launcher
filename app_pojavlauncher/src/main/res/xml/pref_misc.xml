@@ -5,6 +5,12 @@
     <net.kdt.pojavlaunch.prefs.BackButtonPreference/>
 
     <PreferenceCategory android:title="@string/preference_category_miscellaneous">
+        <Preference
+            android:key="backup_restore"
+            android:title="@string/feature_backup_title"
+            android:summary="@string/feature_backup_summary"
+            android:icon="@drawable/ic_setting_misc"
+            />
         <SwitchPreference
             android:defaultValue="true"
             android:icon="@drawable/ic_setting_hash_verification"

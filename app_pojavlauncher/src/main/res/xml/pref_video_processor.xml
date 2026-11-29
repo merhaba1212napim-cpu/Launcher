@@ -32,5 +32,27 @@
             app2:seekBarIncrement="@integer/resolution_seekbar_increment"
             android:icon="@drawable/ic_setting_screen_resolution"
             />
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="sharpenExperimental"
+            android:defaultValue="false"
+            android:title="@string/feature_sharpen_title"
+            android:summary="@string/feature_sharpen_summary"
+            />
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="autoRendererFallback"
+            android:defaultValue="true"
+            android:title="@string/feature_auto_fallback_title"
+            android:summary="@string/feature_auto_fallback_summary"
+            />
+
+        <!-- Always last on the screen: summary is filled in by the fragment -->
+        <androidx.preference.Preference
+            android:key="rendererDiagnostics"
+            android:persistent="false"
+            android:selectable="false"
+            android:title="@string/feature_renderer_diagnostics_title"
+            />
     </PreferenceCategory>
 </PreferenceScreen>

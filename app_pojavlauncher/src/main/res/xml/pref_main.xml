@@ -63,6 +63,21 @@
         android:defaultValue="system"
         app2:useSimpleSummaryProvider="true" />
 
+    <ListPreference
+        android:key="appTheme"
+        android:title="@string/feature_theme_title"
+        android:summary="@string/feature_theme_summary"
+        android:entries="@array/feature_theme_entries"
+        android:entryValues="@array/feature_theme_values"
+        android:defaultValue="dark"
+        app2:useSimpleSummaryProvider="true" />
+
+    <androidx.preference.SwitchPreferenceCompat
+        android:key="animationsEnabled"
+        android:defaultValue="true"
+        android:title="@string/feature_animations_title"
+        android:summary="@string/feature_animations_summary" />
+
     <Preference
         android:title="@string/preference_ask_for_notification_title"
         android:summary="@string/preference_ask_for_notification_description"

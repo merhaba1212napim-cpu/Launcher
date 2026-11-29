@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema ve animasyonlar (ana ayarlar) -->
+    <string name="feature_theme_title">Tema</string>
+    <string name="feature_theme_summary">Launcher ekranlarının renkleri.</string>
+    <string-array name="feature_theme_entries">
+        <item>Açık</item>
+        <item>Koyu</item>
+        <item>Pojav yeşili</item>
+    </string-array>
+    <string-array name="feature_theme_values">
+        <item>light</item>
+        <item>dark</item>
+        <item>green</item>
+    </string-array>
+    <string name="feature_animations_title">Animasyonlar</string>
+    <string name="feature_animations_summary">Kayan paneller ve giriş ilerleme çubuğu. Kapatırsan değişiklikler anında olur.</string>
+
+    <!-- Video (ana video ekranı) -->
+    <string name="feature_show_memory_title">Bellek sayacını göster</string>
+    <string name="feature_show_memory_summary">Oyunun kullandığı belleği ekranın sol üstünde gösterir. Bir sonraki oyun açılışında uygulanır.</string>
+
+    <!-- Video işleyici -->
+    <string name="feature_sharpen_title">Keskinleştirme (deneysel)</string>
+    <string name="feature_sharpen_summary">Deneysel. Bu sürümde görünür bir etkisi yok; ayar, ileride eklenecek shader geçişi için saklanır.</string>
+    <string name="feature_auto_fallback_title">gl4es\'e otomatik geri dön</string>
+    <string name="feature_auto_fallback_summary">Seçilen renderer açılmazsa bir sonraki açılışta gl4es kullanılır ve bu bildirilir.</string>
+    <string name="feature_renderer_fell_back">%1$s son açılışta başlamadı. Bu açılışta gl4es kullanılıyor.</string>
+    <string name="feature_renderer_diagnostics_title">Renderer tanılama</string>
+    <string name="feature_diag_usable">Kullanılabilir: %1$s</string>
+    <string name="feature_diag_unusable">Kullanılamaz: %1$s</string>
+    <string name="feature_diag_none">yok</string>
+    <string name="feature_custom_suffix">(özel renderer)</string>
+    <string name="feature_reason_vulkan">Vulkan desteği yok</string>
+    <string name="feature_reason_zink">Bu cihazda Zink ikili dosyası yok</string>
+    <string name="feature_reason_gles3">OpenGL ES 3 gerekir</string>
+    <string name="feature_reason_ltw">libltw.so bu sürümde yok</string>
+    <string name="feature_reason_ltw_custom">libltw_custom.so bu sürümde yok</string>
+    <string name="feature_reason_ng">libr_ng_gl4es.so bu sürümde yok</string>
+
+    <!-- Oyun içi hızlı ayarlar -->
+    <string name="feature_renderer_switch_restart">Değiştir ve yeniden başlat</string>
+    <string name="feature_renderer_switch_hint">Renderer değişince launcher yeniden açılır. Sonrasında oyunu tekrar başlat.</string>
+
+    <!-- Yedekle ve geri yükle (diğer ayarlar) -->
+    <string name="feature_backup_title">Yedekle ve geri yükle</string>
+    <string name="feature_backup_summary">Launcher ayarlarını bir dosyaya kaydet veya dosyadan yükle. Token, parola ve e-posta adresleri hiçbir zaman yedeğe yazılmaz.</string>
+    <string name="feature_backup_message">Yedek dosyasına token, parola ve e-posta adresleri yazılmaz.</string>
+    <string name="feature_backup_export">Dışa aktar</string>
+    <string name="feature_backup_import">İçe aktar</string>
+    <string name="feature_backup_done">Ayarlar dosyaya kaydedildi.</string>
+    <string name="feature_restore_done">%1$d ayar geri yüklendi.</string>
+    <string name="feature_backup_failed">Ayar dosyası okunamadı veya yazılamadı.</string>
+</resources>

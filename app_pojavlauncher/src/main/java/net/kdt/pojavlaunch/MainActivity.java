@@ -65,6 +65,7 @@ import net.kdt.pojavlaunch.prefs.QuickSettingSideDialog;
 import net.kdt.pojavlaunch.services.GameService;
 import net.kdt.pojavlaunch.utils.AdaptiveFpsController;
 import net.kdt.pojavlaunch.utils.FpsOverlay;
+import net.kdt.pojavlaunch.utils.MemoryOverlay;
 import net.kdt.pojavlaunch.utils.JREUtils;
 import net.kdt.pojavlaunch.utils.McVersionUtils;
 import net.kdt.pojavlaunch.utils.MCOptionUtils;
@@ -104,7 +105,15 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
 
     private QuickSettingSideDialog mQuickSettingSideDialog;
     private FpsOverlay mFpsOverlay;
+    private MemoryOverlay mMemoryOverlay;
     private AdaptiveFpsController mAdaptiveFpsController;
+
+    /** Renderer the launcher falls back to when the chosen one does not start (gl4es) */
+    private static final String GL4ES_RENDERER = "opengles2";
+    /** Renderer of the launch in progress; still set on the next start means that launch died */
+    private static final String PREF_RENDERER_TRIAL = "rendererTrial";
+    /** A game that is still running after this long has started its renderer */
+    private static final long RENDERER_TRIAL_MS = 30_000;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -117,6 +126,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         ContextCompat.startForegroundService(this, gameServiceIntent);
         initLayout(R.layout.activity_basemain);
         if(PREF_SHOW_FPS) mFpsOverlay = new FpsOverlay(this);
+        if(LauncherPreferences.PREF_SHOW_MEMORY) mMemoryOverlay = new MemoryOverlay(this);
         if(PREF_ADAPTIVE_FPS) mAdaptiveFpsController = new AdaptiveFpsController(this);
         CallbackBridge.addGrabListener(touchpad);
         CallbackBridge.addGrabListener(minecraftGLView);
@@ -280,6 +290,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         super.onResume();
         if(PREF_ENABLE_GYRO) mGyroControl.enable();
         if(mFpsOverlay != null) mFpsOverlay.start();
+        if(mMemoryOverlay != null) mMemoryOverlay.start();
         if(mAdaptiveFpsController != null) mAdaptiveFpsController.start();
         CallbackBridge.nativeSetWindowAttrib(LwjglGlfwKeycode.GLFW_HOVERED, 1);
     }
@@ -288,6 +299,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     protected void onPause() {
         mGyroControl.disable();
         if(mFpsOverlay != null) mFpsOverlay.stop();
+        if(mMemoryOverlay != null) mMemoryOverlay.stop();
         if(mAdaptiveFpsController != null) mAdaptiveFpsController.stop();
         if (CallbackBridge.isGrabbing()){
             sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_ESCAPE);
@@ -315,6 +327,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     protected void onDestroy() {
         super.onDestroy();
         if(mFpsOverlay != null) mFpsOverlay.remove();
+        if(mMemoryOverlay != null) mMemoryOverlay.remove();
         CallbackBridge.removeGrabListener(touchpad);
         CallbackBridge.removeGrabListener(minecraftGLView);
         ContextExecutor.clearActivity();
@@ -388,15 +401,62 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         return versionId;
     }
 
+    /**
+     * Records the renderer this launch uses. The marker is cleared once the game has run for
+     * RENDERER_TRIAL_MS. A renderer that crashes while starting leaves the marker behind, so the
+     * next launch sees the same renderer still marked and uses gl4es once, telling the player.
+     */
+    private void applyRendererTrial() {
+        if(!LauncherPreferences.PREF_AUTO_RENDERER_FALLBACK) {
+            LauncherPreferences.DEFAULT_PREF.edit().remove(PREF_RENDERER_TRIAL).apply();
+            return;
+        }
+        String chosen = Tools.LOCAL_RENDERER;
+        String unfinished = LauncherPreferences.DEFAULT_PREF.getString(PREF_RENDERER_TRIAL, "");
+        if(chosen.equals(unfinished) && !GL4ES_RENDERER.equals(chosen)
+                && Tools.checkRendererCompatible(this, GL4ES_RENDERER)) {
+            Log.w("runCraft", "Renderer " + chosen + " did not start last time, using " + GL4ES_RENDERER);
+            Tools.LOCAL_RENDERER = GL4ES_RENDERER;
+            String name = rendererDisplayName(chosen);
+            Tools.runOnUiThread(() -> Toast.makeText(this,
+                    getString(R.string.feature_renderer_fell_back, name), Toast.LENGTH_LONG).show());
+        }
+        LauncherPreferences.DEFAULT_PREF.edit().putString(PREF_RENDERER_TRIAL, Tools.LOCAL_RENDERER).apply();
+        startRendererTrialTimer();
+    }
+
+    private void startRendererTrialTimer() {
+        Thread timer = new Thread(() -> {
+            try {
+                Thread.sleep(RENDERER_TRIAL_MS);
+            } catch (InterruptedException e) {
+                return;
+            }
+            LauncherPreferences.DEFAULT_PREF.edit().remove(PREF_RENDERER_TRIAL).apply();
+        }, "renderer-trial-timer");
+        timer.setDaemon(true);
+        timer.start();
+    }
+
+    private String rendererDisplayName(String rendererId) {
+        Tools.RenderersList list = Tools.getCompatibleRenderers(this);
+        int index = list.rendererIds.indexOf(rendererId);
+        return index >= 0 ? list.rendererDisplayNames[index] : rendererId;
+    }
+
     private void runCraft(String versionId, JMinecraftVersionList.Version version) throws Throwable {
         Tools.LOCAL_RENDERER = chooseRendererForLaunch(versionId);
         if(!Tools.checkRendererCompatible(this, Tools.LOCAL_RENDERER)) {
             Tools.RenderersList renderersList = Tools.getCompatibleRenderers(this);
-            String firstCompatibleRenderer = renderersList.rendererIds.get(0);
-            Log.w("runCraft","Incompatible renderer "+Tools.LOCAL_RENDERER+ " will be replaced with "+firstCompatibleRenderer);
-            Tools.LOCAL_RENDERER = firstCompatibleRenderer;
+            String replacement = renderersList.rendererIds.get(0);
+            if(LauncherPreferences.PREF_AUTO_RENDERER_FALLBACK && Tools.checkRendererCompatible(this, GL4ES_RENDERER)) {
+                replacement = GL4ES_RENDERER;
+            }
+            Log.w("runCraft","Incompatible renderer "+Tools.LOCAL_RENDERER+ " will be replaced with "+replacement);
+            Tools.LOCAL_RENDERER = replacement;
             Tools.releaseRenderersCache();
         }
+        applyRendererTrial();
         MinecraftAccount minecraftAccount = PojavProfile.getCurrentProfileContent(this, null);
         Logger.appendToLog("--------- Starting game with Launcher Debug!");
         Tools.printLauncherInfo(versionId, Tools.isValidString(minecraftProfile.javaArgs) ? minecraftProfile.javaArgs : LauncherPreferences.PREF_CUSTOM_JAVA_ARGS);
@@ -438,6 +498,14 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
                 public void onResolutionChanged() {
                     minecraftGLView.refreshSize();
                     mHotbarView.onResolutionChanged();
+                }
+
+                @Override
+                public void onRendererChanged(String rendererId) {
+                    if(Tools.isValidString(minecraftProfile.pojavRendererName)) {
+                        minecraftProfile.pojavRendererName = rendererId;
+                        LauncherProfiles.write();
+                    }
                 }
 
                 @Override

@@ -5,6 +5,8 @@ import android.os.*;
 import androidx.appcompat.app.*;
 import net.kdt.pojavlaunch.utils.*;
 
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+
 import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_IGNORE_NOTCH;
 
 public abstract class BaseActivity extends AppCompatActivity {
@@ -16,6 +18,9 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // The theme overlay must be in place before any view is inflated
+        int themeOverlay = ThemeManager.overlayFor(LauncherPreferences.PREF_APP_THEME);
+        if (themeOverlay != 0) getTheme().applyStyle(themeOverlay, true);
         super.onCreate(savedInstanceState);
         LocaleUtils.setLocale(this);
         Tools.setFullscreen(this, setFullscreen());

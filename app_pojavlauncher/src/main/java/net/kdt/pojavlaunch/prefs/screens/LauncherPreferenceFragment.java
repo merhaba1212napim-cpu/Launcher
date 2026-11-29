@@ -14,6 +14,7 @@ import androidx.preference.PreferenceFragmentCompat;
 import net.kdt.pojavlaunch.LauncherActivity;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.utils.ThemeManager;
 
 /**
  * Preference for the main screen, any sub-screen should inherit this class for consistent behavior,
@@ -23,7 +24,7 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        view.setBackgroundColor(getResources().getColor(R.color.background_app));
+        view.setBackgroundColor(ThemeManager.resolveColor(view.getContext(), R.attr.pojavBackground));
         super.onViewCreated(view, savedInstanceState);
     }
 
@@ -65,6 +66,8 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     @Override
     public void onSharedPreferenceChanged(SharedPreferences p, String s) {
         LauncherPreferences.loadPreferences(getContext());
+        // The theme is read when an activity is created, so the screens are rebuilt to show it
+        if (ThemeManager.PREF_KEY.equals(s) && getActivity() != null) getActivity().recreate();
     }
 
     protected Preference requirePreference(CharSequence key) {

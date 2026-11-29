@@ -10,18 +10,30 @@ import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_MOUSESPEED;
 import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_SCALE_FACTOR;
 
 import android.annotation.SuppressLint;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
+
 import com.kdt.CustomSeekbar;
 
+import net.kdt.pojavlaunch.LauncherActivity;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.utils.interfaces.SimpleSeekBarListener;
+
+import java.util.List;
 
 /**
  * Side dialog for quick settings that you can change in game
@@ -33,6 +45,9 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
     @SuppressLint("UseSwitchCompatOrMaterialCode")
     private Switch mGyroSwitch, mGyroXSwitch, mGyroYSwitch, mGestureSwitch;
     private CustomSeekbar mGyroSensitivityBar, mMouseSpeedBar, mGestureDelayBar, mResolutionBar;
+    private Spinner mRendererSpinner;
+    private Button mRendererRestartButton;
+    private List<String> mRendererIds;
     private TextView mGyroSensitivityText, mGyroSensitivityDisplayText, mMouseSpeedText, mGestureDelayText, mGestureDelayDisplayText, mResolutionText;
 
     private boolean mOriginalGyroEnabled, mOriginalGyroXEnabled, mOriginalGyroYEnabled, mOriginalGestureDisabled;
@@ -77,6 +92,9 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
         mGestureDelayText = mDialogContent.findViewById(R.id.editGestureDelay_textView_percent);
         mGestureDelayDisplayText = mDialogContent.findViewById(R.id.editGestureDelay_textView);
         mResolutionText = mDialogContent.findViewById(R.id.editResolution_textView_percent);
+
+        mRendererSpinner = mDialogContent.findViewById(R.id.editRenderer_spinner);
+        mRendererRestartButton = mDialogContent.findViewById(R.id.editRenderer_restart);
     }
 
     private void setupListeners() {
@@ -158,6 +176,44 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
 
         updateGyroVisibility(mOriginalGyroEnabled);
         updateGestureVisibility(mOriginalGestureDisabled);
+
+        setupRendererPicker();
+    }
+
+    private void setupRendererPicker() {
+        Context context = mDialogContent.getContext();
+        Tools.RenderersList renderers = Tools.getCompatibleRenderers(context);
+        mRendererIds = renderers.rendererIds;
+        mRendererSpinner.setAdapter(new ArrayAdapter<>(context,
+                android.R.layout.simple_spinner_item, renderers.rendererDisplayNames));
+        mRendererSpinner.setSelection(Math.max(mRendererIds.indexOf(LauncherPreferences.PREF_RENDERER), 0));
+        mRendererRestartButton.setOnClickListener(v -> {
+            int position = mRendererSpinner.getSelectedItemPosition();
+            if (position < 0 || position >= mRendererIds.size()) return;
+            String rendererId = mRendererIds.get(position);
+            // Restarting ends the running game, so ask first
+            new AlertDialog.Builder(context)
+                    .setMessage(R.string.feature_renderer_switch_hint)
+                    .setPositiveButton(R.string.feature_renderer_switch_restart, (dialog, which) -> restartWithRenderer(rendererId))
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        });
+    }
+
+    /** Saves the renderer and reopens the launcher, since a renderer only loads at game start. */
+    private void restartWithRenderer(String rendererId) {
+        Context context = mDialogContent.getContext();
+        LauncherPreferences.DEFAULT_PREF.edit().putString("renderer", rendererId).apply();
+        LauncherPreferences.PREF_RENDERER = rendererId;
+        onRendererChanged(rendererId);
+
+        Intent intent = new Intent(context, LauncherActivity.class)
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        PendingIntent pending = PendingIntent.getActivity(context, 0, intent,
+                Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
+        AlarmManager alarm = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        if (alarm != null) alarm.set(AlarmManager.RTC, System.currentTimeMillis() + 500, pending);
+        Tools.fullyExit();
     }
 
     private static void setSeekTextMillisecond(TextView target, int value) {
@@ -237,6 +293,9 @@ public abstract class QuickSettingSideDialog extends com.kdt.SideDialogView {
 
         disappear(true);
     }
+
+    /** Called after the renderer is saved from this dialog, before the launcher restarts. */
+    public void onRendererChanged(String rendererId) {}
 
     /** Called when the resolution is changed. Use {@link LauncherPreferences#PREF_SCALE_FACTOR} */
     public abstract void onResolutionChanged();

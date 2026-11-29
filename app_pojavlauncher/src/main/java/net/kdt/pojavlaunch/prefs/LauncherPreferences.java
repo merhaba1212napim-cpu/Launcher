@@ -81,6 +81,15 @@ public class LauncherPreferences {
     public static boolean PREF_AUTO_LTW_117 = true;
     /** Experimental: use the bundled ANGLE library as the EGL layer under LTW */
     public static boolean PREF_ANGLE_EGL = false;
+    /** "dark", "light" or "green"; see ThemeManager */
+    public static String PREF_APP_THEME = "dark";
+    /** Slide-in panels and the login bar animate only when this is on */
+    public static boolean PREF_ANIMATIONS = true;
+    public static boolean PREF_SHOW_MEMORY = false;
+    /** Experimental: stored only, no shader pass uses it yet */
+    public static boolean PREF_SHARPEN_EXPERIMENTAL = false;
+    /** When the chosen renderer does not start, fall back to gl4es on the next launch */
+    public static boolean PREF_AUTO_RENDERER_FALLBACK = true;
 
 
     public static void loadPreferences(Context ctx) {
@@ -128,6 +137,11 @@ public class LauncherPreferences {
         PREF_ADAPTIVE_FPS = DEFAULT_PREF.getBoolean("adaptiveFps", false);
         PREF_AUTO_LTW_117 = DEFAULT_PREF.getBoolean("autoLtw117", true);
         PREF_ANGLE_EGL = DEFAULT_PREF.getBoolean("angleEglLtw", false);
+        PREF_APP_THEME = DEFAULT_PREF.getString("appTheme", "dark");
+        PREF_ANIMATIONS = DEFAULT_PREF.getBoolean("animationsEnabled", true);
+        PREF_SHOW_MEMORY = DEFAULT_PREF.getBoolean("showMemory", false);
+        PREF_SHARPEN_EXPERIMENTAL = DEFAULT_PREF.getBoolean("sharpenExperimental", false);
+        PREF_AUTO_RENDERER_FALLBACK = DEFAULT_PREF.getBoolean("autoRendererFallback", true);
         try {
             PREF_TARGET_FPS = Integer.parseInt(DEFAULT_PREF.getString("targetFps", "0"));
         } catch (NumberFormatException e) {

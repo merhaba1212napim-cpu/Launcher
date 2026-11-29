@@ -10,6 +10,7 @@ import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.prefs.CustomSeekBarPreference;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.utils.RendererDiagnostics;
 
 /**
  * "Video processor" sub-screen: which renderer to use, and how much the image is scaled.
@@ -47,6 +48,10 @@ public class LauncherPreferenceVideoProcessorFragment extends LauncherPreference
         Tools.RenderersList renderersList = Tools.getCompatibleRenderers(getContext());
         rendererListPreference.setEntries(renderersList.rendererDisplayNames);
         rendererListPreference.setEntryValues(renderersList.rendererIds.toArray(new String[0]));
+
+        if (getContext() != null) {
+            requirePreference("rendererDiagnostics").setSummary(RendererDiagnostics.build(getContext()));
+        }
     }
 
     /** The preset whose percentage is nearest to the given render resolution. On a tie the lower, faster one wins. */

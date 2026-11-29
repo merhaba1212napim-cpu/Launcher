@@ -23,6 +23,7 @@ import androidx.core.content.res.ResourcesCompat;
 
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 
 /**
  * The base class for side dialog views
@@ -106,7 +107,7 @@ public abstract class SideDialogView {
         // Attach layouts
         mParent.addView(mDialogLayout);
 
-        mSideDialogAnimator = ObjectAnimator.ofFloat(mDialogLayout, "x", 0).setDuration(600);
+        mSideDialogAnimator = ObjectAnimator.ofFloat(mDialogLayout, "x", 0).setDuration(LauncherPreferences.PREF_ANIMATIONS ? 600 : 0);
         mSideDialogAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
 
         mDialogLayout.setElevation(10);

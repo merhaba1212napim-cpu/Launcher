@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Surface colors that the launcher themes switch. The dark values live in AppTheme (styles.xml). -->
+    <attr name="pojavBackground" format="color" />
+    <attr name="pojavBackgroundStatusBar" format="color" />
+    <attr name="pojavBackgroundBottomBar" format="color" />
+    <attr name="pojavOverlay" format="color" />
+    <attr name="pojavPrimaryText" format="color" />
+    <attr name="pojavSecondaryText" format="color" />
+
+    <!-- Light theme -->
+    <style name="ThemeOverlay.Pojav.Light">
+        <item name="pojavBackground">#F4F4F4</item>
+        <item name="pojavBackgroundStatusBar">#E2E2E2</item>
+        <item name="pojavBackgroundBottomBar">#EBEBEB</item>
+        <item name="pojavOverlay">#C4C4C4</item>
+        <item name="pojavPrimaryText">#1A1A1A</item>
+        <item name="pojavSecondaryText">#555555</item>
+        <item name="android:textColorPrimary">#1A1A1A</item>
+        <item name="android:textColorSecondary">#555555</item>
+        <item name="android:statusBarColor">#E2E2E2</item>
+        <item name="android:navigationBarColor">#F4F4F4</item>
+        <item name="colorAccent">@color/minebutton_color</item>
+    </style>
+
+    <!-- Pojav green: dark surfaces tinted green, with the Minecraft green accent -->
+    <style name="ThemeOverlay.Pojav.Green">
+        <item name="pojavBackground">#131D10</item>
+        <item name="pojavBackgroundStatusBar">#0D150A</item>
+        <item name="pojavBackgroundBottomBar">#101A0C</item>
+        <item name="pojavOverlay">#3C5A34</item>
+        <item name="pojavPrimaryText">#FFFFFF</item>
+        <item name="pojavSecondaryText">#C9E3BE</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#C9E3BE</item>
+        <item name="android:statusBarColor">#0D150A</item>
+        <item name="android:navigationBarColor">#131D10</item>
+        <item name="colorAccent">@color/minebutton_color</item>
+    </style>
+</resources>

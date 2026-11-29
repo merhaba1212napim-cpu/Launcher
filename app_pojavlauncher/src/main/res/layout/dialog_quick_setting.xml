@@ -9,6 +9,38 @@
     android:paddingVertical="@dimen/padding_moderate"
     app:layout_optimizationLevel="standard|dimensions|chains">
 
+    <!-- Renderer: changing it restarts the launcher -->
+    <TextView
+        android:id="@+id/editRenderer_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:gravity="center"
+        android:paddingEnd="5dp"
+        android:text="@string/mcl_setting_category_renderer"
+
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Spinner
+        android:id="@+id/editRenderer_spinner"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_36sdp"
+
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/editRenderer_textView" />
+
+    <Button
+        android:id="@+id/editRenderer_restart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/feature_renderer_switch_restart"
+
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/editRenderer_spinner" />
+
     <!-- Resolution settings -->
     <TextView
         android:id="@+id/editResolution_textView"
@@ -20,7 +52,7 @@
         android:text="@string/mcl_setting_title_resolution_scaler"
 
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/editRenderer_restart" />
 
     <com.kdt.CustomSeekbar
         android:id="@+id/editResolution_seekbar"
