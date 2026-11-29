@@ -1,4 +1,4 @@
-name: enhanced launcher v1.2.4
+name: enhanced launcher v1.2.6
 
 on:
   push:
@@ -68,17 +68,18 @@ jobs:
           ls -lh app_pojavlauncher/build/outputs/apk/debug/
           test -f app_pojavlauncher/build/outputs/apk/debug/*.apk
 
+      # Version from build.gradle, used for the release tag, name and notes
+      - name: Surum bilgisini oku
+        id: surum
+        run: |
+          V=$(grep -oP 'versionName "\K[^"]+' app_pojavlauncher/build.gradle)
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
       # GitHub Release
       - name: Release Olustur ve APK Yukle
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.4
-          name: Enhanced Launcher v1.2.4
-          body: |
-            Enhanced Launcher v1.2.4
-
-            - Demo modu kaldirildi: tam oyun icin gercek Microsoft profili gerekir.
-            - Eski demo hesaplari acilista temizlenir, hesabi yeniden ekleyin.
-            - Ekranlar arasi animasyonlar ve Animasyonlar anahtari.
-            - Tema, renderer tanilama, otomatik gl4es, bellek sayaci, yedekleme.
+          tag_name: v${{ steps.surum.outputs.version }}
+          name: Enhanced Launcher v${{ steps.surum.outputs.version }}
+          body_path: SURUM_${{ steps.surum.outputs.version }}.md
           files: app_pojavlauncher/build/outputs/apk/debug/*.apk
