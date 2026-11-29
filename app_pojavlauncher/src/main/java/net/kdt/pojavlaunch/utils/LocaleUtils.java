@@ -2,7 +2,6 @@ package net.kdt.pojavlaunch.utils;
 
 
 import static net.kdt.pojavlaunch.prefs.LauncherPreferences.DEFAULT_PREF;
-import static net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_FORCE_ENGLISH;
 
 import android.content.*;
 import android.content.res.*;
@@ -23,18 +22,19 @@ public class LocaleUtils extends ContextWrapper {
             DEFAULT_PREF = PreferenceManager.getDefaultSharedPreferences(context);
             // Too early to initialize all prefs here, as this is called by PojavApplication
             // before storage checks are done and before the storage paths are initialized.
-            // So only initialize PREF_FORCE_ENGLISH for the check below.
-            PREF_FORCE_ENGLISH = DEFAULT_PREF.getBoolean("force_english", false);
         }
 
-        if(PREF_FORCE_ENGLISH){
+        // "system" means: leave the device language alone. Anything else is a language tag (e.g. "tr", "pt-BR").
+        String languageTag = DEFAULT_PREF.getString("app_language", "system");
+        if(!"system".equals(languageTag)){
+            Locale chosen = Locale.forLanguageTag(languageTag);
             Resources resources = context.getResources();
             Configuration configuration = resources.getConfiguration();
 
-            configuration.setLocale(Locale.ENGLISH);
-            Locale.setDefault(Locale.ENGLISH);
+            configuration.setLocale(chosen);
+            Locale.setDefault(chosen);
             if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N){
-                LocaleList localeList = new LocaleList(Locale.ENGLISH);
+                LocaleList localeList = new LocaleList(chosen);
                 LocaleList.setDefault(localeList);
                 configuration.setLocales(localeList);
             }

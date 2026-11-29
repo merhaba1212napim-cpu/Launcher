@@ -1390,8 +1390,9 @@ public final class Tools {
             if(rendererId.contains("ltw") && !deviceHasOpenGLES3) continue;
             if(rendererId.equals("opengles3_ltw") && !appHasLtw) continue;
             if(rendererId.equals("opengles3_ltw_custom") && !appHasCustomLtw) continue;
+            if(rendererId.equals("opengles2_ng") && !new File(Tools.NATIVE_LIB_DIR, "libr_ng_gl4es.so").exists()) continue;
             rendererIds.add(rendererId);
-            rendererNames.add(defaultRendererNames[i]);
+            rendererNames.add(i < defaultRendererNames.length ? defaultRendererNames[i] : rendererId);
         }
         // Renderer libraries dropped into jniLibs as libr_<name>.so (see DropInRenderers)
         if (deviceHasOpenGLES3 && NATIVE_LIB_DIR != null) {

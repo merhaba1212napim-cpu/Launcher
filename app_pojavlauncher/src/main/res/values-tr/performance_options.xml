@@ -45,4 +45,7 @@
         <item>80</item>
         <item>100</item>
     </string-array>
+    <string name="preference_app_language_title">Uygulama dili</string>
+    <string name="preference_app_language_summary">Dili seç. Uygulamayı yeniden başlatınca uygulanır.</string>
+    <string name="mcl_setting_renderer_ng_gl4es">NG-GL4ES (gl4es çatalı, GLES 2/3) - özel derleme</string>
 </resources>
