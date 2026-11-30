@@ -43,7 +43,6 @@ public class MainMenuFragment extends Fragment {
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
-        View mNewsButton = view.findViewById(R.id.news_button); // fragment_launcher.xml'deki gerçek buton ID'si ile kontrol et
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
@@ -62,7 +61,7 @@ public class MainMenuFragment extends Fragment {
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
 
         mOpenDirectoryButton.setOnClickListener((v)-> {
-            Tools.switchDemo(Tools.isDemoProfile(v.getContext()));
+            Tools.switchDemo(Tools.isDemoProfile(v.getContext())); // avoid switching accounts being able to access
             if(Tools.isDemoProfile(v.getContext())){
                 Toast.makeText(v.getContext(), R.string.toast_not_available_demo, Toast.LENGTH_LONG).show();
                 return;
@@ -70,13 +69,6 @@ public class MainMenuFragment extends Fragment {
 
             openPath(v.getContext(), getCurrentProfileDirectory(), false);
         });
-
-        if (mNewsButton != null) {
-            mNewsButton.setOnLongClickListener((v)->{
-                Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
-                return true;
-            });
-        }
     }
 
     private File getCurrentProfileDirectory() {
@@ -95,6 +87,7 @@ public class MainMenuFragment extends Fragment {
     }
 
     private void runInstallerWithConfirmation(boolean isCustomArgs) {
+        // avoid using custom installers to install a version
         if(Tools.isDemoProfile(requireContext())){
             Toast.makeText(requireContext(), R.string.toast_not_available_demo, Toast.LENGTH_LONG).show();
             return;
