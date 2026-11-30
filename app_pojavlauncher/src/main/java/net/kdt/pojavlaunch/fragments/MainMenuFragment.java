@@ -108,4 +108,5 @@ public class MainMenuFragment extends Fragment {
         else
             Toast.makeText(requireContext(), R.string.tasks_ongoing, Toast.LENGTH_LONG).show();
     }
-            }
+                                                                   }
+            
