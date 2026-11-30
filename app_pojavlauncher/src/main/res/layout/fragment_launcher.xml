@@ -30,7 +30,7 @@
         android:layout_height="48dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="4dp"
-        android:text="@string/main_controls"
+        android:text="Controls"
         app:layout_constraintEnd_toStartOf="@+id/install_jar_button"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/github_button" />
@@ -41,7 +41,7 @@
         android:layout_height="48dp"
         android:layout_marginStart="4dp"
         android:layout_marginTop="8dp"
-        android:text="@string/main_install_jar"
+        android:text="Install JAR"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/custom_control_button"
         app:layout_constraintTop_toBottomOf="@+id/github_button" />
@@ -63,7 +63,7 @@
         android:layout_height="48dp"
         android:layout_marginStart="4dp"
         android:layout_marginTop="8dp"
-        android:text="@string/main_open_files"
+        android:text="Open Files"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/share_logs_button"
         app:layout_constraintTop_toBottomOf="@+id/install_jar_button" />
