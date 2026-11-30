@@ -41,22 +41,15 @@ public class MainMenuFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        Button mGithubButton = view.findViewById(R.id.github_button);
         Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
         Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
         Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
         Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
+        Button mGithubButton = view.findViewById(R.id.github_button);
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
-
-        if (mGithubButton != null) {
-            mGithubButton.setOnClickListener(v -> {
-                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL));
-                startActivity(browserIntent);
-            });
-        }
 
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
@@ -79,6 +72,12 @@ public class MainMenuFragment extends Fragment {
 
             openPath(v.getContext(), getCurrentProfileDirectory(), false);
         });
+
+        if (mGithubButton != null) {
+            mGithubButton.setOnClickListener(v ->
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL)))
+            );
+        }
     }
 
     private File getCurrentProfileDirectory() {
@@ -108,5 +107,4 @@ public class MainMenuFragment extends Fragment {
         else
             Toast.makeText(requireContext(), R.string.tasks_ongoing, Toast.LENGTH_LONG).show();
     }
-                                                                   }
-            
+}
