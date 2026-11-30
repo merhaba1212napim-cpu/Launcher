@@ -34,6 +34,18 @@
             />
 
         <androidx.preference.SwitchPreferenceCompat
+            android:key="shaderCacheEnabled"
+            android:defaultValue="true"
+            android:title="@string/feature_shader_cache_title"
+            android:summary="@string/feature_shader_cache_summary"
+            />
+
+        <androidx.preference.Preference
+            android:key="shaderCacheClear"
+            android:title="@string/feature_shader_cache_clear_title"
+            />
+
+        <androidx.preference.SwitchPreferenceCompat
             android:key="sharpenExperimental"
             android:defaultValue="false"
             android:title="@string/feature_sharpen_title"
@@ -47,7 +59,47 @@
             android:summary="@string/feature_auto_fallback_summary"
             />
 
-        <!-- Always last on the screen: summary is filled in by the fragment -->
+    </PreferenceCategory>
+
+    <!-- Image settings of the selected renderer; the fragment shows only one of these groups -->
+    <PreferenceCategory
+        android:key="rsGl4esCategory"
+        android:title="@string/feature_gl4es_group">
+        <androidx.preference.ListPreference
+            android:key="rs_gl4es_mipmap"
+            android:title="@string/feature_mipmap_title"
+            android:entries="@array/feature_mipmap_entries"
+            android:entryValues="@array/feature_mipmap_entries"
+            android:defaultValue="3"
+            app2:useSimpleSummaryProvider="true" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="rs_gl4es_normalize"
+            android:defaultValue="true"
+            android:title="@string/feature_normalize_title"
+            android:summary="@string/feature_normalize_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="rsZinkCategory"
+        android:title="@string/feature_zink_group">
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="vsync_in_zink"
+            android:defaultValue="true"
+            android:title="@string/feature_vsync_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="rsNoneCategory"
+        android:title="@string/feature_none_group">
+        <androidx.preference.Preference
+            android:key="rsNoneInfo"
+            android:persistent="false"
+            android:selectable="false"
+            android:title="@string/feature_none_message" />
+    </PreferenceCategory>
+
+    <!-- Always last on the screen: summary is filled in by the fragment -->
+    <PreferenceCategory android:title="@string/feature_renderer_diagnostics_title">
         <androidx.preference.Preference
             android:key="rendererDiagnostics"
             android:persistent="false"

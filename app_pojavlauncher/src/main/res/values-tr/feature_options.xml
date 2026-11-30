@@ -51,4 +51,32 @@
     <string name="feature_backup_done">Ayarlar dosyaya kaydedildi.</string>
     <string name="feature_restore_done">%1$d ayar geri yüklendi.</string>
     <string name="feature_backup_failed">Ayar dosyası okunamadı veya yazılamadı.</string>
+
+    <!-- Shader önbelleği -->
+    <string name="feature_shader_cache_title">Shader önbelleği</string>
+    <string name="feature_shader_cache_summary">Derlenen shader\'ları açılışlar arasında saklar, oyunun daha hızlı açılmasını sağlar. Kapatırsan önbellek kullanılmaz.</string>
+    <string name="feature_shader_cache_clear_title">Shader önbelleğini temizle</string>
+    <string name="feature_shader_cache_cleared">Shader önbelleği temizlendi.</string>
+
+    <!-- Renderer\'a özel görüntü ayarları -->
+    <string name="feature_gl4es_group">gl4es (OpenGL ES 2)</string>
+    <string name="feature_zink_group">Zink (Vulkan)</string>
+    <string name="feature_none_group">Diğer renderer\'lar</string>
+    <string name="feature_none_message">Bu renderer için ek görüntü ayarı henüz yok.</string>
+    <string name="feature_mipmap_title">Mipmap modu (LIBGL_MIPMAP)</string>
+    <string-array name="feature_mipmap_entries">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="feature_normalize_title">Normalleri düzelt (LIBGL_NORMALIZE)</string>
+    <string name="feature_normalize_summary">gl4es\'te beyaz bayrak ve koyun renklerini düzeltir.</string>
+    <string name="feature_vsync_title">Zink\'te VSync</string>
+
+    <!-- Hata ayıklama ekranı -->
+    <string name="feature_debug_title">Hata ayıklama</string>
+    <string name="feature_debug_summary">Hata bildirimi için cihaz, renderer ve log bilgileri.</string>
+    <string name="feature_debug_share">Son log\'u paylaş</string>
+    <string name="feature_debug_log_missing">Henüz log yok. Önce bir oyun başlat.</string>
 </resources>

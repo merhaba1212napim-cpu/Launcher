@@ -90,6 +90,12 @@ public class LauncherPreferences {
     public static boolean PREF_SHARPEN_EXPERIMENTAL = false;
     /** When the chosen renderer does not start, fall back to gl4es on the next launch */
     public static boolean PREF_AUTO_RENDERER_FALLBACK = true;
+    /** Keep compiled shaders between launches (MESA_GLSL_CACHE_DIR) */
+    public static boolean PREF_SHADER_CACHE = true;
+    /** gl4es LIBGL_MIPMAP value, "0".."3" */
+    public static String PREF_GL4ES_MIPMAP = "3";
+    /** gl4es LIBGL_NORMALIZE: fixes white banners and sheep */
+    public static boolean PREF_GL4ES_NORMALIZE = true;
 
 
     public static void loadPreferences(Context ctx) {
@@ -142,6 +148,9 @@ public class LauncherPreferences {
         PREF_SHOW_MEMORY = DEFAULT_PREF.getBoolean("showMemory", false);
         PREF_SHARPEN_EXPERIMENTAL = DEFAULT_PREF.getBoolean("sharpenExperimental", false);
         PREF_AUTO_RENDERER_FALLBACK = DEFAULT_PREF.getBoolean("autoRendererFallback", true);
+        PREF_SHADER_CACHE = DEFAULT_PREF.getBoolean("shaderCacheEnabled", true);
+        PREF_GL4ES_MIPMAP = DEFAULT_PREF.getString("rs_gl4es_mipmap", "3");
+        PREF_GL4ES_NORMALIZE = DEFAULT_PREF.getBoolean("rs_gl4es_normalize", true);
         try {
             PREF_TARGET_FPS = Integer.parseInt(DEFAULT_PREF.getString("targetFps", "0"));
         } catch (NumberFormatException e) {

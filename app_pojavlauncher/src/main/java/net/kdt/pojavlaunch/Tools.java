@@ -109,6 +109,8 @@ public final class Tools {
     public static String NATIVE_LIB_DIR;
     public static String DIR_DATA; //Initialized later to get context
     public static File DIR_CACHE;
+    /** Compiled shader cache (MESA_GLSL_CACHE_DIR), kept apart from other cache files */
+    public static File DIR_SHADER_CACHE;
     public static String MULTIRT_HOME;
     public static String LOCAL_RENDERER = null;
     public static int DEVICE_ARCHITECTURE;
@@ -179,6 +181,9 @@ public final class Tools {
      */
     public static void initEarlyConstants(Context ctx) {
         DIR_CACHE = ctx.getCacheDir();
+        DIR_SHADER_CACHE = new File(DIR_CACHE, "shader_cache");
+        //noinspection ResultOfMethodCallIgnored
+        DIR_SHADER_CACHE.mkdirs();
         DIR_DATA = ctx.getFilesDir().getParent();
         MULTIRT_HOME = DIR_DATA + "/runtimes";
         DIR_ACCOUNT_NEW = DIR_DATA + "/accounts";

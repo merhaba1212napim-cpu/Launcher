@@ -51,4 +51,32 @@
     <string name="feature_backup_done">Settings saved to the file.</string>
     <string name="feature_restore_done">%1$d settings restored.</string>
     <string name="feature_backup_failed">Could not read or write the settings file.</string>
+
+    <!-- Shader cache -->
+    <string name="feature_shader_cache_title">Shader cache</string>
+    <string name="feature_shader_cache_summary">Keeps compiled shaders between launches for faster starts. Turn off to disable the cache.</string>
+    <string name="feature_shader_cache_clear_title">Clear shader cache</string>
+    <string name="feature_shader_cache_cleared">Shader cache cleared.</string>
+
+    <!-- Renderer-specific image settings -->
+    <string name="feature_gl4es_group">gl4es (OpenGL ES 2)</string>
+    <string name="feature_zink_group">Zink (Vulkan)</string>
+    <string name="feature_none_group">Other renderers</string>
+    <string name="feature_none_message">This renderer has no extra image settings yet.</string>
+    <string name="feature_mipmap_title">Mipmap mode (LIBGL_MIPMAP)</string>
+    <string-array name="feature_mipmap_entries">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="feature_normalize_title">Normalize normals (LIBGL_NORMALIZE)</string>
+    <string name="feature_normalize_summary">Fixes white banners and sheep on gl4es.</string>
+    <string name="feature_vsync_title">VSync in Zink</string>
+
+    <!-- Debug screen -->
+    <string name="feature_debug_title">Debug</string>
+    <string name="feature_debug_summary">Device, renderer and log information for bug reports.</string>
+    <string name="feature_debug_share">Share latest log</string>
+    <string name="feature_debug_log_missing">No log yet. Start a game first.</string>
 </resources>

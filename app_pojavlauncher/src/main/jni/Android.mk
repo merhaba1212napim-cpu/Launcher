@@ -83,7 +83,8 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := awt_xawt
 # LOCAL_CFLAGS += -DHEADLESS
 LOCAL_EXPORT_C_INCLUDES := $(LOCAL_PATH)
-LOCAL_SHARED_LIBRARIES := awt_headless
+# No DT_NEEDED on awt_headless: that fake lib is deleted from the APK below, and
+# Android ignores LD_LIBRARY_PATH, so the dependency made dlopen fail at JVM start.
 LOCAL_SRC_FILES := xawt_fake.c
 include $(BUILD_SHARED_LIBRARY)
 

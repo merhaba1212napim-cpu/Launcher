@@ -2,6 +2,7 @@ package net.kdt.pojavlaunch.prefs.screens;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.preference.ListPreference;
 import androidx.preference.PreferenceManager;
@@ -52,6 +53,38 @@ public class LauncherPreferenceVideoProcessorFragment extends LauncherPreference
         if (getContext() != null) {
             requirePreference("rendererDiagnostics").setSummary(RendererDiagnostics.build(getContext()));
         }
+
+        // Renderer-specific settings: only the group of the selected renderer is shown
+        rendererListPreference.setOnPreferenceChangeListener((preference, newValue) -> {
+            updateRendererGroups((String) newValue);
+            return true;
+        });
+        updateRendererGroups(LauncherPreferences.PREF_RENDERER);
+
+        requirePreference("shaderCacheClear").setOnPreferenceClickListener(preference -> {
+            Context context = getContext();
+            if (context == null) return true;
+            deleteRecursively(Tools.DIR_SHADER_CACHE);
+            Tools.DIR_SHADER_CACHE.mkdirs();
+            Toast.makeText(context, R.string.feature_shader_cache_cleared, Toast.LENGTH_SHORT).show();
+            return true;
+        });
+    }
+
+    private void updateRendererGroups(String rendererId) {
+        boolean gl4es = "opengles2".equals(rendererId);
+        boolean zink = "vulkan_zink".equals(rendererId);
+        requirePreference("rsGl4esCategory").setVisible(gl4es);
+        requirePreference("rsZinkCategory").setVisible(zink);
+        requirePreference("rsNoneCategory").setVisible(!gl4es && !zink);
+    }
+
+    private static void deleteRecursively(java.io.File file) {
+        if (file == null || !file.exists()) return;
+        java.io.File[] children = file.listFiles();
+        if (children != null) for (java.io.File child : children) deleteRecursively(child);
+        //noinspection ResultOfMethodCallIgnored
+        file.delete();
     }
 
     /** The preset whose percentage is nearest to the given render resolution. On a tie the lower, faster one wins. */

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app2="http://schemas.android.com/apk/res-auto">
+
+    <net.kdt.pojavlaunch.prefs.BackButtonPreference/>
+
+    <PreferenceCategory android:title="@string/feature_debug_title">
+        <Preference android:key="debug_launcher" android:title="Launcher" android:selectable="false" android:persistent="false" />
+        <Preference android:key="debug_device" android:title="Device" android:selectable="false" android:persistent="false" />
+        <Preference android:key="debug_android" android:title="Android" android:selectable="false" android:persistent="false" />
+        <Preference android:key="debug_abi" android:title="ABI" android:selectable="false" android:persistent="false" />
+        <Preference android:key="debug_gpu" android:title="GPU" android:selectable="false" android:persistent="false" />
+        <Preference android:key="debug_renderer" android:title="Renderer" android:selectable="false" android:persistent="false" />
+        <Preference android:key="debug_runtimes" android:title="Java runtimes" android:selectable="false" android:persistent="false" />
+        <Preference android:key="debug_log" android:title="Latest log" android:selectable="false" android:persistent="false" />
+        <Preference android:key="debug_share_log" android:title="@string/feature_debug_share" />
+    </PreferenceCategory>
+</PreferenceScreen>

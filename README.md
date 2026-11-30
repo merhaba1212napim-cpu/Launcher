@@ -1,7 +1,7 @@
 <h1 align="center">Enhanced Launcher</h1>
 
 <p align="center">
-  <img src="assets/logo.jpg" width="200" alt="Enhanced Launcher logo">
+  <img src="assets/logo.png" width="200" alt="Enhanced Launcher logo">
 </p>
 
 <p align="center">
@@ -32,6 +32,10 @@ Minecraft is a trademark of Mojang Studios / Microsoft. This launcher does not i
 - **Quick renderer switch in game:** The in-game quick settings menu lets you pick a renderer. Applying it saves the choice and restarts the launcher (the running game closes, so start it again afterwards).
 - **Settings backup and restore:** Export your launcher settings to a JSON file and import them later from the Miscellaneous screen. Tokens, passwords, and email addresses are never written to the backup and are ignored on import.
 - **Full game by default:** An account without a Minecraft profile now shows an error instead of silently falling back to a demo session.
+- **Shader cache:** Compiled shaders are kept between launches (`MESA_GLSL_CACHE_DIR`). You can turn the cache off or clear it from the video processor screen.
+- **Renderer-specific image settings:** The video processor screen shows the settings of the selected renderer only: gl4es mipmap and normal handling, and VSync for Zink.
+- **Debug screen:** Device, Android version, ABI, GPU, renderer, installed Java runtimes and the latest log size, with a button to share the log. It is under Miscellaneous.
+- **Cleaner main menu:** The wiki and Discord buttons were removed.
 - **Experimental sharpening setting:** A switch in the video processor screen, stored for future use. In this version it has no visible effect yet.
 - **FSR 1 sources:** AMD FidelityFX Super Resolution 1.0 headers are included under `app_pojavlauncher/src/main/jni/third_party/fsr/` (MIT license). They are not wired into the render path yet.
 
@@ -45,11 +49,16 @@ Minecraft is a trademark of Mojang Studios / Microsoft. This launcher does not i
 | Vulkan (Zink) | Mesa Zink over Vulkan | Needs a device with Vulkan support and the Zink binary |
 | OpenGL ES 3 (LTW) | LTW library | Used automatically for Minecraft 1.17 and newer when available |
 | OpenGL ES 3 (LTW custom) | Custom LTW build | Included in the APK for arm64 devices |
+| MobileGlues (custom) | [MobileGlues](https://github.com/MobileGL-Dev/MobileGlues) | OpenGL to OpenGL ES translation layer, bundled as `libr_mobileglues.so` (LGPL-2.1). Its settings are read from `/sdcard/MG` |
 | OpenGL ES 2 (NG-GL4ES) | NG-GL4ES | Available when `libr_ng_gl4es.so` is present in the build |
 
 Custom renderers can be dropped into `app_pojavlauncher/src/main/jniLibs/arm64-v8a/` as `libr_<name>.so`. See `RENDERER_DROPIN.md` for the requirements.
 
 ---
+
+## About MobileGlues
+
+MobileGlues is an OpenGL to OpenGL ES translation layer. It is bundled in the APK as `libr_mobileglues.so` and selected as the custom MobileGlues renderer. It is distributed under the GNU LGPL-2.1, see the MobileGlues project for its license and documentation. Its own configuration is read from `/sdcard/MG`, and the debug screen shows which renderer is active.
 
 ## Requirements
 

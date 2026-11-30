@@ -175,7 +175,7 @@ public class JREUtils {
         envMap.put("JAVA_HOME", jreHome);
         envMap.put("HOME", Tools.DIR_GAME_HOME);
         envMap.put("TMPDIR", Tools.DIR_CACHE.getAbsolutePath());
-        envMap.put("LIBGL_MIPMAP", "3");
+        envMap.put("LIBGL_MIPMAP", LauncherPreferences.PREF_GL4ES_MIPMAP);
 
         // Prevent OptiFine (and other error-reporting stuff in Minecraft) from balooning the log
         envMap.put("LIBGL_NOERROR", "1");
@@ -184,7 +184,7 @@ public class JREUtils {
         envMap.put("LIBGL_NOINTOVLHACK", "1");
 
         // Fix white color on banner and sheep, since GL4ES 1.1.5
-        envMap.put("LIBGL_NORMALIZE", "1");
+        envMap.put("LIBGL_NORMALIZE", LauncherPreferences.PREF_GL4ES_NORMALIZE ? "1" : "0");
 
         if(PREF_DUMP_SHADERS)
             envMap.put("LIBGL_VGPU_DUMP", "1");
@@ -199,7 +199,11 @@ public class JREUtils {
 
         envMap.put("FORCE_VSYNC", String.valueOf(LauncherPreferences.PREF_FORCE_VSYNC));
 
-        envMap.put("MESA_GLSL_CACHE_DIR", Tools.DIR_CACHE.getAbsolutePath());
+        if (LauncherPreferences.PREF_SHADER_CACHE) {
+            envMap.put("MESA_GLSL_CACHE_DIR", Tools.DIR_SHADER_CACHE.getAbsolutePath());
+        } else {
+            envMap.put("MESA_SHADER_CACHE_DISABLE", "true");
+        }
         envMap.put("force_glsl_extensions_warn", "true");
         envMap.put("allow_higher_compat_version", "true");
         envMap.put("allow_glsl_extension_directive_midshader", "true");
