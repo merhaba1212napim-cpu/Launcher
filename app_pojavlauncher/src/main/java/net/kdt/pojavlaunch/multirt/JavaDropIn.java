@@ -55,13 +55,27 @@ public final class JavaDropIn {
         for (String file : files) {
             String name = runtimeNameFor(file);
             if (name == null) continue;
-            if (isInstalled(new File(Tools.MULTIRT_HOME, name))) continue;
+            if (isInstalled(new File(Tools.MULTIRT_HOME, name))) {
+                // Already unpacked: still refresh the fake libawt_xawt.so, so runtimes installed by an older build get it
+                refreshNatives(name);
+                continue;
+            }
             try (InputStream in = assets.open(ASSET_DIR + "/" + file)) {
                 MultiRTUtils.installRuntimeNamed(nativeLibDir, in, name);
+                // Without this, libawt_xawt.so is never copied into the runtime and the JVM fails to start
+                MultiRTUtils.postPrepare(name);
                 Log.i(TAG, "Installed Java runtime '" + name + "'");
             } catch (Exception e) {
                 Log.e(TAG, "Could not install Java runtime '" + name + "'", e);
             }
+        }
+    }
+
+    private static void refreshNatives(String name) {
+        try {
+            MultiRTUtils.postPrepare(name);
+        } catch (IOException e) {
+            Log.e(TAG, "Could not refresh natives of Java runtime '" + name + "'", e);
         }
     }
 }
