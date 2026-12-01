@@ -79,4 +79,42 @@
     <string name="feature_debug_summary">Device, renderer and log information for bug reports.</string>
     <string name="feature_debug_share">Share latest log</string>
     <string name="feature_debug_log_missing">No log yet. Start a game first.</string>
+
+    <!-- MobileGlues renderer settings (video processor) -->
+    <string name="feature_mg_group">MobileGlues (OpenGL ES)</string>
+    <string name="feature_mg_glsl_cache_title">Max GLSL cache size</string>
+    <string name="feature_mg_angle_title">Use ANGLE as driver</string>
+    <string-array name="feature_mg_angle_entries">
+        <item>Disable if possible</item>
+        <item>Enable if possible</item>
+        <item>Disabled</item>
+        <item>Enabled</item>
+    </string-array>
+    <string-array name="feature_mg_angle_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="feature_mg_error_title">Error filtering</string>
+    <string-array name="feature_mg_error_entries">
+        <item>Auto</item>
+        <item>Don\'t ignore</item>
+        <item>Ignore shader/program errors</item>
+        <item>Ignore shader/program/framebuffer errors</item>
+    </string-array>
+    <string-array name="feature_mg_error_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="feature_mg_timer_title">Disable GPU utilization in F3 menu</string>
+    <string name="feature_mg_timer_summary">Fixes random crashes when F3 is open on some Mali devices.</string>
+    <string name="feature_mg_depth_title">Fix hand and held items going through blocks</string>
+    <string name="feature_mg_depth_summary">Only affects ANGLE, can affect performance.</string>
+    <string name="feature_mg_compute_title">Advertise experimental Compute Shader extension</string>
+    <string name="feature_mg_compute_summary">May help with shaderpack glitches. Disable if not needed, can cause crashes.</string>
+    <string name="feature_mg_dsa_title">Advertise experimental Direct State Access extension</string>
+    <string name="feature_mg_dsa_summary">May help with Iris shaderpacks, required for the AcceleratedRendering mod.</string>
 </resources>

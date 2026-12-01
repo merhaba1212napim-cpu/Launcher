@@ -89,6 +89,50 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:key="rsMobileGluesCategory"
+        android:title="@string/feature_mg_group">
+        <androidx.preference.EditTextPreference
+            android:key="rs_mg_glsl_cache"
+            android:title="@string/feature_mg_glsl_cache_title"
+            android:inputType="number"
+            android:defaultValue="128" />
+        <androidx.preference.ListPreference
+            android:key="rs_mg_angle"
+            android:title="@string/feature_mg_angle_title"
+            android:entries="@array/feature_mg_angle_entries"
+            android:entryValues="@array/feature_mg_angle_values"
+            android:defaultValue="1"
+            app2:useSimpleSummaryProvider="true" />
+        <androidx.preference.ListPreference
+            android:key="rs_mg_errorSetting"
+            android:title="@string/feature_mg_error_title"
+            android:entries="@array/feature_mg_error_entries"
+            android:entryValues="@array/feature_mg_error_values"
+            android:defaultValue="0"
+            app2:useSimpleSummaryProvider="true" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="rs_mg_timerQueryExt"
+            android:defaultValue="false"
+            android:title="@string/feature_mg_timer_title"
+            android:summary="@string/feature_mg_timer_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="rs_mg_angleDepthClearFixMode"
+            android:defaultValue="false"
+            android:title="@string/feature_mg_depth_title"
+            android:summary="@string/feature_mg_depth_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="rs_mg_computeShaderext"
+            android:defaultValue="false"
+            android:title="@string/feature_mg_compute_title"
+            android:summary="@string/feature_mg_compute_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="rs_mg_dsaExt"
+            android:defaultValue="false"
+            android:title="@string/feature_mg_dsa_title"
+            android:summary="@string/feature_mg_dsa_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="rsNoneCategory"
         android:title="@string/feature_none_group">
         <androidx.preference.Preference

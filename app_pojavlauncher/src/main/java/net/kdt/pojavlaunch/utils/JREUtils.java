@@ -227,6 +227,9 @@ public class JREUtils {
                 envMap.put("LIBGL_ES", "3");
                 envMap.put("POJAVEXEC_EGL", NATIVE_LIB_DIR + "/" + DropInRenderers.libraryFileForId(LOCAL_RENDERER));
             }
+            if(MobileGluesSettings.isSelected(LOCAL_RENDERER)) {
+                envMap.put("MG_DIR_PATH", MobileGluesSettings.dataDir().getAbsolutePath());
+            }
             if(LOCAL_RENDERER.equals("opengles3_ltw")) {
                 envMap.put("LIBGL_ES", "3");
                 envMap.put("POJAVEXEC_EGL","libltw.so");
@@ -519,6 +522,16 @@ public class JREUtils {
                 Log.w("RENDER_LIBRARY", "No renderer selected, defaulting to opengles2");
                 renderLibrary = "libgl4es_114.so";
                 break;
+        }
+
+        if (MobileGluesSettings.isSelected(LOCAL_RENDERER)) {
+            // MobileGlues reads its config folder when it loads, so both must be ready first
+            try {
+                MobileGluesSettings.writeConfig();
+                Os.setenv("MG_DIR_PATH", MobileGluesSettings.dataDir().getAbsolutePath(), true);
+            } catch (IOException | ErrnoException e) {
+                Log.wtf("RENDER_LIBRARY", "Failed to prepare MobileGlues settings", e);
+            }
         }
 
         if (!dlopen(renderLibrary) && !dlopen(findInLdLibPath(renderLibrary))) {

@@ -79,4 +79,42 @@
     <string name="feature_debug_summary">Hata bildirimi için cihaz, renderer ve log bilgileri.</string>
     <string name="feature_debug_share">Son log\'u paylaş</string>
     <string name="feature_debug_log_missing">Henüz log yok. Önce bir oyun başlat.</string>
+
+    <!-- MobileGlues renderer ayarları (video işlemci) -->
+    <string name="feature_mg_group">MobileGlues (OpenGL ES)</string>
+    <string name="feature_mg_glsl_cache_title">En büyük GLSL önbellek boyutu</string>
+    <string name="feature_mg_angle_title">Sürücü olarak ANGLE kullan</string>
+    <string-array name="feature_mg_angle_entries">
+        <item>Mümkünse kapat</item>
+        <item>Mümkünse aç</item>
+        <item>Kapalı</item>
+        <item>Açık</item>
+    </string-array>
+    <string-array name="feature_mg_angle_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="feature_mg_error_title">Hata filtreleme</string>
+    <string-array name="feature_mg_error_entries">
+        <item>Otomatik</item>
+        <item>Yoksayma</item>
+        <item>Shader/program hatalarını yoksay</item>
+        <item>Shader/program/framebuffer hatalarını yoksay</item>
+    </string-array>
+    <string-array name="feature_mg_error_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string name="feature_mg_timer_title">F3 menüsünde GPU kullanımını kapat</string>
+    <string name="feature_mg_timer_summary">Bazı Mali cihazlarda F3 açıkken oluşan rastgele çökmeleri düzeltir.</string>
+    <string name="feature_mg_depth_title">El ve elde tutulan eşyaların bloklardan geçmesini düzelt</string>
+    <string name="feature_mg_depth_summary">Yalnızca ANGLE\'ı etkiler, performansı etkileyebilir.</string>
+    <string name="feature_mg_compute_title">Deneysel Compute Shader uzantısını bildir</string>
+    <string name="feature_mg_compute_summary">Shader paketi hatalarına yardımcı olabilir. Gerekmiyorsa kapatın, çökmelere neden olabilir.</string>
+    <string name="feature_mg_dsa_title">Deneysel Direct State Access uzantısını bildir</string>
+    <string name="feature_mg_dsa_summary">Iris shader paketlerine yardımcı olabilir, AcceleratedRendering modu için gerekir.</string>
 </resources>

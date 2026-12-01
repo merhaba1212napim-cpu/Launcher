@@ -11,6 +11,7 @@ import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.prefs.CustomSeekBarPreference;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.prefs.MobileGluesSettings;
 import net.kdt.pojavlaunch.utils.RendererDiagnostics;
 
 /**
@@ -74,9 +75,11 @@ public class LauncherPreferenceVideoProcessorFragment extends LauncherPreference
     private void updateRendererGroups(String rendererId) {
         boolean gl4es = "opengles2".equals(rendererId);
         boolean zink = "vulkan_zink".equals(rendererId);
+        boolean mobileGlues = MobileGluesSettings.isSelected(rendererId);
         requirePreference("rsGl4esCategory").setVisible(gl4es);
         requirePreference("rsZinkCategory").setVisible(zink);
-        requirePreference("rsNoneCategory").setVisible(!gl4es && !zink);
+        requirePreference("rsMobileGluesCategory").setVisible(mobileGlues);
+        requirePreference("rsNoneCategory").setVisible(!gl4es && !zink && !mobileGlues);
     }
 
     private static void deleteRecursively(java.io.File file) {
