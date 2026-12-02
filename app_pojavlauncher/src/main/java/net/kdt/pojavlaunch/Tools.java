@@ -405,7 +405,9 @@ public final class Tools {
 
     public static void getCacioJavaArgs(List<String> javaArgList, boolean isJava8) {
         // Caciocavallo config AWT-enabled version
-        javaArgList.add("-Djava.awt.headless=false");
+        // headless=true: the bundled runtimes keep Font.initIDs only in libawt_headless.so, so with
+        // headless=false the JVM fails with UnsatisfiedLinkError on java.awt.Font.initIDs
+        javaArgList.add("-Djava.awt.headless=true");
         javaArgList.add("-Dcacio.managed.screensize=" + AWTCanvasView.AWT_CANVAS_WIDTH + "x" + AWTCanvasView.AWT_CANVAS_HEIGHT);
         javaArgList.add("-Dcacio.font.fontmanager=sun.awt.X11FontManager");
         javaArgList.add("-Dcacio.font.fontscaler=sun.font.FreetypeFontScaler");
