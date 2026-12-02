@@ -86,8 +86,8 @@ public class LauncherPreferences {
     /** Slide-in panels and the login bar animate only when this is on */
     public static boolean PREF_ANIMATIONS = true;
     public static boolean PREF_SHOW_MEMORY = false;
-    /** Experimental: stored only, no shader pass uses it yet */
-    public static boolean PREF_SHARPEN_EXPERIMENTAL = false;
+    /** Sharpening strength, 0 = off, 20 = strongest. Applied in the native swap path. */
+    public static int PREF_SHARPEN_STRENGTH = 0;
     /** When the chosen renderer does not start, fall back to gl4es on the next launch */
     public static boolean PREF_AUTO_RENDERER_FALLBACK = true;
     /** Keep compiled shaders between launches (MESA_GLSL_CACHE_DIR) */
@@ -146,7 +146,7 @@ public class LauncherPreferences {
         PREF_APP_THEME = DEFAULT_PREF.getString("appTheme", "dark");
         PREF_ANIMATIONS = DEFAULT_PREF.getBoolean("animationsEnabled", true);
         PREF_SHOW_MEMORY = DEFAULT_PREF.getBoolean("showMemory", false);
-        PREF_SHARPEN_EXPERIMENTAL = DEFAULT_PREF.getBoolean("sharpenExperimental", false);
+        PREF_SHARPEN_STRENGTH = Math.max(0, Math.min(20, DEFAULT_PREF.getInt("sharpenStrength", 0)));
         PREF_AUTO_RENDERER_FALLBACK = DEFAULT_PREF.getBoolean("autoRendererFallback", true);
         PREF_SHADER_CACHE = DEFAULT_PREF.getBoolean("shaderCacheEnabled", true);
         PREF_GL4ES_MIPMAP = DEFAULT_PREF.getString("rs_gl4es_mipmap", "3");

@@ -45,11 +45,16 @@
             android:title="@string/feature_shader_cache_clear_title"
             />
 
-        <androidx.preference.SwitchPreferenceCompat
-            android:key="sharpenExperimental"
-            android:defaultValue="false"
+        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+            android:key="sharpenStrength"
+            android:defaultValue="0"
+            android:max="20"
             android:title="@string/feature_sharpen_title"
             android:summary="@string/feature_sharpen_summary"
+            app2:min="0"
+            app2:seekBarIncrement="1"
+            app2:showSeekBarValue="true"
+            app2:selectable="false"
             />
 
         <androidx.preference.SwitchPreferenceCompat

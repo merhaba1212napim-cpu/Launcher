@@ -162,6 +162,12 @@ int pojavInitOpenGL() {
     if (strcmp(forceVsync, "true") == 0)
         pojav_environ->force_vsync = true;
 
+    const char *sharpenStrength = getenv("POJAV_SHARPEN_STRENGTH");
+    if (sharpenStrength != NULL) {
+        int value = atoi(sharpenStrength);
+        pojav_environ->sharpen_strength = value < 0 ? 0 : (value > 20 ? 20 : value);
+    }
+
     // NOTE: Override for now.
     const char *renderer = getenv("POJAV_RENDERER");
     if (strncmp("opengles", renderer, 8) == 0) {

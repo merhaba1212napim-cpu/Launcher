@@ -60,7 +60,14 @@ jobs:
           ls -l app_pojavlauncher/src/main/jniLibs/arm64-v8a/libr_ng_gl4es.so
 
       - name: PojavLauncher Derle
-        run: ./gradlew --no-daemon :app_pojavlauncher:assembleDebug
+        run: |
+          # Maven Central sik sik 429 (Too Many Requests) donuyor, bu yuzden birkac kez dene
+          for i in 1 2 3; do
+            ./gradlew --no-daemon :app_pojavlauncher:assembleDebug && exit 0
+            echo "Derleme basarisiz (deneme $i), 90 sn sonra tekrar denenecek"
+            sleep 90
+          done
+          exit 1
 
       # APK dosyasını kontrol et
       - name: APK Kontrol

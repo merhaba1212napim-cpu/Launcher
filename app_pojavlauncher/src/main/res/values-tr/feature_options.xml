@@ -21,8 +21,8 @@
     <string name="feature_show_memory_summary">Oyunun kullandığı belleği ekranın sol üstünde gösterir. Bir sonraki oyun açılışında uygulanır.</string>
 
     <!-- Video işleyici -->
-    <string name="feature_sharpen_title">Keskinleştirme (deneysel)</string>
-    <string name="feature_sharpen_summary">Deneysel. Bu sürümde görünür bir etkisi yok; ayar, ileride eklenecek shader geçişi için saklanır.</string>
+    <string name="feature_sharpen_title">Keskinleştirme</string>
+    <string name="feature_sharpen_summary">0 = kapalı, 20 = en keskin. Her kareye uygulanır, zayıf cihazlarda FPS\'i düşürebilir.</string>
     <string name="feature_auto_fallback_title">gl4es\'e otomatik geri dön</string>
     <string name="feature_auto_fallback_summary">Seçilen renderer açılmazsa bir sonraki açılışta gl4es kullanılır ve bu bildirilir.</string>
     <string name="feature_renderer_fell_back">%1$s son açılışta başlamadı. Bu açılışta gl4es kullanılıyor.</string>

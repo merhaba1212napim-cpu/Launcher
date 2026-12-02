@@ -198,6 +198,7 @@ public class JREUtils {
         envMap.put("LIBGL_ES", (String) ExtraCore.getValue(ExtraConstants.OPEN_GL_VERSION));
 
         envMap.put("FORCE_VSYNC", String.valueOf(LauncherPreferences.PREF_FORCE_VSYNC));
+        envMap.put("POJAV_SHARPEN_STRENGTH", String.valueOf(LauncherPreferences.PREF_SHARPEN_STRENGTH));
 
         if (LauncherPreferences.PREF_SHADER_CACHE) {
             envMap.put("MESA_GLSL_CACHE_DIR", Tools.DIR_SHADER_CACHE.getAbsolutePath());

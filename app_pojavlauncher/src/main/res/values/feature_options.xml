@@ -21,8 +21,8 @@
     <string name="feature_show_memory_summary">Shows the memory used by the game at the top left of the screen. Applies from the next game start.</string>
 
     <!-- Video processor -->
-    <string name="feature_sharpen_title">Sharpening (experimental)</string>
-    <string name="feature_sharpen_summary">Experimental. This version has no visible effect yet; the setting is stored for a future shader pass.</string>
+    <string name="feature_sharpen_title">Sharpening</string>
+    <string name="feature_sharpen_summary">0 = off, 20 = strongest. Runs on every frame, can lower FPS on weaker devices.</string>
     <string name="feature_auto_fallback_title">Fall back to gl4es automatically</string>
     <string name="feature_auto_fallback_summary">If the selected renderer does not start, the next launch uses gl4es and tells you.</string>
     <string name="feature_renderer_fell_back">%1$s did not start last time. This launch uses gl4es instead.</string>

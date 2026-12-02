@@ -38,6 +38,7 @@ struct pojav_environ_s {
     basic_render_window_t* mainWindowBundle;
     int config_renderer;
     bool force_vsync;
+    int sharpen_strength; // 0 = off, 1..20 = CAS sharpening strength (see ctxbridges/sharpen.c)
     atomic_size_t eventCounter; // Count the number of events to be pumped out
     GLFWInputEvent events[EVENT_WINDOW_SIZE];
     size_t outEventIndex; // Point to the current event that has yet to be pumped out to MC
