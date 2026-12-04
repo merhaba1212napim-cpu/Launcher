@@ -1407,15 +1407,27 @@ public final class Tools {
         }
         // Renderer libraries dropped into jniLibs as libr_<name>.so (see DropInRenderers)
         if (deviceHasOpenGLES3 && NATIVE_LIB_DIR != null) {
-            for (String name : net.kdt.pojavlaunch.utils.DropInRenderers.namesFrom(new File(NATIVE_LIB_DIR).list())) {
+            List<String> builtInNames = net.kdt.pojavlaunch.utils.DropInRenderers.namesFrom(new File(NATIVE_LIB_DIR).list());
+            for (String name : builtInNames) {
                 rendererIds.add(net.kdt.pojavlaunch.utils.DropInRenderers.idFor(name));
                 rendererNames.add(name + " (özel renderer)");
+            }
+            // Renderer libraries the user added from a file (see CustomRenderers)
+            for (String name : net.kdt.pojavlaunch.utils.CustomRenderers.installedNames()) {
+                if (builtInNames.contains(name)) continue;
+                rendererIds.add(net.kdt.pojavlaunch.utils.DropInRenderers.idFor(name));
+                rendererNames.add(name + " (dosyadan eklendi)");
             }
         }
         sCompatibleRenderers = new RenderersList(rendererIds,
                 rendererNames.toArray(new String[0]));
 
         return sCompatibleRenderers;
+    }
+
+    /** Forgets the renderer list so the next call rebuilds it (after a renderer file was added or removed) */
+    public static void resetRendererCache() {
+        sCompatibleRenderers = null;
     }
 
     /** Checks if the renderer Id is compatible with the current device */

@@ -39,6 +39,8 @@ public class ProfileTypeSelectFragment extends Fragment {
                 tryInstall(QuiltInstallFragment.class, QuiltInstallFragment.TAG));
         view.findViewById(R.id.modded_profile_bta).setOnClickListener((v)->
                 tryInstall(BTAInstallFragment.class, BTAInstallFragment.TAG));
+        view.findViewById(R.id.browser_profile_button).setOnClickListener((v)->
+                tryInstall(BrowserFragment.class, BrowserFragment.TAG));
     }
 
     private void tryInstall(Class<? extends Fragment> fragmentClass, String tag){

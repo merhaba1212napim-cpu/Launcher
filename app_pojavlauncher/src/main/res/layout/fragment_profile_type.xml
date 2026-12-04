@@ -132,6 +132,13 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             app:layout_constraintGuide_percent="0.25" />
+        <com.kdt.mcgui.MineButton
+            android:id="@+id/browser_profile_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/padding_large"
+            android:layout_marginTop="@dimen/padding_large"
+            android:text="@string/browser_title" />
     </LinearLayout>
 </com.kdt.DefocusableScrollView>
 

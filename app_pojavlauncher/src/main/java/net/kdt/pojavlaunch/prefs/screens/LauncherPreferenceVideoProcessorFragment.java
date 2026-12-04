@@ -1,9 +1,13 @@
 package net.kdt.pojavlaunch.prefs.screens;
 
+import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
 import androidx.preference.ListPreference;
 import androidx.preference.PreferenceManager;
 
@@ -12,7 +16,13 @@ import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.prefs.CustomSeekBarPreference;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 import net.kdt.pojavlaunch.prefs.MobileGluesSettings;
+import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
+import net.kdt.pojavlaunch.utils.CustomRenderers;
+import net.kdt.pojavlaunch.utils.DropInRenderers;
 import net.kdt.pojavlaunch.utils.RendererDiagnostics;
+
+import java.io.IOException;
+import java.util.List;
 
 /**
  * "Video processor" sub-screen: which renderer to use, and how much the image is scaled.
@@ -21,6 +31,9 @@ import net.kdt.pojavlaunch.utils.RendererDiagnostics;
  */
 public class LauncherPreferenceVideoProcessorFragment extends LauncherPreferenceFragment {
     private static final String[] PRESET_PERCENTS = {"50", "67", "80", "100"};
+
+    private final ActivityResultLauncher<Object> mPickRenderer = registerForActivityResult(
+            new OpenDocumentWithExtension("so"), this::onRendererFilePicked);
 
     @Override
     public void onCreatePreferences(Bundle b, String str) {
@@ -62,6 +75,18 @@ public class LauncherPreferenceVideoProcessorFragment extends LauncherPreference
         });
         updateRendererGroups(LauncherPreferences.PREF_RENDERER);
 
+        requirePreference("customRendererAdd").setOnPreferenceClickListener(preference -> {
+            Context context = getContext();
+            if (context == null) return true;
+            Toast.makeText(context, R.string.feature_custom_renderer_warning, Toast.LENGTH_LONG).show();
+            mPickRenderer.launch("so");
+            return true;
+        });
+        requirePreference("customRendererManage").setOnPreferenceClickListener(preference -> {
+            showManageDialog();
+            return true;
+        });
+
         requirePreference("shaderCacheClear").setOnPreferenceClickListener(preference -> {
             Context context = getContext();
             if (context == null) return true;
@@ -70,6 +95,76 @@ public class LauncherPreferenceVideoProcessorFragment extends LauncherPreference
             Toast.makeText(context, R.string.feature_shader_cache_cleared, Toast.LENGTH_SHORT).show();
             return true;
         });
+    }
+
+    private void onRendererFilePicked(Uri uri) {
+        Context context = getContext();
+        if (uri == null || context == null) return;
+        // Copying and checking can take a moment, so it runs off the UI thread
+        new Thread(() -> {
+            String result;
+            try {
+                String name = CustomRenderers.importFrom(context, uri);
+                result = context.getString(R.string.feature_custom_renderer_added, name);
+            } catch (IOException e) {
+                result = e.getMessage() != null ? e.getMessage() : "Renderer eklenemedi";
+            }
+            Tools.resetRendererCache();
+            String message = result;
+            Activity activity = getActivity();
+            if (activity == null) return;
+            activity.runOnUiThread(() -> {
+                Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+                if (isAdded()) refreshRendererList();
+            });
+        }).start();
+    }
+
+    private void refreshRendererList() {
+        Context context = getContext();
+        if (context == null) return;
+        Tools.RenderersList list = Tools.getCompatibleRenderers(context);
+        ListPreference renderer = requirePreference("renderer", ListPreference.class);
+        renderer.setEntries(list.rendererDisplayNames);
+        renderer.setEntryValues(list.rendererIds.toArray(new String[0]));
+    }
+
+    private void showManageDialog() {
+        Context context = getContext();
+        if (context == null) return;
+        List<String> names = CustomRenderers.installedNames();
+        if (names.isEmpty()) {
+            Toast.makeText(context, R.string.feature_custom_renderer_none, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.feature_custom_renderer_manage_title)
+                .setItems(names.toArray(new String[0]), (dialog, which) -> confirmRemove(names.get(which)))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void confirmRemove(String name) {
+        Context context = getContext();
+        if (context == null) return;
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.feature_custom_renderer_delete_title)
+                .setMessage(context.getString(R.string.feature_custom_renderer_delete_msg, name))
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    CustomRenderers.remove(name);
+                    Tools.resetRendererCache();
+                    ListPreference renderer = requirePreference("renderer", ListPreference.class);
+                    // If the removed renderer was selected, fall back to the default gl4es renderer
+                    if (DropInRenderers.idFor(name).equals(renderer.getValue())) {
+                        renderer.setValue("opengles2");
+                        updateRendererGroups("opengles2");
+                    }
+                    refreshRendererList();
+                    Toast.makeText(context, context.getString(R.string.feature_custom_renderer_removed, name),
+                            Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private void updateRendererGroups(String rendererId) {

@@ -12,6 +12,14 @@
             android:icon="@drawable/ic_setting_engine"
             app2:useSimpleSummaryProvider="true"/>
 
+        <Preference
+            android:key="customRendererAdd"
+            android:title="@string/feature_custom_renderer_add_title"
+            android:summary="@string/feature_custom_renderer_add_summary" />
+        <Preference
+            android:key="customRendererManage"
+            android:title="@string/feature_custom_renderer_manage_title"
+            android:summary="@string/feature_custom_renderer_manage_summary" />
         <androidx.preference.ListPreference
             android:key="upscalePreset"
             android:title="@string/upscale_preset_title"
