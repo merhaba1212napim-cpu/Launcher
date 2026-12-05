@@ -2,6 +2,8 @@ package com.kdt.mcgui;
 
 import android.content.Context;
 
+import net.kdt.pojavlaunch.R;
+
 import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
 
