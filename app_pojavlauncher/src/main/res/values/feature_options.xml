@@ -185,4 +185,7 @@
     </string-array>
     <string name="world_pick_version">Game version</string>
     <string name="world_no_version">No installed version found. Install one first.</string>
+    <string name="preference_category_appearance">Appearance</string>
+    <string name="preference_legacy_ui_title">Classic UI (green buttons)</string>
+    <string name="preference_legacy_ui_summary">On: old green buttons. Restart the app to apply.</string>
 </resources>

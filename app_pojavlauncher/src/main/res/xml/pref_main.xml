@@ -10,6 +10,18 @@
     <net.kdt.pojavlaunch.prefs.BackButtonPreference/>
 
     <PreferenceCategory
+        android:title="@string/preference_category_appearance"
+        >
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="legacyUi"
+            android:defaultValue="false"
+            android:title="@string/preference_legacy_ui_title"
+            android:summary="@string/preference_legacy_ui_summary"
+            />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:title="@string/preference_category_main_categories"
         >
 

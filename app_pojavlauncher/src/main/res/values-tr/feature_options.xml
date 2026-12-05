@@ -185,4 +185,7 @@
     </string-array>
     <string name="world_pick_version">Oyun sürümü</string>
     <string name="world_no_version">Yüklü sürüm bulunamadı. Önce bir sürüm yükle.</string>
+    <string name="preference_category_appearance">Görünüm</string>
+    <string name="preference_legacy_ui_title">Eski arayüz (yeşil butonlar)</string>
+    <string name="preference_legacy_ui_summary">Açık: eski yeşil butonlar. Uygulamayı yeniden başlatınca uygulanır.</string>
 </resources>

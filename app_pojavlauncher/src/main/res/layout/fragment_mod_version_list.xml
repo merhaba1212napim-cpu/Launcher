@@ -35,7 +35,7 @@
         android:textColor="?attr/pojavPrimaryText" />
 
     <ExpandableListView
-        android:scrollbarThumbVertical="@color/minebutton_color"
+        android:scrollbarThumbVertical="@color/modern_accent"
         android:id="@+id/mod_dl_expandable_version_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"

@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.annotation.Nullable;
 import androidx.core.content.res.ResourcesCompat;
 
@@ -46,5 +47,9 @@ public class LauncherMenuButton extends ExtendedButton {
         sizes[0] = resources.getDimensionPixelSize(R.dimen._30sdp);
         getExtendedViewData().setSizeCompounds(sizes);
         postProcessDrawables();
+        if (!UiTheme.isLegacy(getContext())) {
+            setBackground(ContextCompat.getDrawable(getContext(), R.drawable.modern_button_background));
+            setTextColor(ContextCompat.getColor(getContext(), R.color.primary_text));
+        }
     }
 }

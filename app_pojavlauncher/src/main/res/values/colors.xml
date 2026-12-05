@@ -4,6 +4,11 @@
     <color name="control_button_pressed_color">#4D000000</color>
 
     <color name="minebutton_color">#57CC33</color>
+    <color name="modern_accent">#4F8CFF</color>
+    <color name="modern_accent_pressed">#3A74E0</color>
+    <color name="modern_button">#2D3442</color>
+    <color name="modern_button_pressed">#3B4459</color>
+    <color name="modern_button_disabled">#252A35</color>
     <color name="background_app">#181818</color>
     <color name="divider">@color/background_overlay</color>
     <color name="background_overlay">#464646</color>

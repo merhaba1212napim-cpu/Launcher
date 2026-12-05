@@ -20,7 +20,7 @@
         <item name="android:textColorSecondary">#555555</item>
         <item name="android:statusBarColor">#E2E2E2</item>
         <item name="android:navigationBarColor">#F4F4F4</item>
-        <item name="colorAccent">@color/minebutton_color</item>
+        <item name="colorAccent">@color/modern_accent</item>
     </style>
 
     <!-- Pojav green: dark surfaces tinted green, with the Minecraft green accent -->
@@ -35,6 +35,6 @@
         <item name="android:textColorSecondary">#C9E3BE</item>
         <item name="android:statusBarColor">#0D150A</item>
         <item name="android:navigationBarColor">#131D10</item>
-        <item name="colorAccent">@color/minebutton_color</item>
+        <item name="colorAccent">@color/modern_accent</item>
     </style>
 </resources>

@@ -49,6 +49,9 @@ public class MainMenuFragment extends Fragment {
 
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
+        if (!com.kdt.mcgui.UiTheme.isLegacy(requireContext())) {
+            mPlayButton.setBackgroundResource(R.drawable.modern_button_accent);
+        }
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));

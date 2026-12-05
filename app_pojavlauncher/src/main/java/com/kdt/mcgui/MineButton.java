@@ -1,5 +1,7 @@
 package com.kdt.mcgui;
 
+import androidx.core.content.ContextCompat;
+
 import android.content.*;
 import android.graphics.*;
 import android.util.*;
@@ -21,7 +23,10 @@ public class MineButton extends androidx.appcompat.widget.AppCompatButton {
 
 	public void init() {
 		setTypeface(ResourcesCompat.getFont(getContext(), R.font.noto_sans_bold));
-		setBackground(ResourcesCompat.getDrawable(getResources(), R.drawable.mine_button_background, null));
+		boolean legacy = UiTheme.isLegacy(getContext());
+		setBackground(ResourcesCompat.getDrawable(getResources(),
+				legacy ? R.drawable.mine_button_background : R.drawable.modern_button_background, null));
+		if (!legacy) setTextColor(ContextCompat.getColor(getContext(), R.color.primary_text));
 		setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimensionPixelSize(R.dimen._13ssp));
 	}
 
