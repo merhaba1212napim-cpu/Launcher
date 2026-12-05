@@ -293,6 +293,12 @@ public class WorldManagerFragment extends Fragment {
         void onText(String text);
     }
 
+    /** Called when a world row is tapped. Declared here, not inside the adapter, because an
+     *  inner class cannot declare a nested interface in Java 8. */
+    private interface Listener {
+        void onClick(WorldInfo world);
+    }
+
     private void askText(int titleRes, String initial, TextCallback callback) {
         Context context = getContext();
         if (context == null) return;
@@ -337,10 +343,6 @@ public class WorldManagerFragment extends Fragment {
 
     /** One row per world: name, game mode, difficulty, last played, seed */
     private class WorldAdapter extends RecyclerView.Adapter<WorldAdapter.Holder> {
-        interface Listener {
-            void onClick(WorldInfo world);
-        }
-
         private final Listener mListener;
         private final List<WorldInfo> mItems = new ArrayList<>();
 
