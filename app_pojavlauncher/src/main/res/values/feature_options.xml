@@ -146,4 +146,41 @@
     <string name="browser_no_file">This mod does not allow direct download</string>
     <string name="browser_search_failed">Search failed, check your connection</string>
     <string name="javagui_finished">Process finished</string>
+    <string name="world_manager_title">Worlds</string>
+    <string name="worlds_empty">No worlds yet. Create one or restore a backup.</string>
+    <string name="world_new">New world</string>
+    <string name="world_restore">Restore backup</string>
+    <string name="world_default_name">New world</string>
+    <string name="world_name_hint">World name</string>
+    <string name="world_seed_hint">Seed (empty = random)</string>
+    <string name="world_action_backup">Back up (zip)</string>
+    <string name="world_action_rename">Rename</string>
+    <string name="world_action_copy">Copy</string>
+    <string name="world_action_seed">Show seed</string>
+    <string name="world_action_edit">Game mode and difficulty</string>
+    <string name="world_action_delete">Delete</string>
+    <string name="world_pick_mode">Game mode</string>
+    <string name="world_pick_difficulty">Difficulty</string>
+    <string name="world_delete_title">Delete world?</string>
+    <string name="world_delete_msg">%s will be deleted permanently.</string>
+    <string name="world_backup_done">Backup saved: %s</string>
+    <string name="world_edit_done">%s updated, old level.dat kept as backup</string>
+    <string name="world_created">%s created</string>
+    <string name="world_restored">%s restored</string>
+    <string name="world_error">Error: %s</string>
+    <string name="world_info">%s, %s, last played %s, seed %s</string>
+    <string name="world_never_played">never</string>
+    <string name="world_unreadable">level.dat could not be read</string>
+    <string-array name="world_game_modes">
+        <item>Survival</item>
+        <item>Creative</item>
+        <item>Adventure</item>
+        <item>Spectator</item>
+    </string-array>
+    <string-array name="world_difficulties">
+        <item>Peaceful</item>
+        <item>Easy</item>
+        <item>Normal</item>
+        <item>Hard</item>
+    </string-array>
 </resources>

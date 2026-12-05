@@ -146,4 +146,41 @@
     <string name="browser_no_file">Bu mod doğrudan indirmeye izin vermiyor</string>
     <string name="browser_search_failed">Arama başarısız, internet bağlantını kontrol et</string>
     <string name="javagui_finished">İşlem tamamlandı</string>
+    <string name="world_manager_title">Dünyalar</string>
+    <string name="worlds_empty">Henüz dünya yok. Yeni bir dünya oluştur ya da yedekten geri yükle.</string>
+    <string name="world_new">Yeni dünya</string>
+    <string name="world_restore">Yedekten geri yükle</string>
+    <string name="world_default_name">Yeni dünya</string>
+    <string name="world_name_hint">Dünya adı</string>
+    <string name="world_seed_hint">Seed (boş = rastgele)</string>
+    <string name="world_action_backup">Yedekle (zip)</string>
+    <string name="world_action_rename">Yeniden adlandır</string>
+    <string name="world_action_copy">Kopyala</string>
+    <string name="world_action_seed">Seed\'i göster</string>
+    <string name="world_action_edit">Oyun modu ve zorluk</string>
+    <string name="world_action_delete">Sil</string>
+    <string name="world_pick_mode">Oyun modu</string>
+    <string name="world_pick_difficulty">Zorluk</string>
+    <string name="world_delete_title">Dünya silinsin mi?</string>
+    <string name="world_delete_msg">%s kalıcı olarak silinecek.</string>
+    <string name="world_backup_done">Yedek kaydedildi: %s</string>
+    <string name="world_edit_done">%s güncellendi, eski level.dat yedek olarak tutuldu</string>
+    <string name="world_created">%s oluşturuldu</string>
+    <string name="world_restored">%s geri yüklendi</string>
+    <string name="world_error">Hata: %s</string>
+    <string name="world_info">%s, %s, son oynama %s, seed %s</string>
+    <string name="world_never_played">hiç</string>
+    <string name="world_unreadable">level.dat okunamadı</string>
+    <string-array name="world_game_modes">
+        <item>Hayatta kalma</item>
+        <item>Yaratıcı</item>
+        <item>Macera</item>
+        <item>İzleyici</item>
+    </string-array>
+    <string-array name="world_difficulties">
+        <item>Barışçıl</item>
+        <item>Kolay</item>
+        <item>Normal</item>
+        <item>Zor</item>
+    </string-array>
 </resources>

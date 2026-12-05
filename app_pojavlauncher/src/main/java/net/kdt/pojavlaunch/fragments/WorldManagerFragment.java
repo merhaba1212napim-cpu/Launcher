@@ -1,0 +1,398 @@
+package net.kdt.pojavlaunch.fragments;
+
+import android.app.AlertDialog;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
+import android.text.InputType;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import net.kdt.pojavlaunch.PojavApplication;
+import net.kdt.pojavlaunch.R;
+import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
+import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
+import net.kdt.pojavlaunch.worlds.WorldInfo;
+import net.kdt.pojavlaunch.worlds.WorldManager;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.text.DateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Worlds of the current profile: list, backup, restore, create, rename, copy, delete, and
+ * game mode / difficulty changes. level.dat is backed up before every change.
+ */
+public class WorldManagerFragment extends Fragment {
+    public static final String TAG = "WorldManagerFragment";
+
+    private RecyclerView mList;
+    private TextView mEmpty;
+    private WorldAdapter mAdapter;
+    private File mSaves;
+    private final ActivityResultLauncher<Object> mPickBackup = registerForActivityResult(
+            new OpenDocumentWithExtension("zip"), this::onBackupPicked);
+
+    public WorldManagerFragment() {
+        super(R.layout.fragment_worlds);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        mSaves = WorldManager.savesDir(Tools.getGameDirPath(LauncherProfiles.getCurrentProfile()));
+        mList = view.findViewById(R.id.worlds_list);
+        mEmpty = view.findViewById(R.id.worlds_empty);
+        mAdapter = new WorldAdapter(this::showActions);
+        mList.setLayoutManager(new LinearLayoutManager(requireContext()));
+        mList.setAdapter(mAdapter);
+
+        view.findViewById(R.id.worlds_new).setOnClickListener(v -> askNewWorld());
+        view.findViewById(R.id.worlds_restore).setOnClickListener(v -> mPickBackup.launch("zip"));
+        refresh();
+    }
+
+    private void refresh() {
+        PojavApplication.sExecutorService.execute(() -> {
+            List<WorldInfo> worlds = WorldManager.list(mSaves);
+            runOnUi(() -> {
+                mAdapter.setItems(worlds);
+                mEmpty.setText(R.string.worlds_empty);
+                mEmpty.setVisibility(worlds.isEmpty() ? View.VISIBLE : View.GONE);
+            });
+        });
+    }
+
+    // ---- actions on one world ----
+
+    private void showActions(WorldInfo world) {
+        Context context = getContext();
+        if (context == null) return;
+        String[] items = {
+                getString(R.string.world_action_backup),
+                getString(R.string.world_action_rename),
+                getString(R.string.world_action_copy),
+                getString(R.string.world_action_seed),
+                getString(R.string.world_action_edit),
+                getString(R.string.world_action_delete)};
+        new AlertDialog.Builder(context)
+                .setTitle(world.levelName)
+                .setItems(items, (dialog, which) -> {
+                    switch (which) {
+                        case 0: backup(world); break;
+                        case 1: askText(R.string.world_action_rename, world.levelName, name -> rename(world, name)); break;
+                        case 2: copy(world); break;
+                        case 3: showSeed(world); break;
+                        case 4: askGameMode(world); break;
+                        case 5: confirmDelete(world); break;
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void backup(WorldInfo world) {
+        runInBackground(() -> {
+            File zip = WorldManager.backup(world);
+            showToast(R.string.world_backup_done, zip.getName());
+        });
+    }
+
+    private void rename(WorldInfo world, String name) {
+        runInBackground(() -> {
+            WorldManager.rename(world, name);
+            refresh();
+        });
+    }
+
+    private void copy(WorldInfo world) {
+        runInBackground(() -> {
+            WorldManager.copy(world, world.levelName + " copy");
+            refresh();
+        });
+    }
+
+    private void showSeed(WorldInfo world) {
+        Context context = getContext();
+        if (context == null) return;
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.world_action_seed)
+                .setMessage(String.valueOf(world.seed))
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+    }
+
+    private void askGameMode(WorldInfo world) {
+        Context context = getContext();
+        if (context == null) return;
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.world_pick_mode)
+                .setSingleChoiceItems(R.array.world_game_modes, Math.max(0, Math.min(3, world.gameType)), null)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    int mode = ((AlertDialog) dialog).getListView().getCheckedItemPosition();
+                    askDifficulty(world, Math.max(0, mode));
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void askDifficulty(WorldInfo world, int gameMode) {
+        Context context = getContext();
+        if (context == null) return;
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.world_pick_difficulty)
+                .setSingleChoiceItems(R.array.world_difficulties, Math.max(0, Math.min(3, world.difficulty)), null)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    int difficulty = Math.max(0, ((AlertDialog) dialog).getListView().getCheckedItemPosition());
+                    runInBackground(() -> {
+                        Map<String, Object> edits = new LinkedHashMap<>();
+                        edits.put("GameType", gameMode);
+                        edits.put("Difficulty", (byte) difficulty);
+                        WorldManager.updateLevelDat(world, edits);
+                        showToast(R.string.world_edit_done, world.levelName);
+                        refresh();
+                    });
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void confirmDelete(WorldInfo world) {
+        Context context = getContext();
+        if (context == null) return;
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.world_delete_title)
+                .setMessage(getString(R.string.world_delete_msg, world.levelName))
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> runInBackground(() -> {
+                    WorldManager.delete(world);
+                    refresh();
+                }))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    // ---- creating and restoring ----
+
+    private void askNewWorld() {
+        Context context = getContext();
+        if (context == null) return;
+        LinearLayout form = new LinearLayout(context);
+        form.setOrientation(LinearLayout.VERTICAL);
+        int padding = (int) (16 * getResources().getDisplayMetrics().density);
+        form.setPadding(padding, padding / 2, padding, 0);
+        EditText name = new EditText(context);
+        name.setHint(R.string.world_name_hint);
+        name.setText(R.string.world_default_name);
+        EditText seed = new EditText(context);
+        seed.setHint(R.string.world_seed_hint);
+        seed.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
+        form.addView(name);
+        form.addView(seed);
+
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.world_new)
+                .setView(form)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    String worldName = name.getText().toString();
+                    Long worldSeed = parseSeed(seed.getText().toString().trim());
+                    askCreateMode(worldName, worldSeed);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void askCreateMode(String worldName, Long worldSeed) {
+        Context context = getContext();
+        if (context == null) return;
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.world_pick_mode)
+                .setSingleChoiceItems(R.array.world_game_modes, 0, null)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    int mode = Math.max(0, ((AlertDialog) dialog).getListView().getCheckedItemPosition());
+                    askCreateDifficulty(worldName, worldSeed, mode);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void askCreateDifficulty(String worldName, Long worldSeed, int gameMode) {
+        Context context = getContext();
+        if (context == null) return;
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.world_pick_difficulty)
+                .setSingleChoiceItems(R.array.world_difficulties, 2, null)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    int difficulty = Math.max(0, ((AlertDialog) dialog).getListView().getCheckedItemPosition());
+                    runInBackground(() -> {
+                        WorldManager.create(mSaves, worldName, worldSeed, gameMode, difficulty);
+                        showToast(R.string.world_created, worldName);
+                        refresh();
+                    });
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Empty means a random seed (null). Numbers are used as they are, other text is hashed like the game does. */
+    private static Long parseSeed(String text) {
+        if (text.isEmpty()) return null;
+        try {
+            return Long.parseLong(text);
+        } catch (NumberFormatException e) {
+            return (long) text.hashCode();
+        }
+    }
+
+    private void onBackupPicked(Uri uri) {
+        Context context = getContext();
+        if (uri == null || context == null) return;
+        runInBackground(() -> {
+            File temp = new File(context.getCacheDir(), "restore-world.zip");
+            try (InputStream in = context.getContentResolver().openInputStream(uri);
+                 OutputStream out = new FileOutputStream(temp)) {
+                if (in == null) throw new IOException("Dosya açılamadı");
+                byte[] buffer = new byte[65536];
+                int read;
+                while ((read = in.read(buffer)) != -1) out.write(buffer, 0, read);
+            }
+            try {
+                WorldInfo restored = WorldManager.restore(temp, mSaves, "Restored world");
+                showToast(R.string.world_restored, restored.levelName);
+            } finally {
+                //noinspection ResultOfMethodCallIgnored
+                temp.delete();
+            }
+            refresh();
+        });
+    }
+
+    // ---- helpers ----
+
+    private interface TextCallback {
+        void onText(String text);
+    }
+
+    private void askText(int titleRes, String initial, TextCallback callback) {
+        Context context = getContext();
+        if (context == null) return;
+        EditText input = new EditText(context);
+        input.setText(initial);
+        new AlertDialog.Builder(context)
+                .setTitle(titleRes)
+                .setView(input)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> callback.onText(input.getText().toString()))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Runs a file operation off the UI thread and reports failures as a toast */
+    private interface Operation {
+        void run() throws IOException;
+    }
+
+    private void runInBackground(Operation operation) {
+        PojavApplication.sExecutorService.execute(() -> {
+            try {
+                operation.run();
+            } catch (IOException | RuntimeException e) {
+                showToast(R.string.world_error, e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
+            }
+        });
+    }
+
+    private void showToast(int resId, Object... args) {
+        Context context = getContext();
+        if (context == null) return;
+        runOnUi(() -> Toast.makeText(context, context.getString(resId, args), Toast.LENGTH_SHORT).show());
+    }
+
+    private void runOnUi(Runnable action) {
+        android.app.Activity activity = getActivity();
+        if (activity == null) return;
+        activity.runOnUiThread(() -> {
+            if (isAdded()) action.run();
+        });
+    }
+
+    /** One row per world: name, game mode, difficulty, last played, seed */
+    private class WorldAdapter extends RecyclerView.Adapter<WorldAdapter.Holder> {
+        interface Listener {
+            void onClick(WorldInfo world);
+        }
+
+        private final Listener mListener;
+        private final List<WorldInfo> mItems = new ArrayList<>();
+
+        WorldAdapter(Listener listener) {
+            mListener = listener;
+        }
+
+        void setItems(List<WorldInfo> items) {
+            mItems.clear();
+            mItems.addAll(items);
+            notifyDataSetChanged();
+        }
+
+        @NonNull
+        @Override
+        public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_world, parent, false);
+            return new Holder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull Holder holder, int position) {
+            WorldInfo world = mItems.get(position);
+            holder.name.setText(world.levelName);
+            if (!world.readable) {
+                holder.info.setText(R.string.world_unreadable);
+            } else {
+                String played = world.lastPlayed > 0
+                        ? DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(new Date(world.lastPlayed))
+                        : getString(R.string.world_never_played);
+                holder.info.setText(getString(R.string.world_info,
+                        getResources().getStringArray(R.array.world_game_modes)[Math.max(0, Math.min(3, world.gameType))],
+                        getResources().getStringArray(R.array.world_difficulties)[Math.max(0, Math.min(3, world.difficulty))],
+                        played, String.valueOf(world.seed)));
+            }
+            holder.itemView.setOnClickListener(v -> mListener.onClick(world));
+        }
+
+        @Override
+        public int getItemCount() {
+            return mItems.size();
+        }
+
+        class Holder extends RecyclerView.ViewHolder {
+            final TextView name;
+            final TextView info;
+
+            Holder(@NonNull View view) {
+                super(view);
+                name = view.findViewById(R.id.world_name);
+                info = view.findViewById(R.id.world_info);
+            }
+        }
+    }
+}
