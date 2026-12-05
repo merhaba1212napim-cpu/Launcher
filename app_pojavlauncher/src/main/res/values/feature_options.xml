@@ -149,7 +149,7 @@
     <string name="world_manager_title">Worlds</string>
     <string name="worlds_empty">No worlds yet. Create one or restore a backup.</string>
     <string name="world_new">New world</string>
-    <string name="world_restore">Restore backup</string>
+    <string name="world_restore">Restore</string>
     <string name="world_default_name">New world</string>
     <string name="world_name_hint">World name</string>
     <string name="world_seed_hint">Seed (empty = random)</string>

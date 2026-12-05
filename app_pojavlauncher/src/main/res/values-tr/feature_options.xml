@@ -149,7 +149,7 @@
     <string name="world_manager_title">Dünyalar</string>
     <string name="worlds_empty">Henüz dünya yok. Yeni bir dünya oluştur ya da yedekten geri yükle.</string>
     <string name="world_new">Yeni dünya</string>
-    <string name="world_restore">Yedekten geri yükle</string>
+    <string name="world_restore">Yedekten yükle</string>
     <string name="world_default_name">Yeni dünya</string>
     <string name="world_name_hint">Dünya adı</string>
     <string name="world_seed_hint">Seed (boş = rastgele)</string>
