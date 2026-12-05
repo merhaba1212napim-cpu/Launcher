@@ -109,11 +109,12 @@ public class LauncherPreferenceVideoProcessorFragment extends LauncherPreference
             } catch (IOException e) {
                 result = e.getMessage() != null ? e.getMessage() : "Renderer eklenemedi";
             }
-            Tools.resetRendererCache();
             String message = result;
             Activity activity = getActivity();
             if (activity == null) return;
             activity.runOnUiThread(() -> {
+                // The renderer list is cached and read on the UI thread, so reset it here
+                Tools.resetRendererCache();
                 Toast.makeText(context, message, Toast.LENGTH_LONG).show();
                 if (isAdded()) refreshRendererList();
             });

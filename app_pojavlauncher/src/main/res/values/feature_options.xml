@@ -144,4 +144,5 @@
     <string name="browser_download_failed">Download failed: %s</string>
     <string name="browser_not_mod">This file is not a mod (.jar expected)</string>
     <string name="browser_no_file">This mod does not allow direct download</string>
+    <string name="browser_search_failed">Search failed, check your connection</string>
 </resources>

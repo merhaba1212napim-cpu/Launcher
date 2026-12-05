@@ -256,16 +256,26 @@ public class BrowserFragment extends Fragment {
         mEmptyText.setVisibility(View.VISIBLE);
         String apiKey = context.getString(R.string.curseforge_api_key);
         PojavApplication.sExecutorService.execute(() -> {
-            SearchFilters filters = new SearchFilters();
-            filters.isModpack = false;
-            filters.name = query;
-            SearchResult result = new CommonApi(apiKey).searchMod(filters);
             List<ModItem> found = new ArrayList<>();
-            if (result != null && result.results != null) found.addAll(Arrays.asList(result.results));
+            boolean failed = false;
+            try {
+                SearchFilters filters = new SearchFilters();
+                filters.isModpack = false;
+                filters.name = query;
+                SearchResult result = new CommonApi(apiKey).searchMod(filters);
+                if (result != null && result.results != null) found.addAll(Arrays.asList(result.results));
+            } catch (Exception e) {
+                failed = true;
+            }
+            boolean searchFailed = failed;
             runOnUi(() -> {
                 mAllResults.clear();
                 mAllResults.addAll(found);
                 applyFilter();
+                if (searchFailed) {
+                    mEmptyText.setText(R.string.browser_search_failed);
+                    mEmptyText.setVisibility(View.VISIBLE);
+                }
             });
         });
     }
@@ -298,7 +308,7 @@ public class BrowserFragment extends Fragment {
                 downloadFileSafely(url, modFile(name));
                 showToast(R.string.browser_download_done, name, sourceName(item.apiSource));
             } catch (Exception e) {
-                showToast(R.string.browser_download_failed, String.valueOf(e.getMessage()));
+                showToast(R.string.browser_download_failed, errorText(e));
             }
         });
     }
@@ -318,7 +328,7 @@ public class BrowserFragment extends Fragment {
                 downloadFileSafely(url, modFile(name));
                 showToast(R.string.browser_download_done, name, source);
             } catch (Exception e) {
-                showToast(R.string.browser_download_failed, String.valueOf(e.getMessage()));
+                showToast(R.string.browser_download_failed, errorText(e));
             }
         });
     }
@@ -363,6 +373,11 @@ public class BrowserFragment extends Fragment {
         String name = Uri.parse(url).getLastPathSegment();
         if (name == null || name.isEmpty()) name = "mod.jar";
         return name.contains(".") ? name : name + ".jar";
+    }
+
+    /** The exception message, or the exception name when there is no message */
+    static String errorText(Exception e) {
+        return e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
     }
 
     static String sourceName(int apiSource) {
@@ -425,6 +440,7 @@ public class BrowserFragment extends Fragment {
 
         private final Listener mListener;
         private final List<ModItem> mItems = new ArrayList<>();
+        private int mDataVersion; // changes with every new result list
 
         ModAdapter(Listener listener) {
             mListener = listener;
@@ -433,6 +449,7 @@ public class BrowserFragment extends Fragment {
         void setItems(List<ModItem> items) {
             mItems.clear();
             mItems.addAll(items);
+            mDataVersion++;
             notifyDataSetChanged();
         }
 
@@ -451,15 +468,20 @@ public class BrowserFragment extends Fragment {
             holder.source.setText(sourceName(item.apiSource));
             holder.download.setOnClickListener(v -> mListener.onDownload(item));
 
-            holder.itemView.animate().cancel();
-            holder.itemView.setAlpha(0f);
-            holder.itemView.setTranslationY(32f);
-            holder.itemView.animate()
-                    .alpha(1f)
-                    .translationY(0f)
-                    .setDuration(220)
-                    .setStartDelay(Math.min(position, 8) * 40L)
-                    .start();
+            // Only rows that are new in this data set animate; recycled rows stay still
+            Object animatedFor = holder.itemView.getTag();
+            if (animatedFor == null || (int) animatedFor != mDataVersion) {
+                holder.itemView.setTag(mDataVersion);
+                holder.itemView.animate().cancel();
+                holder.itemView.setAlpha(0f);
+                holder.itemView.setTranslationY(32f);
+                holder.itemView.animate()
+                        .alpha(1f)
+                        .translationY(0f)
+                        .setDuration(220)
+                        .setStartDelay(Math.min(position, 8) * 40L)
+                        .start();
+            }
         }
 
         @Override

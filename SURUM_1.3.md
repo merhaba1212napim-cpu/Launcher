@@ -13,6 +13,9 @@
 - İndirme yarıda kalırsa mods klasörüne bozuk bir `.jar` bırakılmıyordu. Artık önce `.part` dosyasına indirilir, tamamlanıp zip imzası doğrulanınca gerçek adına taşınır.
 - Zip (jar) olmayan bir dosya mods klasörüne alınmaz.
 
+- Forge (ve OptiFine) kurucusunda pencere açılmıyordu, kurulum yalnızca konsola yazıyordu. Java argümanındaki `headless=true` pencereleri gizliyordu. Artık `headless=false`.
+- Gömülü Java runtime'larında `Font.initIDs` sembolü yalnızca `libawt_headless.so` içinde olduğu için JVM oyunu ve kurucu pencerelerini açamıyordu. Derleme sırasında `libawt.so` dosyasına `libawt_headless.so` bağımlılığı ekleniyor.
+
 ## Değişiklikler
 - Sürüm `v1.3` olarak güncellendi (`versionName` ve derleme workflow'u).
 - Önceki sürüm notları (`SURUM_1.2.11.md` ve öncekiler) olduğu gibi korundu.
@@ -22,3 +25,4 @@
 - Tarayıcı üzerinden yapılan indirmeler oturum çerezlerini göndermez. Giriş gerektiren linkler çalışmayabilir.
 - Modlar, o anda seçili profilin `mods` klasörüne iner.
 - Tarayıcı, özel renderer ve keskinleştirme cihazda henüz test edilmedi.
+- Derleme, Java runtime'larını yeniden paketlediği için birkaç dakika uzayabilir.
