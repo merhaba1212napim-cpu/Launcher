@@ -405,10 +405,10 @@ public final class Tools {
 
     public static void getCacioJavaArgs(List<String> javaArgList, boolean isJava8) {
         // Caciocavallo config AWT-enabled version
-        // headless=false: Swing windows (Forge/OptiFine installer, AWT canvas) need a real AWT.
-        // Font.initIDs is only in libawt_headless.so in the bundled runtimes; the build patches
-        // libawt.so to depend on it (see .github/workflows/build.yml), so the JVM finds it.
-        javaArgList.add("-Djava.awt.headless=false");
+        // headless=true: the bundled runtimes keep Font.initIDs only in libawt_headless.so, and the JVM
+        // cannot find it from libawt.so, so AWT must not be initialized. The Forge installer runs
+        // from the command line (see ForgeUtils), so it does not need a window either.
+        javaArgList.add("-Djava.awt.headless=true");
         javaArgList.add("-Dcacio.managed.screensize=" + AWTCanvasView.AWT_CANVAS_WIDTH + "x" + AWTCanvasView.AWT_CANVAS_HEIGHT);
         javaArgList.add("-Dcacio.font.fontmanager=sun.awt.X11FontManager");
         javaArgList.add("-Dcacio.font.fontscaler=sun.font.FreetypeFontScaler");

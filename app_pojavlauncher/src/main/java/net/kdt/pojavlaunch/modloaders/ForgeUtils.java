@@ -3,6 +3,7 @@ package net.kdt.pojavlaunch.modloaders;
 import android.content.Intent;
 
 import net.kdt.pojavlaunch.Tools;
+import net.kdt.pojavlaunch.utils.FileUtils;
 import net.kdt.pojavlaunch.utils.DownloadUtils;
 
 import org.xml.sax.InputSource;
@@ -53,10 +54,26 @@ public class ForgeUtils {
         return String.format(FORGE_INSTALLER_URL, version);
     }
 
+    /**
+     * Installs the Forge client with the installer's command line mode, so no window is needed.
+     * The window-driving agent is not used here: it could only click through a Swing dialog.
+     */
     public static void addAutoInstallArgs(Intent intent, File modInstallerJar, boolean createProfile) {
-        intent.putExtra("javaArgs", "-javaagent:"+ Tools.DIR_DATA+"/forge_installer/forge_installer.jar"
-                + (createProfile ? "=NPS" : "") + // No Profile Suppression
-                " -jar "+modInstallerJar.getAbsolutePath());
+        ensureLauncherProfilesFile();
+        intent.putExtra("javaArgs", "-Djava.awt.headless=true -jar " + modInstallerJar.getAbsolutePath()
+                + " --installClient " + Tools.DIR_GAME_HOME);
+    }
+
+    /** The Forge installer expects launcher_profiles.json in the game folder; create a minimal one if missing */
+    private static void ensureLauncherProfilesFile() {
+        File profiles = new File(Tools.DIR_GAME_HOME, "launcher_profiles.json");
+        if (profiles.isFile()) return;
+        try {
+            FileUtils.ensureParentDirectory(profiles);
+            Tools.write(profiles.getAbsolutePath(), "{\"profiles\":{}}");
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
     }
     public static void addAutoInstallArgs(Intent intent, File modInstallerJar, String modpackFixupId) {
         intent.putExtra("javaArgs", "-javaagent:"+ Tools.DIR_DATA+"/forge_installer/forge_installer.jar"
