@@ -125,7 +125,8 @@ public final class WorldManager {
     }
 
     /** Creates a new world with a level.dat. The game generates the terrain on first start. */
-    public static WorldInfo create(File savesDir, String name, Long seed, int gameType, int difficulty) throws IOException {
+    public static WorldInfo create(File savesDir, String name, Long seed, int gameType, int difficulty,
+                                   String versionName) throws IOException {
         File target = new File(savesDir, uniqueName(savesDir, name));
         if (!target.mkdirs()) throw new IOException("Dünya klasörü oluşturulamadı");
         long worldSeed = seed != null ? seed : new java.util.Random().nextLong();
@@ -146,6 +147,12 @@ public final class WorldManager {
         data.put("RandomSeed", worldSeed);
         data.put("WorldGenSettings", genSettings);
         data.put("LastPlayed", System.currentTimeMillis());
+        if (versionName != null) {
+            Map<String, Object> version = new LinkedHashMap<>();
+            version.put("Name", versionName);
+            version.put("Snapshot", (byte) 0);
+            data.put("Version", version);
+        }
         Map<String, Object> root = new LinkedHashMap<>();
         root.put("Data", data);
 

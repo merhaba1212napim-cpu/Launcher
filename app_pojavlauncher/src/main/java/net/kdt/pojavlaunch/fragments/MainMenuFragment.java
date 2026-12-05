@@ -60,8 +60,6 @@ public class MainMenuFragment extends Fragment {
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
 
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
-        view.findViewById(R.id.worlds_button).setOnClickListener(v ->
-                Tools.swapFragment(requireActivity(), WorldManagerFragment.class, WorldManagerFragment.TAG, null));
 
         mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
 

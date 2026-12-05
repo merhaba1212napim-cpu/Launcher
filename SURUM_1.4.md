@@ -8,6 +8,10 @@
 - **Düzenleme:** Yeniden adlandırma, kopyalama, silme, seed'i görme, oyun modu ve zorluğu değiştirme.
 - **level.dat:** Gzip'li NBT dosyası doğrudan okunup yazılır. Her değişiklikten önce eski dosya `level.dat.bak` olarak saklanır.
 
+## Düzeltmeler
+- "Dünyalar" düğmesi hesap seçicinin yanına, üst bara alındı, diğer öğelerin üstüne binmiyor.
+- Yeni dünya oluştururken yüklü sürümlerden biri seçilir, seçili profilin sürümü önceden işaretli gelir. Seçilen sürüm dünyanın `level.dat` dosyasına yazılır.
+
 ## Değişiklikler
 - Uygulama ikonu yeni pixel art ikonla değiştirildi (adaptive ve eski ikonlar).
 - Sürüm `v1.4` olarak güncellendi (`versionName` ve derleme workflow'u).

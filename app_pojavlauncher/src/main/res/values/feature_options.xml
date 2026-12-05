@@ -183,4 +183,6 @@
         <item>Normal</item>
         <item>Hard</item>
     </string-array>
+    <string name="world_pick_version">Game version</string>
+    <string name="world_no_version">No installed version found. Install one first.</string>
 </resources>

@@ -35,6 +35,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.DateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -216,13 +217,48 @@ public class WorldManagerFragment extends Fragment {
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                     String worldName = name.getText().toString();
                     Long worldSeed = parseSeed(seed.getText().toString().trim());
-                    askCreateMode(worldName, worldSeed);
+                    askCreateVersion(worldName, worldSeed);
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
-    private void askCreateMode(String worldName, Long worldSeed) {
+    /** Lets the user pick one of the installed versions. The selected profile's version is preselected. */
+    private void askCreateVersion(String worldName, Long worldSeed) {
+        Context context = getContext();
+        if (context == null) return;
+        List<String> versions = installedVersions();
+        if (versions.isEmpty()) {
+            showToast(R.string.world_no_version);
+            return;
+        }
+        String current = LauncherProfiles.getCurrentProfile().lastVersionId;
+        int checked = Math.max(0, versions.indexOf(current));
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.world_pick_version)
+                .setSingleChoiceItems(versions.toArray(new String[0]), checked, null)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    int pos = Math.max(0, ((AlertDialog) dialog).getListView().getCheckedItemPosition());
+                    askCreateMode(worldName, worldSeed, versions.get(pos));
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Version folders in .minecraft/versions that contain their own json file */
+    private static List<String> installedVersions() {
+        List<String> versions = new ArrayList<>();
+        File[] dirs = new File(Tools.DIR_HOME_VERSION).listFiles();
+        if (dirs != null) {
+            for (File dir : dirs) {
+                if (dir.isDirectory() && new File(dir, dir.getName() + ".json").isFile()) versions.add(dir.getName());
+            }
+        }
+        Collections.sort(versions);
+        return versions;
+    }
+
+    private void askCreateMode(String worldName, Long worldSeed, String version) {
         Context context = getContext();
         if (context == null) return;
         new AlertDialog.Builder(context)
@@ -230,13 +266,13 @@ public class WorldManagerFragment extends Fragment {
                 .setSingleChoiceItems(R.array.world_game_modes, 0, null)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                     int mode = Math.max(0, ((AlertDialog) dialog).getListView().getCheckedItemPosition());
-                    askCreateDifficulty(worldName, worldSeed, mode);
+                    askCreateDifficulty(worldName, worldSeed, version, mode);
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
 
-    private void askCreateDifficulty(String worldName, Long worldSeed, int gameMode) {
+    private void askCreateDifficulty(String worldName, Long worldSeed, String version, int gameMode) {
         Context context = getContext();
         if (context == null) return;
         new AlertDialog.Builder(context)
@@ -245,7 +281,7 @@ public class WorldManagerFragment extends Fragment {
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                     int difficulty = Math.max(0, ((AlertDialog) dialog).getListView().getCheckedItemPosition());
                     runInBackground(() -> {
-                        WorldManager.create(mSaves, worldName, worldSeed, gameMode, difficulty);
+                        WorldManager.create(mSaves, worldName, worldSeed, gameMode, difficulty, version);
                         showToast(R.string.world_created, worldName);
                         refresh();
                     });

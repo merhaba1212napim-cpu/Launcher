@@ -8,12 +8,23 @@
 
     <com.kdt.mcgui.mcAccountSpinner
         android:id="@+id/account_spinner"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_52sdp"
 
         android:dropDownWidth="@dimen/_250sdp"
         android:dropDownVerticalOffset="@dimen/_52sdp"
 
+        app:layout_constraintEnd_toStartOf="@+id/worlds_top_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.kdt.mcgui.MineButton
+        android:id="@+id/worlds_top_button"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_52sdp"
+        android:paddingHorizontal="@dimen/_10sdp"
+        android:text="@string/world_manager_title"
+        app:layout_constraintEnd_toStartOf="@+id/setting_button"
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageButton
