@@ -145,4 +145,5 @@
     <string name="browser_not_mod">Bu dosya bir mod değil (.jar bekleniyor)</string>
     <string name="browser_no_file">Bu mod doğrudan indirmeye izin vermiyor</string>
     <string name="browser_search_failed">Arama başarısız, internet bağlantını kontrol et</string>
+    <string name="javagui_finished">İşlem tamamlandı</string>
 </resources>

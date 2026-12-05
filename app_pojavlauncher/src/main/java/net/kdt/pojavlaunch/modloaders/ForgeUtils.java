@@ -61,12 +61,12 @@ public class ForgeUtils {
     public static void addAutoInstallArgs(Intent intent, File modInstallerJar, boolean createProfile) {
         ensureLauncherProfilesFile();
         intent.putExtra("javaArgs", "-Djava.awt.headless=true -jar " + modInstallerJar.getAbsolutePath()
-                + " --installClient " + Tools.DIR_GAME_HOME);
+                + " --installClient " + Tools.DIR_GAME_NEW);
     }
 
-    /** The Forge installer expects launcher_profiles.json in the game folder; create a minimal one if missing */
+    /** The Forge installer expects launcher_profiles.json in the .minecraft folder; create a minimal one if missing */
     private static void ensureLauncherProfilesFile() {
-        File profiles = new File(Tools.DIR_GAME_HOME, "launcher_profiles.json");
+        File profiles = new File(Tools.DIR_GAME_NEW, "launcher_profiles.json");
         if (profiles.isFile()) return;
         try {
             FileUtils.ensureParentDirectory(profiles);

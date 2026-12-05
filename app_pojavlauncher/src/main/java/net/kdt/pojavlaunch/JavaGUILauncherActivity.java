@@ -377,6 +377,11 @@ public class JavaGUILauncherActivity extends BaseActivity implements View.OnTouc
             Logger.appendToLog("Info: Java arguments: " + Arrays.toString(javaArgList.toArray(new String[0])));
 
             JREUtils.launchJavaVM(this, runtime,null,javaArgList, LauncherPreferences.PREF_CUSTOM_JAVA_ARGS);
+            // The JVM exited normally (installer finished or window closed): tell the user and go back
+            runOnUiThread(() -> {
+                android.widget.Toast.makeText(this, R.string.javagui_finished, android.widget.Toast.LENGTH_LONG).show();
+                finish();
+            });
         } catch (Throwable th) {
             Tools.showError(this, th, true);
         }
