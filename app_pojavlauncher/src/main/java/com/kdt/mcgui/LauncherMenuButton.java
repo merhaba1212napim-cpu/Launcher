@@ -47,9 +47,11 @@ public class LauncherMenuButton extends ExtendedButton {
         sizes[0] = resources.getDimensionPixelSize(R.dimen._30sdp);
         getExtendedViewData().setSizeCompounds(sizes);
         postProcessDrawables();
+        setOnTouchListener(PressAnimation.INSTANCE);
         if (!UiTheme.isLegacy(getContext())) {
             setBackground(ContextCompat.getDrawable(getContext(), R.drawable.modern_button_background));
             setTextColor(ContextCompat.getColor(getContext(), R.color.primary_text));
+            setAllCaps(false);
         }
     }
 }

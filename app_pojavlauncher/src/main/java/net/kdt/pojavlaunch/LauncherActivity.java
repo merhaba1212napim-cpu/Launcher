@@ -358,7 +358,5 @@ public class LauncherActivity extends BaseActivity {
         mSettingsButton = findViewById(R.id.setting_button);
         mAccountSpinner = findViewById(R.id.account_spinner);
         mProgressLayout = findViewById(R.id.progress_layout);
-        findViewById(R.id.worlds_top_button).setOnClickListener(v ->
-                Tools.swapFragment(this, WorldManagerFragment.class, WorldManagerFragment.TAG, null));
     }
 }

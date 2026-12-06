@@ -188,4 +188,10 @@
     <string name="preference_category_appearance">Görünüm</string>
     <string name="preference_legacy_ui_title">Eski arayüz (yeşil butonlar)</string>
     <string name="preference_legacy_ui_summary">Açık: eski yeşil butonlar. Uygulamayı yeniden başlatınca uygulanır.</string>
+    <string name="preference_category_general">Genel</string>
+    <string name="preference_category_display">Görüntü ayarları</string>
+    <string name="preference_category_controls">Kontroller</string>
+    <string name="preference_category_java">Java ayarları</string>
+    <string name="preference_worlds_title">Dünyalar</string>
+    <string name="preference_worlds_summary">Dünya yedekle, oluştur ve düzenle</string>
 </resources>

@@ -59,6 +59,14 @@
 
         <!-- Modded versions -->
 
+                <com.kdt.mcgui.MineButton
+            android:id="@+id/browser_profile_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/padding_large"
+            android:layout_marginTop="@dimen/padding_large"
+            android:text="@string/browser_title" />
+
         <TextView
             android:id="@+id/title_modded_textview"
             style="@style/TextAppearance.AppCompat.Title"
@@ -131,14 +139,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            app:layout_constraintGuide_percent="0.25" />
-        <com.kdt.mcgui.MineButton
-            android:id="@+id/browser_profile_button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/padding_large"
-            android:layout_marginTop="@dimen/padding_large"
-            android:text="@string/browser_title" />
-    </LinearLayout>
+            app:layout_constraintGuide_percent="0.25" />    </LinearLayout>
 </com.kdt.DefocusableScrollView>
 

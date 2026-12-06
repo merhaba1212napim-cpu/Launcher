@@ -2,15 +2,25 @@
 
 ## Yeni arayüz
 - Yeşil butonlar kaldırıldı. Butonlar koyu gri, yuvarlak köşeli ve beyaz yazılı.
-- Ana ekrandaki menü düğmeleri kart görünümünde.
-- "Oynat" düğmesi mavi (ana eylem olarak öne çıkıyor).
-- Vurgu rengi (hesap çubuğu, kaydırma çubukları, switch'ler) mavi (`#4F8CFF`).
+- Vurgu rengi mavi: "Oynat" düğmesi, hesap çubuğu, kaydırma çubukları ve switch'ler.
 - Üst bar (hesap, Dünyalar, ayar/ev) tek satırda, gri arka planla.
-- Yatay modda sürüm seçici ve profil düzenleme düğmesi büyütüldü (dokunma hedefi 48dp).
+- Ana menü kartları arasında ve kenarlarda boşluk, yuvarlak köşeler, büyük harf yerine normal yazı.
+- Alt bölüm: sürüm kartı (yuvarlak), altında mavi "Oynat" düğmesi.
+- Ayarlar → Görünüm: "Eski arayüz (yeşil butonlar)" anahtarıyla eski yeşil görünüm geri açılır. Uygulamayı yeniden başlatmak gerekir.
 
 ## Ayarlar
-- Ayarlar ekranına "Görünüm" kategorisi eklendi. "Eski arayüz (yeşil butonlar)" anahtarıyla eski yeşil görünüm geri açılabilir.
-- Değişikliğin tamamen uygulanması için uygulamayı yeniden başlatmak gerekir.
+- Ayarlar dört kategoriye ayrıldı: Genel, Görüntü ayarları, Kontroller, Java ayarları. Dünyalar ayarların ilk kategorisinde.
+- Üst bar: ayarlar düğmesi sol üstte, hesap ekle düğmesi onun yanında. Dünyalar düğmesi üst bardan kaldırıldı.
+- Mod tarayıcı, yeni profil seçeneklerinin hemen altında.
+- Yeni dünya formunda ad, seed, sürüm, oyun modu ve zorluk tek ekranda.
+
+## Animasyonlar
+- Düğmelere basınca küçülüp geri dönen animasyon.
+- Dünya satırları kayarak gelir. Ekran geçişleri zaten animasyonlu, ayar "animasyonlar" ile kapatılabilir.
+
+## Yatay mod
+- Yatay modda sürüm seçici ve profil düzenleme düğmesi büyütüldü (dokunma hedefi 48dp).
+- Ekran döndürülünce oluşan çökme düzeltildi: yatay aktivite düzeni portre ile eşitlendi, eksik bir öğe artık uygulamayı çökertmiyor.
 
 ## Dünyalar
 - Dünya yedekleme, geri yükleme, oluşturma ve düzenleme (1.4'ten).
@@ -21,6 +31,6 @@
 - Önceki sürüm notları olduğu gibi korundu.
 
 ## Bilinen sınırlamalar
-- Yeni arayüz cihazda henüz görülmedi. Renk, boşluk ve yazı boyutları ekran görüntüsüyle ayarlanabilir.
-- Eski görünüm yalnızca butonları ve hesap çubuğunu yeşil yapar. Tema vurgu rengi her durumda mavi.
-- Profil düzenleyici, mod listesi, Java ayarları gibi detay ekranları henüz ayrı ayrı yeniden tasarlanmadı, ortak butonlar üzerinden yeni görünümü alıyorlar.
+- Yeni arayüz cihazda henüz görülmedi. Renkler, boşluklar ve yazı boyutları ekran görüntüsüyle ayarlanabilir.
+- Ayarlar, profil düzenleyici ve sürüm listesi ekranları ayrı ayrı yeniden tasarlanmadı. Bu ekranlar ortak butonlar üzerinden yeni görünümü alıyor. Tam yeniden tasarımları sonraki adımda ele alınacak.
+- Yatay düzenin tamamı cihazda doğrulanmadı.

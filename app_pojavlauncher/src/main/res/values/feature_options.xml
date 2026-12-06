@@ -188,4 +188,10 @@
     <string name="preference_category_appearance">Appearance</string>
     <string name="preference_legacy_ui_title">Classic UI (green buttons)</string>
     <string name="preference_legacy_ui_summary">On: old green buttons. Restart the app to apply.</string>
+    <string name="preference_category_general">General</string>
+    <string name="preference_category_display">Display settings</string>
+    <string name="preference_category_controls">Controls</string>
+    <string name="preference_category_java">Java settings</string>
+    <string name="preference_worlds_title">Worlds</string>
+    <string name="preference_worlds_summary">Back up, create and edit worlds</string>
 </resources>

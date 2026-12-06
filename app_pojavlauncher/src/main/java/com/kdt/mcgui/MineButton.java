@@ -28,6 +28,7 @@ public class MineButton extends androidx.appcompat.widget.AppCompatButton {
 				legacy ? R.drawable.mine_button_background : R.drawable.modern_button_background, null));
 		if (!legacy) setTextColor(ContextCompat.getColor(getContext(), R.color.primary_text));
 		setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimensionPixelSize(R.dimen._13ssp));
+		setOnTouchListener(PressAnimation.INSTANCE);
 	}
 
 }

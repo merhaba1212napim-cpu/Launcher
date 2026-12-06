@@ -8,8 +8,11 @@ import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -198,29 +201,77 @@ public class WorldManagerFragment extends Fragment {
     private void askNewWorld() {
         Context context = getContext();
         if (context == null) return;
+        List<String> versions = installedVersions();
+        int padding = (int) (16 * getResources().getDisplayMetrics().density);
+
         LinearLayout form = new LinearLayout(context);
         form.setOrientation(LinearLayout.VERTICAL);
-        int padding = (int) (16 * getResources().getDisplayMetrics().density);
-        form.setPadding(padding, padding / 2, padding, 0);
+        form.setPadding(padding, padding / 2, padding, padding / 2);
+
         EditText name = new EditText(context);
         name.setHint(R.string.world_name_hint);
         name.setText(R.string.world_default_name);
         EditText seed = new EditText(context);
         seed.setHint(R.string.world_seed_hint);
         seed.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
+
+        String current = LauncherProfiles.getCurrentProfile().lastVersionId;
+        Spinner version = spinner(context, versions.isEmpty()
+                ? new String[]{getString(R.string.world_no_version)} : versions.toArray(new String[0]),
+                Math.max(0, versions.indexOf(current)));
+        Spinner mode = spinner(context, getResources().getStringArray(R.array.world_game_modes), 0);
+        Spinner difficulty = spinner(context, getResources().getStringArray(R.array.world_difficulties), 2);
+
         form.addView(name);
         form.addView(seed);
+        form.addView(label(context, R.string.world_pick_version));
+        form.addView(version);
+        form.addView(label(context, R.string.world_pick_mode));
+        form.addView(mode);
+        form.addView(label(context, R.string.world_pick_difficulty));
+        form.addView(difficulty);
+
+        ScrollView scroll = new ScrollView(context);
+        scroll.addView(form);
 
         new AlertDialog.Builder(context)
                 .setTitle(R.string.world_new)
-                .setView(form)
+                .setView(scroll)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    if (versions.isEmpty()) {
+                        showToast(R.string.world_no_version);
+                        return;
+                    }
                     String worldName = name.getText().toString();
                     Long worldSeed = parseSeed(seed.getText().toString().trim());
-                    askCreateVersion(worldName, worldSeed);
+                    String chosenVersion = versions.get(Math.max(0, version.getSelectedItemPosition()));
+                    int gameMode = Math.max(0, mode.getSelectedItemPosition());
+                    int chosenDifficulty = Math.max(0, difficulty.getSelectedItemPosition());
+                    runInBackground(() -> {
+                        WorldManager.create(mSaves, worldName, worldSeed, gameMode, chosenDifficulty, chosenVersion);
+                        showToast(R.string.world_created, worldName);
+                        refresh();
+                    });
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
+    }
+
+    private Spinner spinner(Context context, String[] items, int selected) {
+        Spinner spinner = new Spinner(context);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(context, android.R.layout.simple_spinner_item, items);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(adapter);
+        spinner.setSelection(Math.max(0, Math.min(selected, items.length - 1)));
+        return spinner;
+    }
+
+    private TextView label(Context context, int textRes) {
+        TextView view = new TextView(context);
+        view.setText(textRes);
+        view.setTextSize(13);
+        view.setPadding(0, (int) (12 * getResources().getDisplayMetrics().density), 0, 0);
+        return view;
     }
 
     /** Lets the user pick one of the installed versions. The selected profile's version is preselected. */
@@ -414,6 +465,10 @@ public class WorldManagerFragment extends Fragment {
                         getResources().getStringArray(R.array.world_difficulties)[Math.max(0, Math.min(3, world.difficulty))],
                         played, String.valueOf(world.seed)));
             }
+            holder.itemView.setAlpha(0f);
+            holder.itemView.setTranslationY(24f);
+            holder.itemView.animate().alpha(1f).translationY(0f).setDuration(200)
+                    .setStartDelay(Math.min(position, 8) * 35L).start();
             holder.itemView.setOnClickListener(v -> mListener.onClick(world));
         }
 

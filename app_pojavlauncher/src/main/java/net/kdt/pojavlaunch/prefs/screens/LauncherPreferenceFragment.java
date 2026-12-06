@@ -31,6 +31,15 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     @Override
     public void onCreatePreferences(Bundle b, String str) {
         addPreferencesFromResource(R.xml.pref_main);
+        Preference worlds = findPreference("worlds_screen");
+        if (worlds != null) {
+            worlds.setOnPreferenceClickListener(preference -> {
+                net.kdt.pojavlaunch.Tools.swapFragment(requireActivity(),
+                        net.kdt.pojavlaunch.fragments.WorldManagerFragment.class,
+                        net.kdt.pojavlaunch.fragments.WorldManagerFragment.TAG, null);
+                return true;
+            });
+        }
         setupNotificationRequestPreference();
     }
 
