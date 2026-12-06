@@ -27,7 +27,7 @@
         <item>Akıcı (G1, kısa GC duraklamaları)</item>
         <item>Düşük bellekli cihazlar (seri GC)</item>
     </string-array>
-    <string name="video_processor_title">Video işleyici</string>
+    <string name="video_processor_title">Renderer ve ölçek</string>
     <string name="video_processor_summary">Renderer, görüntü ölçekleme ve çözünürlük</string>
     <string name="upscale_preset_title">Görüntü ölçekleme profili</string>
     <string name="upscale_preset_summary">Daha düşük çözünürlükte çizip büyütür. Düşük = daha hızlı, yüksek = daha keskin.</string>

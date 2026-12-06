@@ -1,115 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:app2="http://schemas.android.com/apk/res-auto"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    app:key=""
-    >
+    xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <net.kdt.pojavlaunch.prefs.BackButtonPreference/>
+    <net.kdt.pojavlaunch.prefs.BackButtonPreference
+        android:layout="@layout/pref_card" />
 
-    <PreferenceCategory
-        android:title="@string/preference_category_general"
-        >
+    <!-- Four top-level sections. Everything else lives inside one of them. -->
+    <Preference
+        android:key="general_screen_setting"
+        android:layout="@layout/pref_card"
+        android:icon="@drawable/ic_setting_general"
+        android:title="@string/preference_card_general_title"
+        android:summary="@string/preference_card_general_summary"
+        android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceGeneralFragment" />
 
-        <Preference
-            android:key="worlds_screen"
-            android:title="@string/preference_worlds_title"
-            android:summary="@string/preference_worlds_summary"
-            android:icon="@drawable/ic_menu_settings"
-            />
+    <Preference
+        android:key="video_screen_setting"
+        android:layout="@layout/pref_card"
+        android:icon="@drawable/ic_setting_video"
+        android:title="@string/preference_card_display_title"
+        android:summary="@string/preference_card_display_summary"
+        android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceVideoFragment" />
 
-        <ListPreference
-            android:key="app_language"
-            android:title="@string/preference_app_language_title"
-            android:summary="@string/preference_app_language_summary"
-            android:entries="@array/app_language_entries"
-            android:entryValues="@array/app_language_values"
-            android:defaultValue="system"
-            app2:useSimpleSummaryProvider="true" />
+    <Preference
+        android:key="control_screen_setting"
+        android:layout="@layout/pref_card"
+        android:icon="@drawable/ic_menu_custom_controls"
+        android:title="@string/preference_card_controls_title"
+        android:summary="@string/preference_card_controls_summary"
+        android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceControlFragment" />
 
-        <Preference
-            android:title="@string/preference_ask_for_notification_title"
-            android:summary="@string/preference_ask_for_notification_description"
-            android:key="notification_permission_request"
-            />
-
-        <Preference
-            android:key="misc_screen_setting"
-            android:title="@string/preference_misc_title"
-            android:summary="@string/preference_misc_description"
-            android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceMiscellaneousFragment"
-            android:icon="@drawable/ic_setting_misc"
-            />
-
-        <Preference
-            android:key="experimental_screen_setting"
-            android:title="@string/preference_experimental_title"
-            android:summary="@string/preference_experimental_description"
-            android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceExperimentalFragment"
-            />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:title="@string/preference_category_display"
-        >
-
-        <ListPreference
-            android:key="appTheme"
-            android:title="@string/feature_theme_title"
-            android:summary="@string/feature_theme_summary"
-            android:entries="@array/feature_theme_entries"
-            android:entryValues="@array/feature_theme_values"
-            android:defaultValue="dark"
-            app2:useSimpleSummaryProvider="true" />
-
-        <androidx.preference.SwitchPreferenceCompat
-            android:key="animationsEnabled"
-            android:defaultValue="true"
-            android:title="@string/feature_animations_title"
-            android:summary="@string/feature_animations_summary" />
-
-        <androidx.preference.SwitchPreferenceCompat
-            android:key="legacyUi"
-            android:defaultValue="false"
-            android:title="@string/preference_legacy_ui_title"
-            android:summary="@string/preference_legacy_ui_summary"
-            />
-
-        <Preference
-            android:key="video_screen_setting"
-            android:title="@string/preference_video_title"
-            android:summary="@string/preference_video_description"
-            android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceVideoFragment"
-            android:icon="@drawable/ic_setting_video"
-            />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:title="@string/preference_category_controls"
-        >
-
-        <Preference
-            android:key="control_screen_setting"
-            android:title="@string/preference_control_title"
-            android:summary="@string/preference_control_description"
-            android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceControlFragment"
-            android:icon="@drawable/ic_menu_custom_controls"
-            />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:title="@string/preference_category_java"
-        >
-
-        <Preference
-            android:key="java_screen_setting"
-            android:title="@string/preference_java_title"
-            android:summary="@string/preference_java_description"
-            android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceJavaFragment"
-            android:icon="@drawable/ic_setting_java_runtime"
-            />
-    </PreferenceCategory>
+    <Preference
+        android:key="java_screen_setting"
+        android:layout="@layout/pref_card"
+        android:icon="@drawable/ic_setting_java_runtime"
+        android:title="@string/preference_card_java_title"
+        android:summary="@string/preference_card_java_summary"
+        android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceJavaFragment" />
 
 </PreferenceScreen>

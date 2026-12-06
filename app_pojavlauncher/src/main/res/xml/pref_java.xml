@@ -1,50 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app2="http://schemas.android.com/apk/res-auto">
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <net.kdt.pojavlaunch.prefs.BackButtonPreference/>
+    <net.kdt.pojavlaunch.prefs.BackButtonPreference
+        android:layout="@layout/pref_card" />
 
-    <PreferenceCategory android:title="@string/preference_category_java_tweaks">
+    <PreferenceCategory android:title="@string/preference_group_runtime">
         <Preference
             android:key="install_jre"
+            android:layout="@layout/pref_card"
+            android:icon="@drawable/ic_setting_java_runtime"
             android:persistent="false"
-            android:summary="@string/multirt_subtitle"
-            android:title="@string/multirt_title"/>
-
-        <androidx.preference.EditTextPreference
-            android:dialogTitle="@string/mcl_setting_title_javaargs"
-
-            android:key="javaArgs"
-            android:singleLine="true"
-            android:summary="@string/mcl_setting_subtitle_javaargs"
-            android:title="@string/mcl_setting_title_javaargs" />
+            android:title="@string/multirt_title"
+            android:summary="@string/multirt_subtitle" />
 
         <androidx.preference.ListPreference
             android:key="jvmPreset"
+            android:layout="@layout/pref_card"
             android:title="@string/preference_jvm_preset_title"
             android:dialogTitle="@string/preference_jvm_preset_title"
             android:entries="@array/jvm_preset_entries"
             android:entryValues="@array/jvm_preset_values"
             android:defaultValue="default"
-            app2:useSimpleSummaryProvider="true" />
-
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
-            android:key="allocation"
-
-            android:summary="@string/mcl_memory_allocation_subtitle"
-            android:title="@string/mcl_memory_allocation"
-            app2:showSeekBarValue="true"
-            app2:min="@integer/memory_seekbar_min"
-            app2:seekBarIncrement="@integer/memory_seekbar_increment"
-            app2:selectable="false"/>
+            app:useSimpleSummaryProvider="true" />
 
         <SwitchPreference
-            android:defaultValue="true"
             android:key="java_sandbox"
-            android:summary="@string/mcl_setting_java_sandbox_subtitle"
-            android:title="@string/mcl_setting_java_sandbox" />
-
+            android:layout="@layout/pref_card"
+            android:defaultValue="true"
+            android:title="@string/mcl_setting_java_sandbox"
+            android:summary="@string/mcl_setting_java_sandbox_subtitle" />
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/preference_group_memory">
+        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+            android:key="allocation"
+            android:layout="@layout/pref_card"
+            android:title="@string/mcl_memory_allocation"
+            android:summary="@string/mcl_memory_allocation_subtitle"
+            app:showSeekBarValue="true"
+            app:selectable="false"
+            app:min="@integer/memory_seekbar_min"
+            app:seekBarIncrement="@integer/memory_seekbar_increment" />
+
+        <androidx.preference.EditTextPreference
+            android:key="javaArgs"
+            android:layout="@layout/pref_card"
+            android:dialogTitle="@string/mcl_setting_title_javaargs"
+            android:singleLine="true"
+            android:title="@string/mcl_setting_title_javaargs"
+            android:summary="@string/mcl_setting_subtitle_javaargs" />
+    </PreferenceCategory>
 
 </PreferenceScreen>

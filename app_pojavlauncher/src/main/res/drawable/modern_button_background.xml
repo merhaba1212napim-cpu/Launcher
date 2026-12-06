@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Secondary button: theme-aware surface, slightly darker while pressed -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_pressed="true">
-        <shape android:shape="rectangle">
-            <solid android:color="@color/modern_button_pressed" />
-            <corners android:radius="12dp" />
-        </shape>
-    </item>
     <item android:state_enabled="false">
         <shape android:shape="rectangle">
             <solid android:color="@color/modern_button_disabled" />
-            <corners android:radius="12dp" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/pojavButtonPressed" />
+            <corners android:radius="14dp" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="@color/modern_button" />
-            <corners android:radius="12dp" />
+            <solid android:color="?attr/pojavButton" />
+            <corners android:radius="14dp" />
         </shape>
     </item>
 </selector>

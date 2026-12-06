@@ -1,10 +1,13 @@
 package com.kdt.mcgui;
 
-import android.content.*;
-import android.util.*;
-import android.graphics.*;
-import android.widget.EditText;
+import android.content.Context;
+import android.util.AttributeSet;
 
+import androidx.core.content.res.ResourcesCompat;
+
+import net.kdt.pojavlaunch.R;
+
+/** Text field with the same rounded surface as the secondary buttons, so it follows the active theme. */
 public class MineEditText extends androidx.appcompat.widget.AppCompatEditText {
 	public MineEditText(Context ctx) {
 		super(ctx);
@@ -17,7 +20,9 @@ public class MineEditText extends androidx.appcompat.widget.AppCompatEditText {
 	}
 
 	public void init() {
-		setBackgroundColor(Color.parseColor("#131313"));
-		setPadding(5, 5, 5, 5);
+		setBackground(ResourcesCompat.getDrawable(getResources(),
+				R.drawable.modern_button_background, getContext().getTheme()));
+		int padding = (int) (getResources().getDisplayMetrics().density * 12);
+		setPadding(padding, padding, padding, padding);
 	}
 }

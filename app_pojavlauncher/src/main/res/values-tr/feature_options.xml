@@ -2,16 +2,14 @@
 <resources>
     <!-- Tema ve animasyonlar (ana ayarlar) -->
     <string name="feature_theme_title">Tema</string>
-    <string name="feature_theme_summary">Launcher ekranlarının renkleri.</string>
+    <string name="feature_theme_summary">Launcher için açık veya koyu renkler.</string>
     <string-array name="feature_theme_entries">
         <item>Açık</item>
         <item>Koyu</item>
-        <item>Pojav yeşili</item>
     </string-array>
     <string-array name="feature_theme_values">
         <item>light</item>
         <item>dark</item>
-        <item>green</item>
     </string-array>
     <string name="feature_animations_title">Animasyonlar</string>
     <string name="feature_animations_summary">Kayan paneller ve giriş ilerleme çubuğu. Kapatırsan değişiklikler anında olur.</string>
@@ -185,9 +183,6 @@
     </string-array>
     <string name="world_pick_version">Oyun sürümü</string>
     <string name="world_no_version">Yüklü sürüm bulunamadı. Önce bir sürüm yükle.</string>
-    <string name="preference_category_appearance">Görünüm</string>
-    <string name="preference_legacy_ui_title">Eski arayüz (yeşil butonlar)</string>
-    <string name="preference_legacy_ui_summary">Açık: eski yeşil butonlar. Uygulamayı yeniden başlatınca uygulanır.</string>
     <string name="preference_category_general">Genel</string>
     <string name="preference_category_display">Görüntü ayarları</string>
     <string name="preference_category_controls">Kontroller</string>

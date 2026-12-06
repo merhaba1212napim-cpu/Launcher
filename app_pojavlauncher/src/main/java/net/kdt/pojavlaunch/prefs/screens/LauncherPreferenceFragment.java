@@ -28,22 +28,14 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
         super.onViewCreated(view, savedInstanceState);
     }
 
+    /** The root screen only lists the sections. Each section adds its own entries. */
     @Override
     public void onCreatePreferences(Bundle b, String str) {
         addPreferencesFromResource(R.xml.pref_main);
-        Preference worlds = findPreference("worlds_screen");
-        if (worlds != null) {
-            worlds.setOnPreferenceClickListener(preference -> {
-                net.kdt.pojavlaunch.Tools.swapFragment(requireActivity(),
-                        net.kdt.pojavlaunch.fragments.WorldManagerFragment.class,
-                        net.kdt.pojavlaunch.fragments.WorldManagerFragment.TAG, null);
-                return true;
-            });
-        }
-        setupNotificationRequestPreference();
     }
 
-    private void setupNotificationRequestPreference() {
+    /** Shows the "allow notifications" row when the permission is missing. Used by the general screen. */
+    protected void setupNotificationRequestPreference() {
         Preference mRequestNotificationPermissionPreference = requirePreference("notification_permission_request");
         Activity activity = getActivity();
         if(activity instanceof LauncherActivity) {

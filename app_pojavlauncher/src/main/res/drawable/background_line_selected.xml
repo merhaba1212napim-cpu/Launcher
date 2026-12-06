@@ -9,7 +9,7 @@
 
             <stroke
                 android:width="@dimen/_2sdp"
-                android:color="@color/minebutton_color"/>
+                android:color="@color/modern_accent"/>
         </shape>
     </item>
 </layer-list>

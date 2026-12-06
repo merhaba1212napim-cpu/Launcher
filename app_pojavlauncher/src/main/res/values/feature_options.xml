@@ -2,16 +2,14 @@
 <resources>
     <!-- Theme and animations (main settings) -->
     <string name="feature_theme_title">Theme</string>
-    <string name="feature_theme_summary">Colors of the launcher screens.</string>
+    <string name="feature_theme_summary">Light or dark colors for the launcher.</string>
     <string-array name="feature_theme_entries">
         <item>Light</item>
         <item>Dark</item>
-        <item>Pojav green</item>
     </string-array>
     <string-array name="feature_theme_values">
         <item>light</item>
         <item>dark</item>
-        <item>green</item>
     </string-array>
     <string name="feature_animations_title">Animations</string>
     <string name="feature_animations_summary">Slide-in panels and the login progress bar. Turn off for instant changes.</string>
@@ -185,9 +183,6 @@
     </string-array>
     <string name="world_pick_version">Game version</string>
     <string name="world_no_version">No installed version found. Install one first.</string>
-    <string name="preference_category_appearance">Appearance</string>
-    <string name="preference_legacy_ui_title">Classic UI (green buttons)</string>
-    <string name="preference_legacy_ui_summary">On: old green buttons. Restart the app to apply.</string>
     <string name="preference_category_general">General</string>
     <string name="preference_category_display">Display settings</string>
     <string name="preference_category_controls">Controls</string>

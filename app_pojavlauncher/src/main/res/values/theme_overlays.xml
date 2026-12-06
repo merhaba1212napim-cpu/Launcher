@@ -1,40 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Surface colors that the launcher themes switch. The dark values live in AppTheme (styles.xml). -->
+    <!-- Theme attributes. The dark values live in AppTheme (styles.xml). -->
     <attr name="pojavBackground" format="color" />
     <attr name="pojavBackgroundStatusBar" format="color" />
     <attr name="pojavBackgroundBottomBar" format="color" />
     <attr name="pojavOverlay" format="color" />
+    <attr name="pojavButton" format="color" />
+    <attr name="pojavButtonPressed" format="color" />
+    <attr name="pojavIcon" format="color" />
     <attr name="pojavPrimaryText" format="color" />
     <attr name="pojavSecondaryText" format="color" />
 
-    <!-- Light theme -->
+    <!-- Light theme: light blue-gray background with white cards -->
     <style name="PojavThemeLight">
-        <item name="pojavBackground">#F4F4F4</item>
-        <item name="pojavBackgroundStatusBar">#E2E2E2</item>
-        <item name="pojavBackgroundBottomBar">#EBEBEB</item>
-        <item name="pojavOverlay">#C4C4C4</item>
-        <item name="pojavPrimaryText">#1A1A1A</item>
-        <item name="pojavSecondaryText">#555555</item>
-        <item name="android:textColorPrimary">#1A1A1A</item>
-        <item name="android:textColorSecondary">#555555</item>
-        <item name="android:statusBarColor">#E2E2E2</item>
-        <item name="android:navigationBarColor">#F4F4F4</item>
+        <item name="pojavBackground">#EEF2F6</item>
+        <item name="pojavBackgroundStatusBar">#E3E9F0</item>
+        <item name="pojavBackgroundBottomBar">#FFFFFF</item>
+        <item name="pojavOverlay">#D2DBE5</item>
+        <item name="pojavButton">#E1E8F0</item>
+        <item name="pojavButtonPressed">#D3DDE8</item>
+        <item name="pojavIcon">#4F6076</item>
+        <item name="pojavPrimaryText">#1B2430</item>
+        <item name="pojavSecondaryText">#5C6B7D</item>
+        <item name="android:textColorPrimary">#1B2430</item>
+        <item name="android:textColorSecondary">#5C6B7D</item>
+        <item name="android:statusBarColor">#E3E9F0</item>
+        <item name="android:navigationBarColor">#EEF2F6</item>
+        <item name="android:colorBackground">#EEF2F6</item>
+        <item name="android:colorBackgroundFloating">#FFFFFF</item>
         <item name="colorAccent">@color/modern_accent</item>
-    </style>
-
-    <!-- Pojav green: dark surfaces tinted green, with the Minecraft green accent -->
-    <style name="PojavThemeGreen">
-        <item name="pojavBackground">#131D10</item>
-        <item name="pojavBackgroundStatusBar">#0D150A</item>
-        <item name="pojavBackgroundBottomBar">#101A0C</item>
-        <item name="pojavOverlay">#3C5A34</item>
-        <item name="pojavPrimaryText">#FFFFFF</item>
-        <item name="pojavSecondaryText">#C9E3BE</item>
-        <item name="android:textColorPrimary">#FFFFFF</item>
-        <item name="android:textColorSecondary">#C9E3BE</item>
-        <item name="android:statusBarColor">#0D150A</item>
-        <item name="android:navigationBarColor">#131D10</item>
-        <item name="colorAccent">@color/modern_accent</item>
+        <item name="colorPrimary">@color/modern_accent</item>
+        <item name="colorControlNormal">#4F6076</item>
+        <item name="colorControlActivated">@color/modern_accent</item>
+        <item name="colorControlHighlight">@color/accent_highlight</item>
+        <item name="colorButtonNormal">#E1E8F0</item>
     </style>
 </resources>

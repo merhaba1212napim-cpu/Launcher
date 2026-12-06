@@ -2,10 +2,11 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app2="http://schemas.android.com/apk/res-auto">
 
-    <net.kdt.pojavlaunch.prefs.BackButtonPreference/>
+    <net.kdt.pojavlaunch.prefs.BackButtonPreference android:layout="@layout/pref_card" />
 
     <PreferenceCategory android:title="@string/video_processor_title" >
         <androidx.preference.ListPreference
+            android:layout="@layout/pref_card"
             android:title="@string/mcl_setting_category_renderer"
             android:key="renderer"
             android:defaultValue="opengles2"
@@ -21,6 +22,7 @@
             android:title="@string/feature_custom_renderer_manage_title"
             android:summary="@string/feature_custom_renderer_manage_summary" />
         <androidx.preference.ListPreference
+            android:layout="@layout/pref_card"
             android:key="upscalePreset"
             android:title="@string/upscale_preset_title"
             android:summary="@string/upscale_preset_summary"
@@ -31,6 +33,7 @@
             app2:useSimpleSummaryProvider="true"/>
 
         <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+            android:layout="@layout/pref_card"
             android:key="resolutionRatio"
             android:summary="@string/mcl_setting_subtitle_resolution_scaler"
             android:title="@string/mcl_setting_title_resolution_scaler"
@@ -42,6 +45,7 @@
             />
 
         <androidx.preference.SwitchPreferenceCompat
+            android:layout="@layout/pref_card"
             android:key="shaderCacheEnabled"
             android:defaultValue="true"
             android:title="@string/feature_shader_cache_title"
@@ -49,11 +53,13 @@
             />
 
         <androidx.preference.Preference
+            android:layout="@layout/pref_card"
             android:key="shaderCacheClear"
             android:title="@string/feature_shader_cache_clear_title"
             />
 
         <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
+            android:layout="@layout/pref_card"
             android:key="sharpenStrength"
             android:defaultValue="0"
             android:max="20"
@@ -66,6 +72,7 @@
             />
 
         <androidx.preference.SwitchPreferenceCompat
+            android:layout="@layout/pref_card"
             android:key="autoRendererFallback"
             android:defaultValue="true"
             android:title="@string/feature_auto_fallback_title"
@@ -79,6 +86,7 @@
         android:key="rsGl4esCategory"
         android:title="@string/feature_gl4es_group">
         <androidx.preference.ListPreference
+            android:layout="@layout/pref_card"
             android:key="rs_gl4es_mipmap"
             android:title="@string/feature_mipmap_title"
             android:entries="@array/feature_mipmap_entries"
@@ -86,6 +94,7 @@
             android:defaultValue="3"
             app2:useSimpleSummaryProvider="true" />
         <androidx.preference.SwitchPreferenceCompat
+            android:layout="@layout/pref_card"
             android:key="rs_gl4es_normalize"
             android:defaultValue="true"
             android:title="@string/feature_normalize_title"
@@ -96,6 +105,7 @@
         android:key="rsZinkCategory"
         android:title="@string/feature_zink_group">
         <androidx.preference.SwitchPreferenceCompat
+            android:layout="@layout/pref_card"
             android:key="vsync_in_zink"
             android:defaultValue="true"
             android:title="@string/feature_vsync_title" />
@@ -105,11 +115,13 @@
         android:key="rsMobileGluesCategory"
         android:title="@string/feature_mg_group">
         <androidx.preference.EditTextPreference
+            android:layout="@layout/pref_card"
             android:key="rs_mg_glsl_cache"
             android:title="@string/feature_mg_glsl_cache_title"
             android:inputType="number"
             android:defaultValue="128" />
         <androidx.preference.ListPreference
+            android:layout="@layout/pref_card"
             android:key="rs_mg_angle"
             android:title="@string/feature_mg_angle_title"
             android:entries="@array/feature_mg_angle_entries"
@@ -117,6 +129,7 @@
             android:defaultValue="1"
             app2:useSimpleSummaryProvider="true" />
         <androidx.preference.ListPreference
+            android:layout="@layout/pref_card"
             android:key="rs_mg_errorSetting"
             android:title="@string/feature_mg_error_title"
             android:entries="@array/feature_mg_error_entries"
@@ -124,21 +137,25 @@
             android:defaultValue="0"
             app2:useSimpleSummaryProvider="true" />
         <androidx.preference.SwitchPreferenceCompat
+            android:layout="@layout/pref_card"
             android:key="rs_mg_timerQueryExt"
             android:defaultValue="false"
             android:title="@string/feature_mg_timer_title"
             android:summary="@string/feature_mg_timer_summary" />
         <androidx.preference.SwitchPreferenceCompat
+            android:layout="@layout/pref_card"
             android:key="rs_mg_angleDepthClearFixMode"
             android:defaultValue="false"
             android:title="@string/feature_mg_depth_title"
             android:summary="@string/feature_mg_depth_summary" />
         <androidx.preference.SwitchPreferenceCompat
+            android:layout="@layout/pref_card"
             android:key="rs_mg_computeShaderext"
             android:defaultValue="false"
             android:title="@string/feature_mg_compute_title"
             android:summary="@string/feature_mg_compute_summary" />
         <androidx.preference.SwitchPreferenceCompat
+            android:layout="@layout/pref_card"
             android:key="rs_mg_dsaExt"
             android:defaultValue="false"
             android:title="@string/feature_mg_dsa_title"
@@ -149,6 +166,7 @@
         android:key="rsNoneCategory"
         android:title="@string/feature_none_group">
         <androidx.preference.Preference
+            android:layout="@layout/pref_card"
             android:key="rsNoneInfo"
             android:persistent="false"
             android:selectable="false"
@@ -158,6 +176,7 @@
     <!-- Always last on the screen: summary is filled in by the fragment -->
     <PreferenceCategory android:title="@string/feature_renderer_diagnostics_title">
         <androidx.preference.Preference
+            android:layout="@layout/pref_card"
             android:key="rendererDiagnostics"
             android:persistent="false"
             android:selectable="false"

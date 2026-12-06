@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Light or not? -->
+    <!-- Base theme: dark blue-gray. The light theme (PojavThemeLight) overrides the same attributes. -->
     <style name="AppTheme" parent="@style/Theme.AppCompat.NoActionBar">
         <item name="windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
@@ -11,28 +11,35 @@
 
         <item name="android:textSize">@dimen/_12ssp</item>
 
-        <!-- Dark surface values; ThemeOverlay.Pojav.* replace them for the light and green themes -->
+        <!-- Surfaces -->
         <item name="pojavBackground">@color/background_app</item>
         <item name="pojavBackgroundStatusBar">@color/background_status_bar</item>
         <item name="pojavBackgroundBottomBar">@color/background_bottom_bar</item>
         <item name="pojavOverlay">@color/background_overlay</item>
+        <item name="pojavButton">@color/modern_button</item>
+        <item name="pojavButtonPressed">@color/modern_button_pressed</item>
+        <item name="pojavIcon">#9AAEC4</item>
         <item name="pojavPrimaryText">@color/primary_text</item>
         <item name="pojavSecondaryText">@color/secondary_text</item>
 
+        <!-- Framework and AppCompat colors, so dialogs and preferences follow the same palette -->
+        <item name="android:textColorPrimary">@color/primary_text</item>
+        <item name="android:textColorSecondary">@color/secondary_text</item>
+        <item name="android:colorBackground">@color/background_app</item>
+        <item name="android:colorBackgroundFloating">@color/background_bottom_bar</item>
+        <item name="colorPrimary">@color/modern_accent</item>
+        <item name="colorPrimaryDark">@color/background_status_bar</item>
+        <item name="colorAccent">@color/modern_accent</item>
+        <item name="colorControlNormal">@color/icon_color</item>
+        <item name="colorControlActivated">@color/modern_accent</item>
+        <item name="colorControlHighlight">@color/accent_highlight</item>
+        <item name="colorButtonNormal">@color/modern_button</item>
     </style>
 
     <style name="LauncherFragment_Divider">
         <item name="android:layout_width">@dimen/padding_tiny</item>
         <item name="android:layout_height">0dp</item>
         <item name="android:background">@color/divider</item>
-    </style>
-
-    <style name="LauncherMenuButton" parent="Widget.AppCompat.Button">
-        <item name="android:background">?android:attr/selectableItemBackground</item>
-    </style>
-
-    <style name="LauncherMenuButton.Universal" parent="LauncherMenuButton">
-        <item name="android:layout_height">@dimen/_66sdp</item>
     </style>
 
     <style name="ThickDivider">

@@ -81,7 +81,7 @@ public class LauncherPreferences {
     public static boolean PREF_AUTO_LTW_117 = true;
     /** Experimental: use the bundled ANGLE library as the EGL layer under LTW */
     public static boolean PREF_ANGLE_EGL = false;
-    /** "dark", "light" or "green"; see ThemeManager */
+    /** "dark" or "light"; see ThemeManager */
     public static String PREF_APP_THEME = "dark";
     /** Slide-in panels and the login bar animate only when this is on */
     public static boolean PREF_ANIMATIONS = true;

@@ -14,14 +14,12 @@ public final class ThemeManager {
     public static final String PREF_KEY = "appTheme";
     public static final String THEME_LIGHT = "light";
     public static final String THEME_DARK = "dark";
-    public static final String THEME_GREEN = "green";
 
     private ThemeManager() {}
 
     /** @return the style resource to apply over AppTheme, or 0 when the base theme is used as is */
     public static int overlayFor(String theme) {
         if (THEME_LIGHT.equals(theme)) return R.style.PojavThemeLight;
-        if (THEME_GREEN.equals(theme)) return R.style.PojavThemeGreen;
         return 0;
     }
 

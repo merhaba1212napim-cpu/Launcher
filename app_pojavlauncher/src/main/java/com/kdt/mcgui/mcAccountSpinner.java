@@ -152,7 +152,6 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
     @SuppressLint("ClickableViewAccessibility")
     private void init(){
         // Set visual properties
-        setBackgroundColor(ThemeManager.resolveColor(getContext(), R.attr.pojavBackgroundStatusBar));
         mLoginBarPaint.setColor(UiTheme.accentColor(getContext()));
         mLoginBarPaint.setStrokeWidth(getResources().getDimensionPixelOffset(R.dimen._2sdp));
 

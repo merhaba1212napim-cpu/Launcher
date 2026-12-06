@@ -6,13 +6,14 @@ import static net.kdt.pojavlaunch.Tools.shareLog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.Button;
-import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.kdt.mcgui.mcVersionSpinner;
@@ -41,17 +42,18 @@ public class MainMenuFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        Button mCustomControlButton = view.findViewById(R.id.custom_control_button);
-        Button mInstallJarButton = view.findViewById(R.id.install_jar_button);
-        Button mShareLogsButton = view.findViewById(R.id.share_logs_button);
-        Button mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
-        Button mGithubButton = view.findViewById(R.id.github_button);
+        View mCustomControlButton = view.findViewById(R.id.custom_control_button);
+        View mInstallJarButton = view.findViewById(R.id.install_jar_button);
+        View mShareLogsButton = view.findViewById(R.id.share_logs_button);
+        View mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
+        View mGithubButton = view.findViewById(R.id.github_button);
 
-        ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
+        View mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
-        if (!com.kdt.mcgui.UiTheme.isLegacy(requireContext())) {
-            mPlayButton.setBackgroundResource(R.drawable.modern_button_accent);
-        }
+        // The primary action: blue background, white text, a little larger than the rest
+        mPlayButton.setBackgroundResource(R.drawable.modern_button_accent);
+        mPlayButton.setTextColor(ContextCompat.getColor(requireContext(), R.color.on_accent));
+        mPlayButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
         mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));

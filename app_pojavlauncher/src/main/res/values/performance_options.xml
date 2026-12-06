@@ -41,7 +41,7 @@
         <item>smooth</item>
         <item>lowmem</item>
     </string-array>
-    <string name="video_processor_title">Video processor</string>
+    <string name="video_processor_title">Renderer and scaling</string>
     <string name="video_processor_summary">Renderer, image scaling and resolution</string>
     <string name="upscale_preset_title">Image scaling preset</string>
     <string name="upscale_preset_summary">Renders at a lower resolution and scales up. Lower = faster, higher = sharper.</string>
