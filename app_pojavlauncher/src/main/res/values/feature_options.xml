@@ -189,4 +189,14 @@
     <string name="preference_category_java">Java settings</string>
     <string name="preference_worlds_title">Worlds</string>
     <string name="preference_worlds_summary">Back up, create and edit worlds</string>
+<string-array name="animation_speed_entries">
+        <item>Slow</item>
+        <item>Normal</item>
+        <item>Fast</item>
+    </string-array>
+    <string-array name="animation_speed_values">
+        <item>slow</item>
+        <item>normal</item>
+        <item>fast</item>
+    </string-array>
 </resources>

@@ -1,25 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Accent: Windows-style blue -->
-    <color name="modern_accent">#4A8FE7</color>
-    <color name="modern_accent_pressed">#3A78CC</color>
-    <color name="accent_highlight">#334A8FE7</color>
-    <color name="on_accent">#FFFFFFFF</color>
-
-    <!-- Dark blue-gray surfaces (default theme) -->
-    <color name="background_app">#1E252D</color>
-    <color name="background_status_bar">#232B35</color>
-    <color name="background_bottom_bar">#29333E</color>
-    <color name="background_overlay">#3B4755</color>
+    <!-- Light theme (default): white surfaces, black text -->
+    <color name="background_app">#FFFFFF</color>
+    <color name="background_status_bar">#FFFFFF</color>
+    <color name="background_bottom_bar">#F4F4F5</color>
+    <color name="background_overlay">#E4E4E7</color>
     <color name="divider">@color/background_overlay</color>
 
-    <color name="modern_button">#2E3A47</color>
-    <color name="modern_button_pressed">#3A4858</color>
-    <color name="modern_button_disabled">#242C36</color>
+    <color name="modern_button">#F1F1F3</color>
+    <color name="modern_button_pressed">#E2E2E6</color>
+    <color name="modern_button_disabled">#EDEDF0</color>
 
-    <color name="primary_text">#F2F5F8</color>
-    <color name="secondary_text">#A9B5C3</color>
-    <color name="icon_color">#7D93AB</color>
+    <color name="primary_text">#000000</color>
+    <color name="secondary_text">#52525B</color>
+    <color name="icon_color">#000000</color>
+
+    <!-- Accent (controls, progress, checkboxes) -->
+    <color name="modern_accent">#4CAF50</color>
+    <color name="modern_accent_pressed">#3E9A44</color>
+    <color name="accent_highlight">#334CAF50</color>
+    <color name="on_accent">#FFFFFFFF</color>
+
+    <!-- Play button: light green with white text -->
+    <color name="play_green">#62C974</color>
+    <color name="play_green_pressed">#4FB35F</color>
 
     <!-- In-game touch controls, not part of the launcher UI -->
     <color name="control_button_color">#4CC4C4C4</color>

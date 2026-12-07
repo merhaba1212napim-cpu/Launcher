@@ -33,7 +33,8 @@
         android:src="@drawable/ic_menu_delete_forever"
 
         android:padding="@dimen/padding_moderate"
-        />
+        
+        android:tint="?attr/pojavIcon"/>
 
 </LinearLayout>
 

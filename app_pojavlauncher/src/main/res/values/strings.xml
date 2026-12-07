@@ -456,4 +456,15 @@
     <string name="main_github">GitHub</string>
     <string name="main_settings_description">Settings</string>
     <string name="main_edit_profile_description">Edit version</string>
+    <string name="feature_dark_mode_title">Dark mode</string>
+    <string name="feature_dark_mode_summary">Black background with white text</string>
+    <string name="preference_group_launcher">Launcher settings</string>
+    <string name="preference_animation_speed_title">Animation speed</string>
+    <string name="preference_animation_speed_summary">How fast screens and buttons animate</string>
+    <string name="main_worlds">Worlds</string>
+    <string name="main_exit">Exit</string>
+    <string name="main_versions">Versions</string>
+    <string name="main_display_settings_description">Display settings</string>
+    <string name="main_java_settings_description">Java settings</string>
+    <string name="main_control_settings_description">Controls</string>
 </resources>

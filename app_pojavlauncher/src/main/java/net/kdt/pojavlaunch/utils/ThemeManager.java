@@ -6,20 +6,19 @@ import android.util.TypedValue;
 import net.kdt.pojavlaunch.R;
 
 /**
- * Maps the "appTheme" preference to a theme overlay. The dark theme is the base AppTheme,
- * so it needs no overlay. Surface colors are read through theme attributes (pojavBackground etc.),
- * which is why layouts reference ?attr/... instead of fixed colors.
+ * The "darkMode" switch selects the dark overlay. Light is the base AppTheme, so it needs no overlay.
+ * Surface colors are read through theme attributes (pojavBackground etc.), so layouts follow the theme.
  */
 public final class ThemeManager {
-    public static final String PREF_KEY = "appTheme";
+    public static final String PREF_KEY = "darkMode";
     public static final String THEME_LIGHT = "light";
     public static final String THEME_DARK = "dark";
 
     private ThemeManager() {}
 
-    /** @return the style resource to apply over AppTheme, or 0 when the base theme is used as is */
+    /** @return the style resource to apply over AppTheme, or 0 when the light theme is used as is */
     public static int overlayFor(String theme) {
-        if (THEME_LIGHT.equals(theme)) return R.style.PojavThemeLight;
+        if (THEME_DARK.equals(theme)) return R.style.PojavThemeDark;
         return 0;
     }
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Theme attributes. The dark values live in AppTheme (styles.xml). -->
+    <!-- Theme attributes. The light values live in AppTheme (styles.xml), the dark ones in PojavThemeDark. -->
     <attr name="pojavBackground" format="color" />
     <attr name="pojavBackgroundStatusBar" format="color" />
     <attr name="pojavBackgroundBottomBar" format="color" />
@@ -11,28 +11,25 @@
     <attr name="pojavPrimaryText" format="color" />
     <attr name="pojavSecondaryText" format="color" />
 
-    <!-- Light theme: light blue-gray background with white cards -->
-    <style name="PojavThemeLight">
-        <item name="pojavBackground">#EEF2F6</item>
-        <item name="pojavBackgroundStatusBar">#E3E9F0</item>
-        <item name="pojavBackgroundBottomBar">#FFFFFF</item>
-        <item name="pojavOverlay">#D2DBE5</item>
-        <item name="pojavButton">#E1E8F0</item>
-        <item name="pojavButtonPressed">#D3DDE8</item>
-        <item name="pojavIcon">#4F6076</item>
-        <item name="pojavPrimaryText">#1B2430</item>
-        <item name="pojavSecondaryText">#5C6B7D</item>
-        <item name="android:textColorPrimary">#1B2430</item>
-        <item name="android:textColorSecondary">#5C6B7D</item>
-        <item name="android:statusBarColor">#E3E9F0</item>
-        <item name="android:navigationBarColor">#EEF2F6</item>
-        <item name="android:colorBackground">#EEF2F6</item>
-        <item name="android:colorBackgroundFloating">#FFFFFF</item>
-        <item name="colorAccent">@color/modern_accent</item>
-        <item name="colorPrimary">@color/modern_accent</item>
-        <item name="colorControlNormal">#4F6076</item>
-        <item name="colorControlActivated">@color/modern_accent</item>
-        <item name="colorControlHighlight">@color/accent_highlight</item>
-        <item name="colorButtonNormal">#E1E8F0</item>
+    <!-- Dark mode: black background, white text and icons -->
+    <style name="PojavThemeDark">
+        <item name="pojavBackground">#0E0E10</item>
+        <item name="pojavBackgroundStatusBar">#0E0E10</item>
+        <item name="pojavBackgroundBottomBar">#1C1C20</item>
+        <item name="pojavOverlay">#2C2C32</item>
+        <item name="pojavButton">#1C1C20</item>
+        <item name="pojavButtonPressed">#2C2C32</item>
+        <item name="pojavIcon">#FFFFFF</item>
+        <item name="pojavPrimaryText">#FFFFFF</item>
+        <item name="pojavSecondaryText">#A1A1AA</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#A1A1AA</item>
+        <item name="android:statusBarColor">#0E0E10</item>
+        <item name="android:navigationBarColor">#0E0E10</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorBackground">#0E0E10</item>
+        <item name="android:colorBackgroundFloating">#1C1C20</item>
+        <item name="colorControlNormal">#FFFFFF</item>
+        <item name="colorButtonNormal">#1C1C20</item>
     </style>
 </resources>

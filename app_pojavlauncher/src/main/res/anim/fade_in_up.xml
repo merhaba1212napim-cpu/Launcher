@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- New screen: rises slightly while fading and growing in -->
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <translate android:fromYDelta="8%p" android:toYDelta="0" android:duration="320" android:interpolator="@android:anim/decelerate_interpolator" />
+    <alpha android:fromAlpha="0" android:toAlpha="1" android:duration="320" />
+    <scale android:fromXScale="0.97" android:toXScale="1" android:fromYScale="0.97" android:toYScale="1"
+        android:pivotX="50%" android:pivotY="50%" android:duration="320" android:interpolator="@android:anim/decelerate_interpolator" />
+</set>

@@ -189,4 +189,14 @@
     <string name="preference_category_java">Java ayarları</string>
     <string name="preference_worlds_title">Dünyalar</string>
     <string name="preference_worlds_summary">Dünya yedekle, oluştur ve düzenle</string>
+<string-array name="animation_speed_entries">
+        <item>Yavaş</item>
+        <item>Normal</item>
+        <item>Hızlı</item>
+    </string-array>
+    <string-array name="animation_speed_values">
+        <item>slow</item>
+        <item>normal</item>
+        <item>fast</item>
+    </string-array>
 </resources>

@@ -143,7 +143,7 @@ public class LauncherPreferences {
         PREF_ADAPTIVE_FPS = DEFAULT_PREF.getBoolean("adaptiveFps", false);
         PREF_AUTO_LTW_117 = DEFAULT_PREF.getBoolean("autoLtw117", true);
         PREF_ANGLE_EGL = DEFAULT_PREF.getBoolean("angleEglLtw", false);
-        PREF_APP_THEME = DEFAULT_PREF.getString("appTheme", "dark");
+        PREF_APP_THEME = DEFAULT_PREF.getBoolean("darkMode", false) ? "dark" : "light";
         PREF_ANIMATIONS = DEFAULT_PREF.getBoolean("animationsEnabled", true);
         PREF_SHOW_MEMORY = DEFAULT_PREF.getBoolean("showMemory", false);
         PREF_SHARPEN_STRENGTH = Math.max(0, Math.min(20, DEFAULT_PREF.getInt("sharpenStrength", 0)));

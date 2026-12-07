@@ -4,12 +4,17 @@ package net.kdt.pojavlaunch.prefs.screens;
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AnimationUtils;
+import android.view.animation.LayoutAnimationController;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import net.kdt.pojavlaunch.LauncherActivity;
 import net.kdt.pojavlaunch.R;
@@ -17,8 +22,8 @@ import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 import net.kdt.pojavlaunch.utils.ThemeManager;
 
 /**
- * Preference for the main screen, any sub-screen should inherit this class for consistent behavior,
- * overriding only onCreatePreferences
+ * Base for every settings screen. Sub-screens override only onCreatePreferences.
+ * Rows slide in one after another when a screen opens.
  */
 public class LauncherPreferenceFragment extends PreferenceFragmentCompat implements SharedPreferences.OnSharedPreferenceChangeListener {
 
@@ -26,6 +31,17 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         view.setBackgroundColor(ThemeManager.resolveColor(view.getContext(), R.attr.pojavBackground));
         super.onViewCreated(view, savedInstanceState);
+    }
+
+    @NonNull
+    @Override
+    public RecyclerView onCreateRecyclerView(@NonNull LayoutInflater inflater, @NonNull ViewGroup parent, @Nullable Bundle savedInstanceState) {
+        RecyclerView recyclerView = super.onCreateRecyclerView(inflater, parent, savedInstanceState);
+        if (LauncherPreferences.PREF_ANIMATIONS) {
+            recyclerView.setLayoutAnimation(new LayoutAnimationController(
+                    AnimationUtils.loadAnimation(parent.getContext(), R.anim.list_item_in), 0.12f));
+        }
+        return recyclerView;
     }
 
     /** The root screen only lists the sections. Each section adds its own entries. */
@@ -67,7 +83,7 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     @Override
     public void onSharedPreferenceChanged(SharedPreferences p, String s) {
         LauncherPreferences.loadPreferences(getContext());
-        // The theme is read when an activity is created, so the screens are rebuilt to show it
+        // The theme is read when an activity is created, so the screen is rebuilt to show it
         if (ThemeManager.PREF_KEY.equals(s) && getActivity() != null) getActivity().recreate();
     }
 

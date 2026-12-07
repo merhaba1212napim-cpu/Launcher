@@ -38,6 +38,11 @@ import net.kdt.pojavlaunch.modloaders.modpacks.ModloaderInstallTracker;
 import net.kdt.pojavlaunch.modloaders.modpacks.imagecache.IconCacheJanitor;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceFragment;
+import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceGeneralFragment;
+import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceVideoFragment;
+import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceJavaFragment;
+import net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceControlFragment;
+import com.kdt.mcgui.UiAnim;
 import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
 import net.kdt.pojavlaunch.progresskeeper.TaskCountListener;
 import net.kdt.pojavlaunch.services.ProgressServiceKeeper;
@@ -97,7 +102,7 @@ public class LauncherActivity extends BaseActivity {
     private final View.OnClickListener mSettingButtonListener = v -> {
         Fragment fragment = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
         if(fragment instanceof MainMenuFragment){
-            Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
+            openSettingsScreen(LauncherPreferenceGeneralFragment.class);
         } else{
             // The setting button doubles as a home button now
             Tools.backToMainMenu(this);
@@ -214,6 +219,8 @@ public class LauncherActivity extends BaseActivity {
         ProgressKeeper.addTaskCountListener((mProgressServiceKeeper = new ProgressServiceKeeper(this)));
 
         mSettingsButton.setOnClickListener(mSettingButtonListener);
+
+        bindTopBar();
         ProgressKeeper.addTaskCountListener(mProgressLayout);
         ExtraCore.addExtraListener(ExtraConstants.BACK_PREFERENCE, mBackPreferenceListener);
         ExtraCore.addExtraListener(ExtraConstants.SELECT_AUTH_METHOD, mSelectAuthMethod);
@@ -350,6 +357,25 @@ public class LauncherActivity extends BaseActivity {
             mRequestNotificationPermissionRunnable = new WeakReference<>(onSuccessRunnable);
         }
         mRequestNotificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+    }
+
+    /** Opens one settings screen from the top bar. Stacks on the back stack, so back returns to the previous screen. */
+    private void openSettingsScreen(Class<? extends Fragment> screen){
+        Fragment current = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
+        if(current != null && current.getClass() == screen) return;
+        Tools.swapFragment(this, screen, SETTING_FRAGMENT_TAG, null);
+    }
+
+    /** Binds the top bar shortcuts and the add-account button. */
+    private void bindTopBar(){
+        findViewById(R.id.display_settings_button).setOnClickListener(v -> openSettingsScreen(LauncherPreferenceVideoFragment.class));
+        findViewById(R.id.java_settings_button).setOnClickListener(v -> openSettingsScreen(LauncherPreferenceJavaFragment.class));
+        findViewById(R.id.control_settings_button).setOnClickListener(v -> openSettingsScreen(LauncherPreferenceControlFragment.class));
+        findViewById(R.id.add_account_button).setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.SELECT_AUTH_METHOD, true));
+        for(int id : new int[]{R.id.setting_button, R.id.display_settings_button, R.id.java_settings_button,
+                R.id.control_settings_button, R.id.add_account_button}){
+            UiAnim.pressable(findViewById(id));
+        }
     }
 
     /** Stuff all the view boilerplate here */

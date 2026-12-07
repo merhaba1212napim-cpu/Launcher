@@ -16,9 +16,9 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import com.kdt.mcgui.UiAnim;
 import com.kdt.mcgui.mcVersionSpinner;
 
-import net.kdt.pojavlaunch.CustomControlsActivity;
 import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
@@ -30,6 +30,10 @@ import net.kdt.pojavlaunch.value.launcherprofiles.MinecraftProfile;
 
 import java.io.File;
 
+/**
+ * Main screen: Play in the center with the version card under it,
+ * Worlds at the bottom left, utility icons and Exit at the bottom right.
+ */
 public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
     private static final String GITHUB_URL = "https://github.com/merhaba1212napim-cpu/Launcher";
@@ -42,46 +46,56 @@ public class MainMenuFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        View mCustomControlButton = view.findViewById(R.id.custom_control_button);
+        Button mPlayButton = view.findViewById(R.id.play_button);
+        // Primary action: light green, white text, larger than the rest
+        mPlayButton.setBackgroundResource(R.drawable.modern_button_accent);
+        mPlayButton.setTextColor(ContextCompat.getColor(requireContext(), R.color.on_accent));
+        mPlayButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
+
+        View mEditProfileButton = view.findViewById(R.id.edit_profile_button);
+        View mWorldsButton = view.findViewById(R.id.worlds_button);
+        View mExitButton = view.findViewById(R.id.exit_button);
         View mInstallJarButton = view.findViewById(R.id.install_jar_button);
         View mShareLogsButton = view.findViewById(R.id.share_logs_button);
         View mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
         View mGithubButton = view.findViewById(R.id.github_button);
 
-        View mEditProfileButton = view.findViewById(R.id.edit_profile_button);
-        Button mPlayButton = view.findViewById(R.id.play_button);
-        // The primary action: blue background, white text, a little larger than the rest
-        mPlayButton.setBackgroundResource(R.drawable.modern_button_accent);
-        mPlayButton.setTextColor(ContextCompat.getColor(requireContext(), R.color.on_accent));
-        mPlayButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
+        mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
+        mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
+        mWorldsButton.setOnClickListener(v ->
+                Tools.swapFragment(requireActivity(), WorldManagerFragment.class, WorldManagerFragment.TAG, null));
+        mExitButton.setOnClickListener(v -> requireActivity().finish());
 
-        mCustomControlButton.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
-        mInstallJarButton.setOnLongClickListener(v->{
+        mInstallJarButton.setOnLongClickListener(v -> {
             runInstallerWithConfirmation(true);
             return true;
         });
-        mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
-
-        mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
-
-        mShareLogsButton.setOnClickListener((v) -> shareLog(requireContext()));
-
-        mOpenDirectoryButton.setOnClickListener((v)-> {
+        mShareLogsButton.setOnClickListener(v -> shareLog(requireContext()));
+        mOpenDirectoryButton.setOnClickListener(v -> {
             Tools.switchDemo(Tools.isDemoProfile(v.getContext())); // avoid switching accounts being able to access
             if(Tools.isDemoProfile(v.getContext())){
                 Toast.makeText(v.getContext(), R.string.toast_not_available_demo, Toast.LENGTH_LONG).show();
                 return;
             }
-
             openPath(v.getContext(), getCurrentProfileDirectory(), false);
         });
-
         if (mGithubButton != null) {
             mGithubButton.setOnClickListener(v ->
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL)))
-            );
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL))));
+        }
+
+        // Entrance: Play pops in first, then the version card, Worlds and the utility row slide in
+        UiAnim.popIn(mPlayButton, 0);
+        UiAnim.slideUpIn(view.findViewById(R.id.version_card), 120);
+        UiAnim.slideUpIn(mWorldsButton, 220);
+        UiAnim.slideUpIn(view.findViewById(R.id.bottom_right_bar), 280);
+
+        // Press feedback on every button
+        for (View v : new View[]{mPlayButton, mEditProfileButton, mWorldsButton, mExitButton,
+                mInstallJarButton, mShareLogsButton, mOpenDirectoryButton, mGithubButton}) {
+            if (v != null) UiAnim.pressable(v);
         }
     }
 

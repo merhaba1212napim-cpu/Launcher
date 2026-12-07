@@ -39,7 +39,8 @@
                 android:src="@drawable/ic_edit_profile"
                 android:background="@drawable/background_icon_edit"
                 app:layout_constraintBottom_toBottomOf="@+id/vprof_editor_profile_icon"
-                app:layout_constraintEnd_toEndOf="@+id/vprof_editor_profile_icon"/>
+                app:layout_constraintEnd_toEndOf="@+id/vprof_editor_profile_icon"
+        android:tint="?attr/pojavIcon"/>
 
             <TextView
                 android:id="@+id/vprof_editor_profile_name_sub"

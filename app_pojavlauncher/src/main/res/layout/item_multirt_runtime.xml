@@ -54,7 +54,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/multirt_view_java_version"
         app:layout_constraintTop_toTopOf="parent"
-        tools:visibility="visible" />
+        tools:visibility="visible" 
+        android:tint="?attr/pojavIcon"/>
 
     <Button
         android:id="@+id/multirt_view_setdefaultbtn"

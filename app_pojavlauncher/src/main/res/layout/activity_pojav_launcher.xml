@@ -6,22 +6,22 @@
     android:layout_height="match_parent"
     android:background="?attr/pojavBackground">
 
-    <!-- Top bar: settings (or home, inside sub-screens) on the left, account picker next to it -->
+    <!-- Top bar. Left: the four settings shortcuts. Right: the account picker and "add account". -->
     <LinearLayout
         android:id="@+id/top_bar"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="60dp"
         android:background="?attr/pojavBackgroundStatusBar"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="12dp"
+        android:paddingStart="10dp"
         android:paddingEnd="12dp"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageButton
             android:id="@+id/setting_button"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
             android:background="@drawable/bg_icon_button"
             android:contentDescription="@string/main_settings_description"
             android:padding="10dp"
@@ -29,15 +29,62 @@
             android:src="@drawable/ic_menu_settings"
             android:tint="?attr/pojavIcon" />
 
+        <ImageButton
+            android:id="@+id/display_settings_button"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="@string/main_display_settings_description"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_top_display"
+            android:tint="?attr/pojavIcon" />
+
+        <ImageButton
+            android:id="@+id/java_settings_button"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="@string/main_java_settings_description"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_top_java"
+            android:tint="?attr/pojavIcon" />
+
+        <ImageButton
+            android:id="@+id/control_settings_button"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="@string/main_control_settings_description"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_menu_custom_controls"
+            android:tint="?attr/pojavIcon" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
         <com.kdt.mcgui.mcAccountSpinner
             android:id="@+id/account_spinner"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="12dp"
-            android:layout_weight="1"
+            android:layout_width="200dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="10dp"
             android:background="@drawable/bg_pill"
-            android:dropDownWidth="250dp"
-            android:dropDownVerticalOffset="52dp" />
+            android:dropDownWidth="260dp"
+            android:dropDownVerticalOffset="48dp" />
+
+        <com.kdt.mcgui.MineButton
+            android:id="@+id/add_account_button"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/main_add_account"
+            android:textAllCaps="false"
+            android:textSize="14sp" />
     </LinearLayout>
 
     <androidx.fragment.app.FragmentContainerView

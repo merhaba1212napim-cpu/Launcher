@@ -1147,8 +1147,8 @@ public final class Tools {
                 .beginTransaction()
                 .setReorderingAllowed(true);
         if (net.kdt.pojavlaunch.prefs.LauncherPreferences.PREF_ANIMATIONS) {
-            transaction.setCustomAnimations(R.anim.slide_in_right, R.anim.fade_out,
-                    R.anim.fade_in, R.anim.slide_out_right);
+            transaction.setCustomAnimations(R.anim.fade_in_up, R.anim.fade_out,
+                    R.anim.fade_in, R.anim.fade_out_down);
         }
         transaction.addToBackStack(fragmentClass.getName())
                 .replace(R.id.container_fragment, fragmentClass, bundle, fragmentTag).commit();

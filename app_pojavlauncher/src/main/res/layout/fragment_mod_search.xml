@@ -60,7 +60,8 @@
             app:layout_constraintTop_toTopOf="@id/search_mod_edittext"
             app:layout_constraintBottom_toBottomOf="@id/search_mod_edittext"
 
-            />
+            
+        android:tint="?attr/pojavIcon"/>
 
         <ProgressBar
             android:id="@+id/search_mod_progressbar"

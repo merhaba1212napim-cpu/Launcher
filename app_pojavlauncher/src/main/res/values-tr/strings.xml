@@ -358,4 +358,15 @@
     <string name="main_github">GitHub</string>
     <string name="main_settings_description">Ayarlar</string>
     <string name="main_edit_profile_description">Sürümü düzenle</string>
+    <string name="feature_dark_mode_title">Siyah mod</string>
+    <string name="feature_dark_mode_summary">Siyah arka plan ve beyaz yazılar</string>
+    <string name="preference_group_launcher">Launcher ayarları</string>
+    <string name="preference_animation_speed_title">Animasyon hızı</string>
+    <string name="preference_animation_speed_summary">Ekran ve düğme animasyonlarının hızı</string>
+    <string name="main_worlds">Dünyalar</string>
+    <string name="main_exit">Çık</string>
+    <string name="main_versions">Sürümler</string>
+    <string name="main_display_settings_description">Görüntü ayarları</string>
+    <string name="main_java_settings_description">Java ayarları</string>
+    <string name="main_control_settings_description">Kontroller</string>
 </resources>

@@ -6,6 +6,26 @@
     <net.kdt.pojavlaunch.prefs.BackButtonPreference
         android:layout="@layout/pref_card" />
 
+    <PreferenceCategory android:title="@string/preference_group_launcher">
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="animationsEnabled"
+            android:layout="@layout/pref_card"
+            android:icon="@drawable/ic_setting_general"
+            android:defaultValue="true"
+            android:title="@string/feature_animations_title"
+            android:summary="@string/feature_animations_summary" />
+
+        <androidx.preference.ListPreference
+            android:key="animationSpeed"
+            android:layout="@layout/pref_card"
+            android:title="@string/preference_animation_speed_title"
+            android:summary="@string/preference_animation_speed_summary"
+            android:entries="@array/animation_speed_entries"
+            android:entryValues="@array/animation_speed_values"
+            android:defaultValue="normal"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
     <PreferenceCategory android:title="@string/preference_group_renderer">
         <Preference
             android:key="videoProcessor"
