@@ -61,19 +61,19 @@ public class MainMenuFragment extends Fragment {
         View mOpenDirectoryButton = view.findViewById(R.id.open_files_button);
         View mGithubButton = view.findViewById(R.id.github_button);
 
-        mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
-        mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
-        mWorldsButton.setOnClickListener(v ->
+        if (mPlayButton != null) mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
+        if (mEditProfileButton != null) mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
+        if (mWorldsButton != null) mWorldsButton.setOnClickListener(v ->
                 Tools.swapFragment(requireActivity(), WorldManagerFragment.class, WorldManagerFragment.TAG, null));
-        mExitButton.setOnClickListener(v -> requireActivity().finish());
+        if (mExitButton != null) mExitButton.setOnClickListener(v -> requireActivity().finish());
 
-        mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
-        mInstallJarButton.setOnLongClickListener(v -> {
+        if (mInstallJarButton != null) mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation(false));
+        if (mInstallJarButton != null) mInstallJarButton.setOnLongClickListener(v -> {
             runInstallerWithConfirmation(true);
             return true;
         });
-        mShareLogsButton.setOnClickListener(v -> shareLog(requireContext()));
-        mOpenDirectoryButton.setOnClickListener(v -> {
+        if (mShareLogsButton != null) mShareLogsButton.setOnClickListener(v -> shareLog(requireContext()));
+        if (mOpenDirectoryButton != null) mOpenDirectoryButton.setOnClickListener(v -> {
             Tools.switchDemo(Tools.isDemoProfile(v.getContext())); // avoid switching accounts being able to access
             if(Tools.isDemoProfile(v.getContext())){
                 Toast.makeText(v.getContext(), R.string.toast_not_available_demo, Toast.LENGTH_LONG).show();
@@ -82,15 +82,17 @@ public class MainMenuFragment extends Fragment {
             openPath(v.getContext(), getCurrentProfileDirectory(), false);
         });
         if (mGithubButton != null) {
-            mGithubButton.setOnClickListener(v ->
+            if (mGithubButton != null) mGithubButton.setOnClickListener(v ->
                     startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(GITHUB_URL))));
         }
 
         // Entrance: Play pops in first, then the version card, Worlds and the utility row slide in
         UiAnim.popIn(mPlayButton, 0);
-        UiAnim.slideUpIn(view.findViewById(R.id.version_card), 120);
-        UiAnim.slideUpIn(mWorldsButton, 220);
-        UiAnim.slideUpIn(view.findViewById(R.id.bottom_right_bar), 280);
+        View versionCard = view.findViewById(R.id.version_card);
+        View bottomRightBar = view.findViewById(R.id.bottom_right_bar);
+        if (versionCard != null) UiAnim.slideUpIn(versionCard, 120);
+        if (mWorldsButton != null) UiAnim.slideUpIn(mWorldsButton, 220);
+        if (bottomRightBar != null) UiAnim.slideUpIn(bottomRightBar, 280);
 
         // Press feedback on every button
         for (View v : new View[]{mPlayButton, mEditProfileButton, mWorldsButton, mExitButton,
