@@ -36,7 +36,6 @@
     <PreferenceCategory android:title="@string/preference_group_memory">
         <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
             android:key="allocation"
-            android:layout="@layout/pref_card"
             android:title="@string/mcl_memory_allocation"
             android:summary="@string/mcl_memory_allocation_subtitle"
             app:showSeekBarValue="true"

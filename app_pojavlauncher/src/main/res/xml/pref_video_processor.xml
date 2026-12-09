@@ -33,7 +33,6 @@
             app2:useSimpleSummaryProvider="true"/>
 
         <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
-            android:layout="@layout/pref_card"
             android:key="resolutionRatio"
             android:summary="@string/mcl_setting_subtitle_resolution_scaler"
             android:title="@string/mcl_setting_title_resolution_scaler"
@@ -59,7 +58,6 @@
             />
 
         <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
-            android:layout="@layout/pref_card"
             android:key="sharpenStrength"
             android:defaultValue="0"
             android:max="20"
