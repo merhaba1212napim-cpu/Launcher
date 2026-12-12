@@ -1,0 +1,110 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+    <com.kdt.mcgui.mcAccountSpinner
+        android:id="@+id/account_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_42sdp"
+
+        android:dropDownWidth="wrap_content"
+        android:dropDownVerticalOffset="@dimen/_42sdp"
+
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <ImageButton
+        android:id="@+id/setting_button"
+        android:layout_width="@dimen/_52sdp"
+        android:layout_height="@dimen/_42sdp"
+        android:background="?attr/selectableItemBackground"
+        android:src="@drawable/ic_menu_settings"
+        android:scaleType="fitCenter"
+
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+
+    <!-- Holding most of the dynamic content -->
+
+    <ImageButton
+        android:id="@+id/display_settings_button"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/bg_icon_button"
+        android:contentDescription="@string/main_display_settings_description"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_top_display"
+        android:tint="?attr/pojavIcon"
+        app:layout_constraintStart_toEndOf="@+id/setting_button"
+        app:layout_constraintTop_toTopOf="@+id/setting_button" />
+
+    <ImageButton
+        android:id="@+id/java_settings_button"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/bg_icon_button"
+        android:contentDescription="@string/main_java_settings_description"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_top_java"
+        android:tint="?attr/pojavIcon"
+        app:layout_constraintStart_toEndOf="@+id/display_settings_button"
+        app:layout_constraintTop_toTopOf="@+id/setting_button" />
+
+    <ImageButton
+        android:id="@+id/control_settings_button"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/bg_icon_button"
+        android:contentDescription="@string/main_control_settings_description"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_menu_custom_controls"
+        android:tint="?attr/pojavIcon"
+        app:layout_constraintStart_toEndOf="@+id/java_settings_button"
+        app:layout_constraintTop_toTopOf="@+id/setting_button" />
+
+    <com.kdt.mcgui.MineButton
+        android:id="@+id/add_account_button"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_marginEnd="8dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:text="@string/main_add_account"
+        android:textAllCaps="false"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toStartOf="@+id/account_spinner"
+        app:layout_constraintTop_toTopOf="@+id/account_spinner"
+        app:layout_constraintBottom_toBottomOf="@+id/account_spinner" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/container_fragment"
+
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/progress_layout"
+        app:layout_constraintTop_toBottomOf="@+id/account_spinner" />
+
+
+    <com.kdt.mcgui.ProgressLayout
+        android:id="@+id/progress_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

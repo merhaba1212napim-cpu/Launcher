@@ -19,14 +19,13 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
+        <ImageView
             android:id="@+id/game_logo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/minecraft_ten"
-            android:text="MINECRAFT"
-            android:textColor="?attr/pojavPrimaryText"
-            android:textSize="34sp" />
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter"
+            android:src="@mipmap/ic_launcher" />
 
         <TextView
             android:id="@+id/app_title"
@@ -216,5 +215,20 @@
             android:textAllCaps="false"
             android:textSize="15sp" />
     </LinearLayout>
+
+
+        <com.kdt.mcgui.MineButton
+            android:id="@+id/legacy_ui_button"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/main_legacy_ui"
+            android:textAllCaps="false"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

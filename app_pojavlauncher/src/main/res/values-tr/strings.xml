@@ -369,4 +369,5 @@
     <string name="main_display_settings_description">Görüntü ayarları</string>
     <string name="main_java_settings_description">Java ayarları</string>
     <string name="main_control_settings_description">Kontroller</string>
+    <string name="main_legacy_ui">Eski arayüz</string>
 </resources>

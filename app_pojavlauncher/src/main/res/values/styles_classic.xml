@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Old UI: quick action buttons used by the classic main screen -->
+    <style name="LauncherMenuButton" parent="Widget.AppCompat.Button">
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+    </style>
+
+    <style name="LauncherMenuButton.Universal" parent="LauncherMenuButton">
+        <item name="android:layout_height">@dimen/_66sdp</item>
+    </style>
+</resources>

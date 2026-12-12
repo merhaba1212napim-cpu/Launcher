@@ -27,8 +27,9 @@ public class MineButton extends androidx.appcompat.widget.AppCompatButton {
     public void init() {
         setTypeface(ResourcesCompat.getFont(getContext(), R.font.noto_sans_bold));
         // The theme is passed on purpose: the background reads theme attributes
-        setBackground(ResourcesCompat.getDrawable(getResources(),
-                R.drawable.modern_button_background, getContext().getTheme()));
+        int background = net.kdt.pojavlaunch.utils.ThemeManager.isClassic()
+                ? R.drawable.mine_button_background : R.drawable.modern_button_background;
+        setBackground(ResourcesCompat.getDrawable(getResources(), background, getContext().getTheme()));
         setTextColor(ThemeManager.resolveColor(getContext(), R.attr.pojavPrimaryText));
         setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimensionPixelSize(R.dimen._13ssp));
         setOnTouchListener(PressAnimation.INSTANCE);

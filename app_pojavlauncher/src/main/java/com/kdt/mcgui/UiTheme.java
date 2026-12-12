@@ -11,6 +11,11 @@ public final class UiTheme {
 
     private UiTheme() {}
 
+    /** true when the old UI is selected (used by the classic buttons) */
+    public static boolean isLegacy(Context context) {
+        return net.kdt.pojavlaunch.utils.ThemeManager.isClassic();
+    }
+
     /** The accent color used by progress bars, the account bar and similar highlights */
     public static int accentColor(Context context) {
         return ContextCompat.getColor(context, R.color.modern_accent);

@@ -41,16 +41,28 @@ public class MainMenuFragment extends Fragment {
     private mcVersionSpinner mVersionSpinner;
 
     public MainMenuFragment(){
-        super(R.layout.fragment_launcher);
+        super();
+    }
+
+    @Override
+    public View onCreateView(@NonNull android.view.LayoutInflater inflater, android.view.ViewGroup container, Bundle savedInstanceState) {
+        // Old UI or new UI, picked from the legacyUi preference
+        return inflater.inflate(net.kdt.pojavlaunch.utils.ThemeManager.isClassic()
+                ? R.layout.fragment_launcher_classic : R.layout.fragment_launcher, container, false);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         Button mPlayButton = view.findViewById(R.id.play_button);
         // Primary action: light green, white text, larger than the rest
-        mPlayButton.setBackgroundResource(R.drawable.modern_button_accent);
-        mPlayButton.setTextColor(ContextCompat.getColor(requireContext(), R.color.on_accent));
-        mPlayButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        if (!net.kdt.pojavlaunch.utils.ThemeManager.isClassic()) {
+            // New UI primary action: light green, white text, larger than the rest
+            mPlayButton.setBackgroundResource(R.drawable.modern_button_accent);
+            mPlayButton.setTextColor(ContextCompat.getColor(requireContext(), R.color.on_accent));
+            mPlayButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        }
+        View mLegacyButton = view.findViewById(R.id.legacy_ui_button);
+        if (mLegacyButton != null) mLegacyButton.setOnClickListener(v -> toggleLegacyUi());
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
         View mEditProfileButton = view.findViewById(R.id.edit_profile_button);
@@ -99,6 +111,14 @@ public class MainMenuFragment extends Fragment {
                 mInstallJarButton, mShareLogsButton, mOpenDirectoryButton, mGithubButton}) {
             if (v != null) UiAnim.pressable(v);
         }
+    }
+
+    /** Switches between the old and the new UI, then rebuilds the activity so the change shows. */
+    private void toggleLegacyUi() {
+        boolean next = !net.kdt.pojavlaunch.utils.ThemeManager.isClassic();
+        LauncherPreferences.DEFAULT_PREF.edit().putBoolean(net.kdt.pojavlaunch.utils.ThemeManager.PREF_LEGACY, next).apply();
+        LauncherPreferences.loadPreferences(requireContext());
+        requireActivity().recreate();
     }
 
     private File getCurrentProfileDirectory() {

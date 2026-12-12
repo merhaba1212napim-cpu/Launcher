@@ -28,4 +28,6 @@
     <!-- In-game touch controls, not part of the launcher UI -->
     <color name="control_button_color">#4CC4C4C4</color>
     <color name="control_button_pressed_color">#4D000000</color>
+    <!-- Old UI green -->
+    <color name="minebutton_color">#57CC33</color>
 </resources>

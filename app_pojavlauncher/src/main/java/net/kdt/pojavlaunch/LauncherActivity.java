@@ -186,7 +186,7 @@ public class LauncherActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         net.kdt.pojavlaunch.value.MinecraftAccount.removeDemoAccounts(this);
-        setContentView(R.layout.activity_pojav_launcher);
+        setContentView(net.kdt.pojavlaunch.utils.ThemeManager.isClassic() ? R.layout.activity_pojav_launcher_classic : R.layout.activity_pojav_launcher);
         FragmentManager fragmentManager = getSupportFragmentManager();
         // If we don't have a back stack root yet...
         if(fragmentManager.getBackStackEntryCount() < 1) {
@@ -368,13 +368,18 @@ public class LauncherActivity extends BaseActivity {
 
     /** Binds the top bar shortcuts and the add-account button. */
     private void bindTopBar(){
-        findViewById(R.id.display_settings_button).setOnClickListener(v -> openSettingsScreen(LauncherPreferenceVideoFragment.class));
-        findViewById(R.id.java_settings_button).setOnClickListener(v -> openSettingsScreen(LauncherPreferenceJavaFragment.class));
-        findViewById(R.id.control_settings_button).setOnClickListener(v -> openSettingsScreen(LauncherPreferenceControlFragment.class));
-        findViewById(R.id.add_account_button).setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.SELECT_AUTH_METHOD, true));
+        View display = findViewById(R.id.display_settings_button);
+        if (display != null) display.setOnClickListener(v -> openSettingsScreen(LauncherPreferenceVideoFragment.class));
+        View java = findViewById(R.id.java_settings_button);
+        if (java != null) java.setOnClickListener(v -> openSettingsScreen(LauncherPreferenceJavaFragment.class));
+        View control = findViewById(R.id.control_settings_button);
+        if (control != null) control.setOnClickListener(v -> openSettingsScreen(LauncherPreferenceControlFragment.class));
+        View addAccount = findViewById(R.id.add_account_button);
+        if (addAccount != null) addAccount.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.SELECT_AUTH_METHOD, true));
         for(int id : new int[]{R.id.setting_button, R.id.display_settings_button, R.id.java_settings_button,
                 R.id.control_settings_button, R.id.add_account_button}){
-            UiAnim.pressable(findViewById(id));
+            View v = findViewById(id);
+            if (v != null) UiAnim.pressable(v);
         }
     }
 
