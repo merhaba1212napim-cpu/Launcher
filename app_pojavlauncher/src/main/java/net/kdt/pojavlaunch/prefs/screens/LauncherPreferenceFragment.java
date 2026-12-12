@@ -84,7 +84,7 @@ public class LauncherPreferenceFragment extends PreferenceFragmentCompat impleme
     public void onSharedPreferenceChanged(SharedPreferences p, String s) {
         LauncherPreferences.loadPreferences(getContext());
         // The theme is read when an activity is created, so the screen is rebuilt to show it
-        if (ThemeManager.PREF_KEY.equals(s) && getActivity() != null) getActivity().recreate();
+        if ((ThemeManager.PREF_KEY.equals(s) || ThemeManager.PREF_LEGACY.equals(s)) && getActivity() != null) getActivity().recreate();
     }
 
     protected Preference requirePreference(CharSequence key) {

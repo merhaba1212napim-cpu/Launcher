@@ -25,7 +25,7 @@
     <Preference
         android:key="control_screen_setting"
         android:layout="@layout/pref_card"
-        android:icon="@drawable/ic_menu_custom_controls"
+        android:icon="@drawable/ui_ic_menu_custom_controls"
         android:title="@string/preference_card_controls_title"
         android:summary="@string/preference_card_controls_summary"
         android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceControlFragment" />

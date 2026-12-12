@@ -78,7 +78,7 @@ public class LauncherActivity extends BaseActivity {
         @Override
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
-                    ? R.drawable.ic_menu_settings : R.drawable.ic_menu_home));
+                    ? R.drawable.ui_ic_menu_settings : R.drawable.ic_menu_home));
         }
     };
 
@@ -187,6 +187,9 @@ public class LauncherActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         net.kdt.pojavlaunch.value.MinecraftAccount.removeDemoAccounts(this);
         setContentView(net.kdt.pojavlaunch.utils.ThemeManager.isClassic() ? R.layout.activity_pojav_launcher_classic : R.layout.activity_pojav_launcher);
+        if (net.kdt.pojavlaunch.utils.ThemeManager.isClassic()) {
+            com.kdt.mcgui.ClassicControls.addTopBar((androidx.constraintlayout.widget.ConstraintLayout) ((android.view.ViewGroup) findViewById(android.R.id.content)).getChildAt(0));
+        }
         FragmentManager fragmentManager = getSupportFragmentManager();
         // If we don't have a back stack root yet...
         if(fragmentManager.getBackStackEntryCount() < 1) {

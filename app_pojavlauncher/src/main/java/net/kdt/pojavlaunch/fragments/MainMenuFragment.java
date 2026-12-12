@@ -47,8 +47,10 @@ public class MainMenuFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull android.view.LayoutInflater inflater, android.view.ViewGroup container, Bundle savedInstanceState) {
         // Old UI or new UI, picked from the legacyUi preference
-        return inflater.inflate(net.kdt.pojavlaunch.utils.ThemeManager.isClassic()
-                ? R.layout.fragment_launcher_classic : R.layout.fragment_launcher, container, false);
+        boolean classic = net.kdt.pojavlaunch.utils.ThemeManager.isClassic();
+        View root = inflater.inflate(classic ? R.layout.fragment_launcher_classic : R.layout.fragment_launcher, container, false);
+        if (classic) com.kdt.mcgui.ClassicControls.addMainScreen((androidx.constraintlayout.widget.ConstraintLayout) root);
+        return root;
     }
 
     @Override

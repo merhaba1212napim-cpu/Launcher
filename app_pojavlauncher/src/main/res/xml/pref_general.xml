@@ -14,6 +14,13 @@
             android:defaultValue="false"
             android:title="@string/feature_dark_mode_title"
             android:summary="@string/feature_dark_mode_summary" />
+        <SwitchPreferenceCompat
+            android:key="legacyUi"
+            android:layout="@layout/pref_card"
+            android:icon="@drawable/ui_ic_menu_settings"
+            android:defaultValue="false"
+            android:title="@string/main_legacy_ui"
+            android:summary="@string/preference_legacy_ui_summary" />
 
         </PreferenceCategory>
 

@@ -26,7 +26,7 @@
             android:contentDescription="@string/main_settings_description"
             android:padding="10dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_menu_settings"
+            android:src="@drawable/ui_ic_menu_settings"
             android:tint="?attr/pojavIcon" />
 
         <ImageButton
@@ -59,7 +59,7 @@
             android:contentDescription="@string/main_control_settings_description"
             android:padding="10dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_menu_custom_controls"
+            android:src="@drawable/ui_ic_menu_custom_controls"
             android:tint="?attr/pojavIcon" />
 
         <View

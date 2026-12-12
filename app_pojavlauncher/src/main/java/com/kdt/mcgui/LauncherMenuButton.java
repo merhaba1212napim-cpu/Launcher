@@ -50,7 +50,7 @@ public class LauncherMenuButton extends ExtendedButton {
         setOnTouchListener(PressAnimation.INSTANCE);
         if (!UiTheme.isLegacy(getContext())) {
             setBackground(ContextCompat.getDrawable(getContext(), R.drawable.modern_button_background));
-            setTextColor(ContextCompat.getColor(getContext(), R.color.primary_text));
+            setTextColor(ContextCompat.getColor(getContext(), R.color.ui_primary_text));
             setAllCaps(false);
         }
     }

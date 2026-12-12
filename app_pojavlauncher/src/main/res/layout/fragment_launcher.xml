@@ -25,7 +25,7 @@
             android:layout_height="72dp"
             android:contentDescription="@string/app_name"
             android:scaleType="fitCenter"
-            android:src="@mipmap/ic_launcher" />
+            android:src="@mipmap/ic_launcher_foreground" />
 
         <TextView
             android:id="@+id/app_title"
@@ -137,7 +137,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:drawableEnd="@drawable/spinner_arrow"
+                android:drawableEnd="@drawable/ui_spinner_arrow"
                 android:gravity="center_vertical"
                 android:textColor="?attr/pojavPrimaryText"
                 android:textSize="15sp"
@@ -154,7 +154,7 @@
                 android:contentDescription="@string/main_edit_profile_description"
                 android:padding="9dp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_edit_profile"
+                android:src="@drawable/ui_ic_edit_profile"
                 android:tint="?attr/pojavIcon" />
         </LinearLayout>
     </LinearLayout>
@@ -179,7 +179,7 @@
             android:contentDescription="@string/main_install_jar_file"
             android:padding="11dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_menu_install_jar"
+            android:src="@drawable/ui_ic_menu_install_jar"
             android:tint="?attr/pojavIcon" />
 
         <ImageButton
@@ -201,7 +201,7 @@
             android:contentDescription="@string/mcl_button_open_directory"
             android:padding="11dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/ic_folder"
+            android:src="@drawable/ui_ic_folder"
             android:tint="?attr/pojavIcon" />
 
         <com.kdt.mcgui.MineButton

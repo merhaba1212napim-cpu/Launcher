@@ -468,4 +468,5 @@
     <string name="main_java_settings_description">Java settings</string>
     <string name="main_control_settings_description">Controls</string>
     <string name="main_legacy_ui">Old UI</string>
+    <string name="preference_legacy_ui_summary">Switches to the old green UI</string>
 </resources>

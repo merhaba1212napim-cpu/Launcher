@@ -31,63 +31,6 @@
 
 
     <!-- Holding most of the dynamic content -->
-
-    <ImageButton
-        android:id="@+id/display_settings_button"
-        android:layout_width="46dp"
-        android:layout_height="46dp"
-        android:layout_marginStart="6dp"
-        android:background="@drawable/bg_icon_button"
-        android:contentDescription="@string/main_display_settings_description"
-        android:padding="10dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_top_display"
-        android:tint="?attr/pojavIcon"
-        app:layout_constraintStart_toEndOf="@+id/setting_button"
-        app:layout_constraintTop_toTopOf="@+id/setting_button" />
-
-    <ImageButton
-        android:id="@+id/java_settings_button"
-        android:layout_width="46dp"
-        android:layout_height="46dp"
-        android:layout_marginStart="6dp"
-        android:background="@drawable/bg_icon_button"
-        android:contentDescription="@string/main_java_settings_description"
-        android:padding="10dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_top_java"
-        android:tint="?attr/pojavIcon"
-        app:layout_constraintStart_toEndOf="@+id/display_settings_button"
-        app:layout_constraintTop_toTopOf="@+id/setting_button" />
-
-    <ImageButton
-        android:id="@+id/control_settings_button"
-        android:layout_width="46dp"
-        android:layout_height="46dp"
-        android:layout_marginStart="6dp"
-        android:background="@drawable/bg_icon_button"
-        android:contentDescription="@string/main_control_settings_description"
-        android:padding="10dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_menu_custom_controls"
-        android:tint="?attr/pojavIcon"
-        app:layout_constraintStart_toEndOf="@+id/java_settings_button"
-        app:layout_constraintTop_toTopOf="@+id/setting_button" />
-
-    <com.kdt.mcgui.MineButton
-        android:id="@+id/add_account_button"
-        android:layout_width="wrap_content"
-        android:layout_height="40dp"
-        android:layout_marginEnd="8dp"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp"
-        android:text="@string/main_add_account"
-        android:textAllCaps="false"
-        android:textSize="13sp"
-        app:layout_constraintEnd_toStartOf="@+id/account_spinner"
-        app:layout_constraintTop_toTopOf="@+id/account_spinner"
-        app:layout_constraintBottom_toBottomOf="@+id/account_spinner" />
-
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/container_fragment"
 
