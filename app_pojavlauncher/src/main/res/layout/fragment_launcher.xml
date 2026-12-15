@@ -21,11 +21,11 @@
 
         <ImageView
             android:id="@+id/game_logo"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
             android:contentDescription="@string/app_name"
             android:scaleType="fitCenter"
-            android:src="@mipmap/ic_launcher_foreground" />
+            android:src="@drawable/launcher_logo" />
 
         <TextView
             android:id="@+id/app_title"
@@ -217,18 +217,5 @@
     </LinearLayout>
 
 
-        <com.kdt.mcgui.MineButton
-            android:id="@+id/legacy_ui_button"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="16dp"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
-            android:text="@string/main_legacy_ui"
-            android:textAllCaps="false"
-            android:textSize="13sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

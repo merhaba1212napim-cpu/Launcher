@@ -63,8 +63,6 @@ public class MainMenuFragment extends Fragment {
             mPlayButton.setTextColor(ContextCompat.getColor(requireContext(), R.color.on_accent));
             mPlayButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
         }
-        View mLegacyButton = view.findViewById(R.id.legacy_ui_button);
-        if (mLegacyButton != null) mLegacyButton.setOnClickListener(v -> toggleLegacyUi());
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
 
         View mEditProfileButton = view.findViewById(R.id.edit_profile_button);

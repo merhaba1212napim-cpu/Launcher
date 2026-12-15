@@ -26,18 +26,6 @@ public final class ClassicControls {
     public static void addMainScreen(ConstraintLayout root) {
         Context c = root.getContext();
 
-        MineButton legacy = new MineButton(c);
-        legacy.setId(R.id.legacy_ui_button);
-        legacy.setText(R.string.main_legacy_ui);
-        legacy.setAllCaps(false);
-        legacy.setTextSize(13);
-        ConstraintLayout.LayoutParams lp = new ConstraintLayout.LayoutParams(
-                ConstraintLayout.LayoutParams.WRAP_CONTENT, dp(c, 40));
-        lp.topToTop = ConstraintLayout.LayoutParams.PARENT_ID;
-        lp.endToEnd = ConstraintLayout.LayoutParams.PARENT_ID;
-        lp.setMargins(0, dp(c, 12), dp(c, 16), 0);
-        root.addView(legacy, lp);
-
         addBottomButton(root, R.id.worlds_button, R.string.main_worlds, Edge.START);
         addBottomButton(root, R.id.github_button, R.string.main_github, Edge.CENTER);
         addBottomButton(root, R.id.exit_button, R.string.main_exit, Edge.END);
