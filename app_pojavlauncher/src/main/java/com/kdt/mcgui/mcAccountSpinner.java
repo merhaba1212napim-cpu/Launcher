@@ -218,6 +218,17 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
         return mSelectecAccount;
     }
 
+    /** @return true when the selected Microsoft session has expired, so the game would start without online access */
+    public boolean isSelectedAccountExpired(){
+        return mSelectecAccount != null && mSelectecAccount.isMicrosoft && !mSelectecAccount.isLocal()
+                && System.currentTimeMillis() > mSelectecAccount.expiresAt;
+    }
+
+    /** Refreshes the selected Microsoft session with its refresh token, in the background */
+    public void refreshSelectedAccount(){
+        if(mSelectecAccount != null) performLogin(mSelectecAccount);
+    }
+
     public int getLoginState(){
         return mLoginStep;
     }
@@ -291,6 +302,15 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
         }
     }
 
+    /** @return the first saved Microsoft account, or null when there is none */
+    private MinecraftAccount findFirstOnlineAccount(){
+        for(String name : mAccountList){
+            MinecraftAccount account = PojavProfile.getCurrentProfileContent(getContext(), name);
+            if(account != null && !account.isLocal() && !account.isDemo()) return account;
+        }
+        return null;
+    }
+
     /** Pick the selected account, the one in settings if 0 is passed */
     private void pickAccount(int position){
         MinecraftAccount selectedAccount;
@@ -311,6 +331,14 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
         }else {
             // Get the current profile, or the first available profile if the wanted one is unavailable
             selectedAccount = PojavProfile.getCurrentProfileContent(getContext(), null);
+            // Online servers only accept Microsoft accounts: prefer one over a local account
+            if (selectedAccount == null || selectedAccount.isLocal()) {
+                MinecraftAccount online = findFirstOnlineAccount();
+                if (online != null) {
+                    PojavProfile.setCurrentProfile(getContext(), online.username);
+                    selectedAccount = online;
+                }
+            }
             int spinnerPosition = selectedAccount == null
                     ? mAccountList.size() <= 1 ? 0 : 1
                     : mAccountList.indexOf(selectedAccount.username);

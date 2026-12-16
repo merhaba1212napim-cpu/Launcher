@@ -371,4 +371,6 @@
     <string name="main_control_settings_description">Kontroller</string>
     <string name="main_legacy_ui">Eski arayüz</string>
     <string name="preference_legacy_ui_summary">Eski yeşil arayüze geçer</string>
+    <string name="toast_online_needs_microsoft">Online sunucular için Microsoft hesabı gerekir. Hesap seçiciden bir Microsoft hesabı seç.</string>
+    <string name="toast_refreshing_account">Microsoft oturumu yenileniyor. Birkaç saniye sonra tekrar Oyna'ya bas.</string>
 </resources>

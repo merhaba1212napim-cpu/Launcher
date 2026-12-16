@@ -469,4 +469,6 @@
     <string name="main_control_settings_description">Controls</string>
     <string name="main_legacy_ui">Old UI</string>
     <string name="preference_legacy_ui_summary">Switches to the old green UI</string>
+    <string name="toast_online_needs_microsoft">Online servers need a Microsoft account. Select one in the account picker.</string>
+    <string name="toast_refreshing_account">Refreshing the Microsoft session. Press Play again in a few seconds.</string>
 </resources>

@@ -131,6 +131,16 @@ public class LauncherActivity extends BaseActivity {
             ExtraCore.setValue(ExtraConstants.SELECT_AUTH_METHOD, true);
             return false;
         }
+        if (mAccountSpinner.isSelectedAccountExpired()) {
+            // An expired Microsoft session starts the game offline: refresh it first
+            Toast.makeText(this, R.string.toast_refreshing_account, Toast.LENGTH_LONG).show();
+            mAccountSpinner.refreshSelectedAccount();
+            return false;
+        }
+        if (mAccountSpinner.getSelectedAccount().isLocal()) {
+            // Offline play still works, but online servers refuse local accounts
+            Toast.makeText(this, R.string.toast_online_needs_microsoft, Toast.LENGTH_LONG).show();
+        }
         String normalizedVersionId = AsyncMinecraftDownloader.normalizeVersionId(prof.lastVersionId);
         JMinecraftVersionList.Version mcVersion = AsyncMinecraftDownloader.getListedVersion(normalizedVersionId);
 
